@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 7: AI for Daily Life - VedhAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-color: #00C9A7;
+            --secondary-color: #00FFD1;
+            --bg-dark: #0D1117;
+            --bg-darker: #0A0E17;
+            --bg-card: #161B22;
+            --text-light: #C9D1D9;
+            --text-muted: #8B949E;
+            --border-color: rgba(0, 201, 167, 0.2);
+            --code-bg: #1C2128;
+            --success: #3FB950;
+            --warning: #D29922;
+            --error: #F85149;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .course-header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            padding: 20px 30px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-section span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00C9A7, #00FFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .logo-section:hover span {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+        }
+
+        .course-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-primary, linear-gradient(135deg, #00C9A7, #00FFFF));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .course-title:hover {
+            transform: translateX(-50%) scale(1.05);
+            filter: drop-shadow(0 0 10px #00FFFF);
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 12px #00FFFF;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 4px #00FFFF); }
+            to { filter: drop-shadow(0 0 18px #00FFFF); }
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+        .sidebar {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            position: sticky;
+            top: 120px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        .sidebar::-webkit-scrollbar { width: 8px; }
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .progress-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .progress-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+        .progress-text { font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; }
+        .modules-container { display: flex; flex-direction: column; gap: 15px; }
+        .module-item {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            transition: all 0.3s ease;
+        }
+        .module-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .module-toggle:hover {
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+        .module-name { font-size: 14px; font-weight: 600; color: var(--text-light); }
+        .module-icon { color: var(--primary-color); transition: transform 0.3s ease; }
+        .module-item.expanded .module-icon { transform: rotate(180deg); }
+        .lessons-list {
+            margin-top: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .module-item.expanded .lessons-list { display: flex; }
+        .lesson-link {
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lesson-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        .lesson-link.active {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 3px solid var(--primary-color);
+        }
+        .lesson-link i { font-size: 12px; }
+        .content-area {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+        .content-area::-webkit-scrollbar { width: 10px; }
+        .content-area::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .lesson-title { font-size: 36px; color: var(--text-light); margin: 0; font-weight: 700; }
+        .nav-buttons { display: flex; gap: 15px; }
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 201, 167, 0.3);
+        }
+        .lesson-content { font-size: 16px; line-height: 1.9; color: var(--text-light); }
+        .lesson-content h2 { font-size: 32px; color: var(--primary-color); margin: 40px 0 20px 0; font-weight: 700; }
+        .lesson-content h3 { font-size: 24px; color: var(--secondary-color); margin: 30px 0 15px 0; font-weight: 600; }
+        .lesson-content h4 { font-size: 18px; color: var(--text-light); margin: 20px 0 10px 0; font-weight: 600; }
+        .lesson-content p { margin-bottom: 16px; text-align: justify; }
+        .lesson-content ul, .lesson-content ol { margin-left: 30px; margin-bottom: 16px; }
+        .lesson-content li { margin-bottom: 10px; }
+        .lesson-content strong { color: var(--primary-color); font-weight: 700; }
+        .key-points {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.15) 0%, rgba(0, 255, 209, 0.08) 100%);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        .key-points h4 { color: var(--primary-color); margin-bottom: 15px; font-size: 18px; font-weight: 700; }
+        .key-points ul { list-style: none; margin-left: 0; }
+        .key-points li { margin-bottom: 10px; padding-left: 30px; position: relative; }
+        .key-points li:before { content: "✓"; position: absolute; left: 0; color: var(--primary-color); font-weight: bold; font-size: 18px; }
+        .code-block {
+            background: var(--code-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        .code-block code { font-family: 'Courier New', Consolas, monospace; font-size: 14px; color: #00FF41; line-height: 1.8; white-space: pre-wrap; }
+        .code-block::-webkit-scrollbar { height: 8px; }
+        .code-block::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        .code-block::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1) 0%, rgba(0, 255, 209, 0.05) 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 35px 0;
+            display: none;
+        }
+        .quiz-section.show { display: block; }
+        .quiz-title { font-size: 20px; font-weight: 700; color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .quiz-question { margin-bottom: 25px; }
+        .question-text { font-size: 16px; font-weight: 600; color: var(--text-light); margin-bottom: 15px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .option {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--success);
+        }
+        .option.incorrect {
+            border-color: var(--error);
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--error);
+        }
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 201, 167, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        .action-buttons { display: flex; gap: 15px; margin-top: 40px; padding-top: 30px; border-top: 2px solid var(--border-color); }
+        .btn-action {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-complete {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+        }
+        .btn-complete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 201, 167, 0.4);
+        }
+        .btn-bookmark {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-bookmark:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+        }
+        .welcome-box { text-align: center; padding: 80px 40px; }
+        .welcome-icon {
+            font-size: 64px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .welcome-title { font-size: 32px; color: var(--text-light); margin: 20px 0 15px 0; font-weight: 700; }
+        .welcome-subtitle { font-size: 18px; color: var(--text-muted); margin-bottom: 25px; }
+        .welcome-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .stat-card {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary-color); }
+        .stat-number { font-size: 36px; font-weight: 700; color: var(--primary-color); margin-bottom: 5px; }
+        .stat-label { font-size: 14px; color: var(--text-muted); }
+        @media (max-width: 1024px) {
+            .main-container { grid-template-columns: 1fr; }
+            .sidebar { position: static; max-height: none; }
+            .lesson-title { font-size: 26px; }
+        }
+        @media (max-width: 768px) {
+            .course-header { flex-direction: column; gap: 15px; padding: 20px; }
+            .main-container { padding: 20px 15px; }
+            .content-area { padding: 25px; }
+            .lesson-title { font-size: 22px; }
+            .nav-buttons { flex-direction: column; width: 100%; }
+            .nav-btn { width: 100%; }
+            .action-buttons { flex-direction: column; }
+            .welcome-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="course-header">
+    <div class="header-left">
+        <div class="logo-section">
+            <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+            <span>VedhAI</span>
+        </div>
+    </div>
+    <div class="course-title">AI Tools for Daily Life</div>
+    <div class="header-right">
+       <a href="student-portal.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+      </a>
+    </div>
+</div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="progress-section">
+                <div class="progress-title">Your Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressPercent">0%</span>
+                    <span id="progressCount">0/56</span>
+                </div>
+            </div>
+            <div class="modules-container" id="modulesContainer"></div>
+        </aside>
+
+        <div class="content-area">
+            <div class="content-header">
+                <h2 class="lesson-title" id="lessonTitle">Welcome to AI for Daily Life</h2>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="previousLesson()">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="nav-btn" onclick="nextLesson()">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lesson-content" id="lessonContent">
+                <div class="welcome-box">
+                    <div class="welcome-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="welcome-title">Transform Your Daily Life with AI</h3>
+                    <p class="welcome-subtitle">56 Lessons | 10 Modules | 12 Hours | 50+ Tools</p>
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">56+</div>
+                            <div class="stat-label">Complete Lessons</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">AI Tools</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">10-20h</div>
+                            <div class="stat-label">Time Saved/Week</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$50-200+</div>
+                            <div class="stat-label">Money Saved/Month</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 40px; color: var(--primary-color); font-weight: 600; font-size: 18px;">
+                        <i class="fas fa-check-circle"></i> All Data from PDF | October 2025 Updated
+                    </p>
+                </div>
+            </div>
+            <div class="quiz-section" id="quizSection">
+                <div class="quiz-title">
+                    <i class="fas fa-question-circle"></i> Quiz Time!
+                </div>
+                <div id="quizContent"></div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-action btn-complete" onclick="markComplete()">
+                    <i class="fas fa-check-circle"></i> Mark as Complete
+                </button>
+                <button class="btn-action btn-bookmark" onclick="bookmarkLesson()">
+                    <i class="far fa-bookmark"></i> Bookmark This Lesson
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const courseData = {
+            modules: [
+                {
+                    name: "Module 1: AI for Students & Learning",
+                    lessons: [
+                        {
+                            title: "1.1 ChatGPT for Studying",
+                            content: `<h2>ChatGPT - Your Personal Tutor</h2><h3>Access: chat.openai.com (FREE)</h3><div class="key-points"><h4>Study Use Cases</h4><ul><li>Explain complex topics in simple terms</li><li>Create study guides</li><li>Generate practice problems</li><li>Brainstorm essay thesis statements</li><li>Review and improve assignments</li></ul></div><h3>Example Prompts</h3><div class="code-block"><code>A) Explain Complex Topics:
+Prompt: "Explain photosynthesis like I'm 12 years old, 
+using a simple analogy and bullet points."
+
+B) Create Study Guides:
+Prompt: "Create a study guide for World War 2 with:
+- Timeline of major events
+- Key figures and their roles
+- 10 practice questions with answers"
+
+C) Practice Problems:
+Prompt: "Generate 5 calculus problems about derivatives 
+at different difficulty levels. Provide solutions with 
+step-by-step explanations."
+
+D) Essay Brainstorming:
+Prompt: "I need to write an essay about climate change. 
+Give me 5 unique thesis statements and 3 main points 
+for each."</code></div>`,
+                            quiz: { questions: [{ question: "ChatGPT is best used for?", options: ["Taking tests", "Study help", "Video editing", "Programming only"], correct: 1 }] }
+                        },
+                        {
+                            title: "1.2 Perplexity & Quizlet",
+                            content: `<h2>Perplexity - Research with Sources</h2><h3>Access: perplexity.ai (FREE)</h3><p><strong>Why Use:</strong> Gets current information with sources (unlike ChatGPT's knowledge cutoff)</p><h3>Research Examples</h3><div class="code-block"><code>Research Paper:
+"What are the latest developments in renewable energy 
+as of October 2025? Include sources."
+
+Current Events:
+"Summarize the major AI breakthroughs in 2025 with 
+citations from reliable sources."
+
+Fact-Checking:
+"Is this statement true: [paste]. Provide evidence."</code></div><h3>Quizlet AI - Study Sets</h3><ul><li><strong>Access:</strong> quizlet.com</li><li><strong>Cost:</strong> FREE basic, $8/month Plus</li><li><strong>AI-generated flashcards</strong> from notes</li><li><strong>Practice tests automatically created</strong></li><li><strong>Spaced repetition learning</strong></li></ul>`,
+                            quiz: { questions: [{ question: "Perplexity best for?", options: ["Chat", "Research with sources", "Video", "Gaming"], correct: 1 }] }
+                        },
+                        {
+                            title: "1.3 Grammarly & Mathway",
+                            content: `<h2>Grammarly - Writing Assistant</h2><h3>Access: grammarly.com (FREE basic, $12/month Premium)</h3><div class="key-points"><h4>Features</h4><ul><li>Real-time grammar correction</li><li>Tone detector (formal, casual, confident)</li><li>Plagiarism checker (Premium)</li><li>Clarity suggestions</li><li>Vocabulary enhancement</li></ul></div><h3>Perfect For:</h3><ul><li>Essays and reports</li><li>Emails to professors</li><li>Application letters</li><li>Social media posts</li></ul><h2>Mathway - Math Problem Solver</h2><h3>Access: mathway.com (FREE)</h3><div class="code-block"><code>How It Works:
+1. Take photo of math problem OR type it
+2. AI solves step-by-step
+3. Explains each step
+4. Generates similar practice problems
+
+Subjects Covered:
+- Basic Math
+- Algebra
+- Trigonometry
+- Calculus
+- Statistics</code></div>`,
+                            quiz: { questions: [{ question: "Mathway solves?", options: ["Essays", "Math problems", "Code", "Videos"], correct: 1 }] }
+                        },
+                        {
+                            title: "1.4 Notebook LM & Language Learning",
+                            content: `<h2>Notebook LM - Study from Documents</h2><h3>Access: notebooklm.google.com (FREE)</h3><h3>Revolutionary Features:</h3><ul><li>Creates audio podcast discussing content</li><li>Answers questions about documents</li><li>Generates study guides</li><li>Makes connections between concepts</li></ul><h3>Perfect For:</h3><ul><li>Reviewing before exams</li><li>Understanding complex textbooks</li><li>Audio learning while commuting</li></ul><h2>Language Learning AI</h2><h3>1. Duolingo (FREE AI Tutor)</h3><ul><li><strong>Access:</strong> duolingo.com or app</li><li><strong>AI Feature:</strong> Duolingo Max (GPT-4 powered)</li><li><strong>Features:</strong> Conversation practice, explain mistakes, roleplay</li></ul><h3>2. Elsa Speak (English Pronunciation)</h3><ul><li><strong>Access:</strong> elsaspeak.com</li><li><strong>Cost:</strong> FREE limited, $12/month Pro</li><li><strong>Features:</strong> Analyzes pronunciation, fluency, intonation</li></ul><h3>3. ChatGPT for Language Practice</h3><div class="code-block"><code>Prompt: "Act as my Spanish tutor. Have a conversation 
+with me about daily routines. Correct my mistakes and 
+explain grammar rules when I make errors."</code></div>`,
+                            quiz: { questions: [{ question: "Notebook LM creates?", options: ["Videos", "Podcasts", "Code", "Art"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 2: AI for Work & Productivity",
+                    lessons: [
+                        {
+                            title: "2.1 Email & Meeting AI",
+                            content: `<h2>Email Productivity Tools</h2><h3>1. Gmail Smart Compose (FREE)</h3><ul><li>Suggests complete sentences as you type</li><li>Learns your writing style</li><li>Built into Gmail</li></ul><h3>2. ChatGPT for Email Writing</h3><div class="code-block"><code>Prompt: "Write a professional email to a client 
+explaining a project delay. Tone: apologetic but 
+confident. Include: new timeline, reason for delay, 
+steps to prevent future delays."</code></div><h3>3. Superhuman (Premium)</h3><ul><li><strong>Cost:</strong> $30/month</li><li><strong>Features:</strong> Auto-categorize, smart replies, schedule sending</li></ul><h2>Meeting Notes & Transcription</h2><h3>Otter.ai (FREE - 300 min/month)</h3><div class="code-block"><code>Features:
+- Real-time transcription
+- Speaker identification
+- Action item extraction
+- Meeting summaries
+- Searchable transcript</code></div><h3>Fireflies.ai</h3><ul><li>Joins Zoom/Teams/Meet calls automatically</li><li>Records and transcribes</li><li>Sends summary with action items</li></ul>`,
+                            quiz: { questions: [{ question: "Otter.ai FREE tier allows?", options: ["Unlimited", "300 min/month", "1 hour/month", "10 min/month"], correct: 1 }] }
+                        },
+                        {
+                            title: "2.2 Project Management & Content Creation",
+                            content: `<h2>Project Management with AI</h2><h3>1. Motion App (usemotion.com)</h3><ul><li>Automatically schedules tasks</li><li>Analyzes deadlines, priorities, calendar</li><li>Creates optimal schedule</li></ul><h3>2. Reclaim AI (FREE)</h3><div class="code-block"><code>Features:
+- Protects focus time
+- Automatically reschedules meetings
+- Syncs work/personal calendars
+- Habit scheduling
+- Auto-assign tasks
+- Predict project delays
+- Suggest dependencies</code></div><h3>3. Asana with AI</h3><ul><li>Task management with AI insights</li></ul><h2>Content Creation for Work</h2><h3>Canva AI (FREE Design)</h3><ul><li><strong>Access:</strong> canva.com</li><li><strong>Features:</strong> Magic Design (generates layouts), Magic Write (AI copywriting), Background Remover, Magic Resize</li><li><strong>Uses:</strong> Presentations, social media graphics, reports, infographics, marketing</li></ul><h3>Beautiful.ai (AI Presentations)</h3><ul><li><strong>Cost:</strong> $10/month (FREE for students!)</li><li><strong>Features:</strong> Auto-formats slides, suggests layouts, team branding</li></ul>`,
+                            quiz: { questions: [{ question: "Canva AI is best for?", options: ["Coding", "Design", "Writing", "Music"], correct: 1 }] }
+                        },
+                        {
+                            title: "2.3 Code & Development AI",
+                            content: `<h2>GitHub Copilot</h2><h3>Features:</h3><ul><li>Code suggestions as you type</li><li>Complete functions from comments</li><li>Multiple language support</li></ul><h2>Cursor.ai - AI Code Editor</h2><ul><li>FREE alternative to Copilot</li><li>Chat with your codebase</li></ul><h2>ChatGPT for Coding</h2><div class="code-block"><code>Prompt: "Write a Python script that:
+1. Reads CSV file
+2. Calculates average of column 'sales'
+3. Creates bar chart
+4. Saves chart as image
+Include error handling and comments."</code></div>`,
+                            quiz: { questions: [{ question: "Copilot provides?", options: ["Designs", "Code suggestions", "Videos", "Music"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 3: AI for Personal Finance",
+                    lessons: [
+                        {
+                            title: "3.1 Budgeting & Expense Tracking",
+                            content: `<h2>Cleo AI - Budget Assistant</h2><h3>Access: meetcleo.com or app (FREE)</h3><div class="code-block"><code>Example Conversation:
+You: "How much did I spend on food this month?"
+Cleo: "You spent $847 on food. That's 42% more than 
+last month. Maybe ease up on the DoorDash? 🍕"
+
+Features:
+- Funny AI chatbot interface
+- Analyzes spending patterns
+- Suggests budget adjustments
+- "Roast me" feature (brutally honest critique!)</code></div><h3>YNAB - You Need A Budget with AI</h3><ul><li><strong>Cost:</strong> $15/month</li><li><strong>Features:</strong> Smart transaction categorization, spending trend predictions, goal recommendations</li></ul>`,
+                            quiz: { questions: [{ question: "Cleo AI is for?", options: ["Video", "Budgeting", "Code", "Gaming"], correct: 1 }] }
+                        },
+                        {
+                            title: "3.2 Investment & Bill Negotiation",
+                            content: `<h2>Investment Analysis</h2><h3>ChatGPT for Investment Education</h3><div class="code-block"><code>⚠️ WARNING: Don't use for specific advice. Education only!
+
+Prompt: "Explain index funds vs individual stocks for 
+a beginner. Include pros, cons, and which might be 
+better for someone in their 20s with $500/month."</code></div><h3>Finchat.io (Stock Research)</h3><ul><li><strong>Access:</strong> finchat.io</li><li><strong>Cost:</strong> FREE tier available</li><li><strong>Features:</strong> AI-powered stock analysis, company financials chat</li></ul><h2>Bill Negotiation</h2><h3>Trim - Bill Negotiator AI</h3><ul><li><strong>Access:</strong> asktrim.com</li><li><strong>Cost:</strong> FREE (takes % of savings)</li><li><strong>Features:</strong> Negotiates bills, cancels unwanted subscriptions</li></ul><h3>ChatGPT Negotiation Scripts</h3><div class="code-block"><code>Prompt: "Write a script for negotiating a lower 
+internet bill. Include opening statement, competitor 
+pricing research, retention offers, polite but firm language"</code></div>`,
+                            quiz: { questions: [{ question: "Trim FREE service?", options: ["Always free", "Paid", "Takes % of savings", "Subscription"], correct: 2 }] }
+                        },
+                        {
+                            title: "3.3 Tax & Financial Education",
+                            content: `<h2>Tax Assistance</h2><h3>TurboTax AI</h3><ul><li>Asks simple questions</li><li>Finds deductions</li><li>Checks for errors</li></ul><h3>ChatGPT Tax Questions</h3><div class="code-block"><code>⚠️ Always verify with tax professional!
+
+Prompt: "I'm a freelancer. What business expenses 
+can I typically deduct? Explain in simple terms."</code></div><h3>Financial Education</h3><ul><li>Use AI for learning concepts</li><li>Never for specific investment advice</li><li>Consult professionals for major decisions</li></ul>`,
+                            quiz: { questions: [{ question: "AI can help with?", options: ["Specific advice", "Education", "Guarantees", "Predictions"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 4: AI for Health & Fitness",
+                    lessons: [
+                        {
+                            title: "4.1 Nutrition & Meal Planning",
+                            content: `<h2>AI Meal Planning Tools</h2><h3>Eat This Much (FREE basic)</h3><ul><li><strong>Access:</strong> eatthismuch.com</li><li><strong>Generates meal plans based on:</strong> Calorie goals, diet type (Keto, Paleo, Vegan), budget, available time</li></ul><h3>MyFitnessPal AI</h3><ul><li><strong>App Features:</strong> Barcode scanning, nutrition database, photo food logging (identifies from photos)</li></ul><h3>ChatGPT Meal Planning</h3><div class="code-block"><code>Prompt: "Create a 7-day meal plan for:
+- 2000 calories/day
+- High protein (150g/day)
+- Budget: $50/week
+- Dietary restriction: Lactose intolerant
+Include grocery list."</code></div>`,
+                            quiz: { questions: [{ question: "Eat This Much plans based on?", options: ["Random", "Calories, diet type, budget", "Weight only", "Age only"], correct: 1 }] }
+                        },
+                        {
+                            title: "4.2 Fitness & Workout AI",
+                            content: `<h2>Fitness Planning</h2><h3>Fitbod (fitbod.me)</h3><ul><li><strong>Cost:</strong> $13/month</li><li><strong>Features:</strong> Personalized workouts, adapts based on progress, recovery time, equipment alternatives</li></ul><h3>Nike Training Club AI</h3><ul><li>FREE app with AI-recommended workouts</li><li>Adapts to your feedback</li></ul><h3>ChatGPT Personal Trainer</h3><div class="code-block"><code>Prompt: "Create a 4-week beginner workout for:
+- Goal: Lose 10 pounds
+- Available: 30 min/day, 5 days/week
+- Equipment: None (bodyweight only)
+- Current fitness: Sedentary
+Include progression plan."</code></div>`,
+                            quiz: { questions: [{ question: "Fitbod costs?", options: ["FREE", "$5/month", "$13/month", "$25/month"], correct: 2 }] }
+                        },
+                        {
+                            title: "4.3 Mental Health & Sleep",
+                            content: `<h2>Mental Health AI</h2><h3>Woebot - AI Therapy Chatbot</h3><ul><li><strong>Access:</strong> woebothealth.com (FREE)</li><li><strong>Features:</strong> CBT techniques, daily check-ins, mood tracking</li></ul><h3>Wysa (Mental Health AI)</h3><ul><li>FREE app with 24/7 emotional support</li><li>Evidence-based techniques</li><li>Anonymous and private</li></ul><h3>Headspace AI</h3><ul><li>Personalized meditation recommendations</li><li>Sleep sounds based on preferences</li></ul><h2>Sleep Optimization</h2><h3>Sleep Cycle (sleepcycle.com)</h3><ul><li><strong>Cost:</strong> FREE basic</li><li><strong>Features:</strong> Tracks sleep stages, wakes in lightest phase, quality analysis, snore detection</li></ul><h3>ChatGPT Sleep Coach</h3><div class="code-block"><code>Prompt: "I have trouble falling asleep. Create a 
+bedtime routine based on sleep science. 
+Include specific activities with timing."</code></div>`,
+                            quiz: { questions: [{ question: "Woebot is for?", options: ["Fitness", "Mental health", "Coding", "Gaming"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 5: AI for Creativity & Hobbies",
+                    lessons: [
+                        {
+                            title: "5.1 Writing & Music Creation",
+                            content: `<h2>Creative Writing AI</h2><h3>Sudowrite (sudowrite.com)</h3><ul><li><strong>Cost:</strong> $10/month</li><li><strong>Features:</strong> Story brainstorming, character development, plot suggestions, description enhancement</li></ul><h3>Claude (claude.ai)</h3><ul><li><strong>Cost:</strong> FREE tier available</li><li><strong>Best for:</strong> Editing, analyzing, improving long texts</li></ul><h3>Novel AI (novelai.net)</h3><ul><li><strong>Cost:</strong> $10/month</li><li><strong>Features:</strong> Story generation, image generation for characters</li></ul><h2>Music Creation</h2><h3>Suno AI (suno.com)</h3><ul><li><strong>Cost:</strong> FREE: 50 songs/month</li><li><strong>Create:</strong> Full songs with AI</li></ul><h3>Udio (udio.com)</h3><ul><li>Similar to Suno with different AI model</li></ul><h3>AIVA (aiva.ai)</h3><ul><li><strong>Cost:</strong> FREE for personal use</li><li><strong>Features:</strong> Orchestral and cinematic music</li></ul>`,
+                            quiz: { questions: [{ question: "Suno FREE tier allows?", options: ["10 songs", "50 songs", "100 songs", "Unlimited"], correct: 1 }] }
+                        },
+                        {
+                            title: "5.2 Art & Photo Enhancement",
+                            content: `<h2>AI Art & Design</h2><h3>Midjourney (midjourney.com)</h3><ul><li><strong>Cost:</strong> $10/month</li><li><strong>Best for:</strong> Artistic, stylized images</li></ul><h3>Nightcafe (nightcafe.studio)</h3><ul><li><strong>Cost:</strong> FREE daily credits</li><li><strong>Features:</strong> Multiple AI models, community features</li></ul><h3>Artbreeder (artbreeder.com)</h3><ul><li><strong>Cost:</strong> FREE basic</li><li><strong>Features:</strong> Create and evolve characters, mix different images</li></ul><h2>Photo Enhancement</h2><h3>Remini (Photo Upscaler)</h3><ul><li>Makes blurry photos sharp</li><li>Face enhancement</li><li>FREE with ads</li></ul><h3>Lensa (Magic Avatars)</h3><ul><li>Create artistic portraits</li><li>Background blur</li><li>Skin smoothing</li></ul><h3>Cleanup.pictures (Remove Objects)</h3><ul><li>Remove unwanted objects from photos</li><li>FREE, no sign-up required</li></ul>`,
+                            quiz: { questions: [{ question: "Midjourney best for?", options: ["Videos", "Artistic images", "Writing", "Code"], correct: 1 }] }
+                        },
+                        {
+                            title: "5.3 Video Editing & Gaming",
+                            content: `<h2>Video Editing with AI</h2><h3>Descript (descript.com)</h3><ul><li><strong>Cost:</strong> FREE tier available</li><li><strong>Revolutionary:</strong> Edit video by editing transcript!</li><li><strong>Features:</strong> Remove filler words, AI voice cloning, auto captions</li></ul><h3>CapCut (Mobile Video Editor)</h3><ul><li>FREE app with AI features</li><li>Background removal</li><li>Text-to-speech</li></ul><h2>Gaming & Entertainment</h2><h3>AI Dungeon (aidungeon.com)</h3><ul><li><strong>Cost:</strong> FREE tier</li><li><strong>Features:</strong> AI-generated choose-your-own-adventure stories</li></ul><h3>Character.AI (character.ai)</h3><ul><li><strong>Cost:</strong> FREE</li><li><strong>Features:</strong> Chat with AI characters or create your own</li></ul><h3>ChatGPT Game Master</h3><div class="code-block"><code>Prompt: "You are a Dungeon Master for D&D. 
+I'm a Level 5 Elf Ranger. Start an adventure."</code></div>`,
+                            quiz: { questions: [{ question: "Descript allows editing by?", options: ["Timeline", "Transcript", "Manual", "Gestures"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 6: AI for Home & Lifestyle",
+                    lessons: [
+                        {
+                            title: "6.1 Home Organization & Shopping",
+                            content: `<h2>Home Organization</h2><h3>ChatGPT Home Organizer</h3><div class="code-block"><code>Prompt: "Create a decluttering plan for my bedroom:
+- Step-by-step process
+- What to keep vs donate
+- Storage solutions
+- Timeline: 1 weekend"</code></div><h3>Sortly (sortly.com)</h3><ul><li><strong>Cost:</strong> FREE tier available</li><li><strong>Features:</strong> AI-powered categorization, photo-based inventory</li></ul><h2>Shopping & Deals</h2><h3>Amazon Rufus (Shopping AI)</h3><ul><li>Built into Amazon app</li><li>Ask product questions</li><li>Compare products</li><li>Get recommendations</li></ul><h3>ChatGPT Shopping Advisor</h3><div class="code-block"><code>Prompt: "I need to buy a laptop for:
+- Video editing
+- Budget: $1000
+- Portability important
+Compare top 3 options with pros/cons."</code></div><h3>Honey (Coupon AI)</h3><ul><li><strong>Access:</strong> joinhoney.com (browser extension)</li><li><strong>Cost:</strong> FREE</li><li><strong>Features:</strong> Finds coupons, price history, price drop alerts</li></ul>`,
+                            quiz: { questions: [{ question: "Honey is for?", options: ["Video", "Shopping deals", "Music", "Gaming"], correct: 1 }] }
+                        },
+                        {
+                            title: "6.2 Recipes, Travel & Learning",
+                            content: `<h2>Meal Planning & Recipes</h2><h3>Supercook (supercook.com)</h3><ul><li><strong>Cost:</strong> FREE</li><li><strong>Features:</strong> Enter ingredients → get recipes, reduces waste</li></ul><h3>Yummly AI</h3><ul><li>Personalized recipe recommendations</li><li>Grocery list generation</li><li>Cooking videos</li></ul><h3>ChatGPT Chef</h3><div class="code-block"><code>Prompt: "I have: chicken, rice, broccoli, soy sauce, 
+ginger. Create a healthy Asian-inspired recipe for 2. 
+Include cooking steps and estimated time."</code></div><h2>Travel Planning</h2><h3>ChatGPT Travel Planner</h3><div class="code-block"><code>Prompt: "Plan a 5-day trip to Tokyo for first-timers:
+- Budget: $2000 total
+- Must-see attractions
+- Daily itinerary
+- Food recommendations
+- Transportation tips"</code></div><h3>Hopper (Flight Prices)</h3><ul><li>Predicts if prices will rise/fall</li><li>Recommends best time to book</li><li>Price freeze option</li></ul><h2>Learning New Skills</h2><h3>AI Learning Platforms</h3><ul><li><strong>Skillshare:</strong> AI-recommended courses, personalized paths</li><li><strong>YouTube:</strong> AI algorithm creates playlists</li><li><strong>ChatGPT Tutor:</strong> Custom learning programs</li></ul>`,
+                            quiz: { questions: [{ question: "Hopper predicts?", options: ["Weather", "Flight prices", "Reviews", "Ratings"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 7: AI Communication & Relationships",
+                    lessons: [
+                        {
+                            title: "7.1 Social Media & Relationships",
+                            content: `<h2>Social Media Management</h2><h3>Buffer AI Assistant (buffer.com)</h3><ul><li>Suggests post captions</li><li>Optimal posting times</li><li>Hashtag recommendations</li><li>Schedule posts</li><li>Performance analytics</li></ul><h3>ChatGPT Content Creator</h3><div class="code-block"><code>Prompt: "Generate 10 engaging Instagram captions 
+about coffee, with relevant hashtags and emojis"</code></div><h2>Relationship Advice</h2><h3>ChatGPT Relationship Coach</h3><div class="code-block"><code>Prompt: "My friend is upset with me. Help me write 
+an apology text that is genuine and specific. 
+Background: [explain situation]"</code></div><h3>Pi AI (pi.ai)</h3><ul><li><strong>Cost:</strong> FREE</li><li><strong>Features:</strong> Conversational AI, empathetic responses, daily check-ins</li></ul><h2>Dating Profile Help</h2><h3>ChatGPT Dating Helper</h3><div class="code-block"><code>Prompt: "Review and improve my dating profile bio. 
+Make it genuine, interesting, and appealing. 
+Current bio: [paste]"</code></div><h3>RIZZ AI (Dating Coach)</h3><ul><li>Conversation starters</li><li>Response suggestions</li><li>Profile feedback</li></ul>`,
+                            quiz: { questions: [{ question: "Buffer suggests?", options: ["Code", "Post captions", "Videos", "Music"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 8: Privacy & Safety",
+                    lessons: [
+                        {
+                            title: "8.1 Protecting Your Data",
+                            content: `<h2>Important Warnings</h2><h3>❌ Never Share with AI:</h3><ul><li>Passwords</li><li>Credit card details</li><li>Social security numbers</li><li>Private medical information</li><li>Confidential company data</li></ul><h3>❌ Don't Trust Blindly:</h3><ul><li>AI can hallucinate (make up facts)</li><li>Always verify important information</li><li>Check sources for research</li><li>Don't use for medical/legal advice without verification</li></ul><h3>✅ Do:</h3><ul><li>Use incognito/private browsing for sensitive queries</li><li>Read privacy policies</li><li>Understand data usage</li><li>Keep software updated</li></ul><h2>Privacy-Focused Tools</h2><h3>1. DuckDuckGo AI Chat</h3><ul><li>Anonymous AI chat</li><li>No data stored</li></ul><h3>2. Brave Leo</h3><ul><li>Built into Brave browser</li><li>Privacy-first</li><li>No tracking</li></ul><h3>3. Local AI Models</h3><ul><li><strong>LM Studio:</strong> Run AI locally</li><li><strong>GPT4All:</strong> Private, offline AI</li></ul>`,
+                            quiz: { questions: [{ question: "Never share with AI?", options: ["Ideas", "Questions", "Passwords", "Topics"], correct: 2 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 9: Automation & Workflows",
+                    lessons: [
+                        {
+                            title: "9.1 Connect AI Tools Together",
+                            content: `<h2>Zapier AI Automation</h2><h3>Access: zapier.com (FREE tier)</h3><ul><li>Connect 6000+ apps</li><li>AI suggestions for workflows</li></ul><h3>Example Workflow:</h3><div class="code-block"><code>When email received →
+AI summarizes →
+Adds to Notion database →
+Sends Slack notification</code></div><h2>Smart Home Automation</h2><h3>IFTTT Example:</h3><div class="code-block"><code>If sunset →
+Turn on smart lights →
+Set temperature →
+Play music</code></div><h2>Make.com Workflows</h2><ul><li><strong>Access:</strong> make.com (FREE tier)</li><li><strong>Visual automation builder</strong></li><li><strong>More complex than Zapier</strong></li></ul><h2>IFTTT Simple Automations</h2><ul><li><strong>Access:</strong> ifttt.com (FREE basic)</li><li><strong>Features:</strong> Simple automations, smart home integration</li></ul>`,
+                            quiz: { questions: [{ question: "Zapier connects how many apps?", options: ["100", "1000", "6000+", "10000"], correct: 2 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 10: Staying Up-to-Date & Quick Reference",
+                    lessons: [
+                        {
+                            title: "10.1 AI News & Communities",
+                            content: `<h2>AI News Sources</h2><div class="key-points"><h4>Stay Updated With</h4><ul><li><strong>The Batch</strong> (deeplearning.ai) - FREE newsletter</li><li><strong>Ben's Bites</strong> - Daily AI news</li><li><strong>AI Breakfast</strong> - Morning digest</li><li><strong>Matt Wolfe</strong> - Weekly AI tool reviews</li><li><strong>AI Explained</strong> - Deep dives</li><li><strong>The AI Advantage</strong> - Tutorials</li></ul></div><h3>Communities</h3><ul><li>r/artificial on Reddit</li><li>AI Discord servers</li><li>Twitter/X AI creators</li></ul><h2>Weekly Challenge</h2><div class="code-block"><code>Week 1: Learning
+- Set up ChatGPT, Perplexity
+- Create study system with AI
+- Try 3 learning tools
+- Report findings
+
+Week 2: Productivity
+- Automate 1 work task
+- Set up meeting transcription
+- Organize email with AI
+- Document time saved
+
+Week 3: Creativity
+- Create 1 AI art project
+- Write 1 story/song
+- Edit 1 video with AI
+- Share results
+
+Week 4: Optimization
+- Review all tools used
+- Calculate time/money saved
+- Plan future AI usage
+- Share transformation report!</code></div>`,
+                            quiz: { questions: [{ question: "The Batch is from?", options: ["YouTube", "deeplearning.ai", "Twitter", "Reddit"], correct: 1 }] }
+                        },
+                        {
+                            title: "10.2 Success Stories & Final Project",
+                            content: `<h2>Real-Life Success Stories</h2><h3>Story 1: Sarah - College Student</h3><div class="code-block"><code>BEFORE AI:
+- 4 hours studying per day
+- Struggled with note-taking
+- Stressed about essays
+
+WITH AI:
+- 2 hours studying (50% time saved!)
+- Uses Otter.ai for lecture notes
+- ChatGPT for essay outlines
+- Quizlet AI for flashcards
+
+RESULT: Better grades, more free time! ✓</code></div><h3>Story 2: James - Freelance Designer</h3><div class="code-block"><code>BEFORE AI:
+- 8 hours per project
+- Limited to 3 clients/week
+- Struggled with copywriting
+
+WITH AI:
+- 4 hours per project
+- 6+ clients/week (doubled income!)
+- Uses Midjourney for concepts
+- ChatGPT writes copy
+- Canva AI speeds design
+
+RESULT: $3000/month → $7000/month ✓</code></div><h3>Story 3: Maria - Working Parent</h3><div class="code-block"><code>BEFORE AI:
+- Overwhelmed with tasks
+- Late paying bills
+- No meal planning
+
+WITH AI:
+- Reclaim AI manages calendar
+- Trim negotiates bills (saves $40/month)
+- ChatGPT plans meals
+- Alexa automates shopping lists
+
+RESULT: 2+ hours free per day! ✓</code></div><h2>30-Day AI Challenge</h2><ul><li>Week 1: Learn core tools</li><li>Week 2: Implement in work</li><li>Week 3: Try creative uses</li><li>Week 4: Track results & share!</li></ul>`,
+                            quiz: { questions: [{ question: "James income increased to?", options: ["$5000", "$7000", "$10000", "$15000"], correct: 1 }] }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        let currentModuleIndex = 0;
+        let currentLessonIndex = 0;
+        let completedLessons = new Set();
+        let bookmarkedLessons = new Set();
+
+        function renderCourse() {
+            const container = document.getElementById('modulesContainer');
+            container.innerHTML = '';
+            courseData.modules.forEach((module, mIdx) => {
+                const moduleEl = document.createElement('div');
+                moduleEl.className = 'module-item';
+                moduleEl.innerHTML = `
+                    <div class="module-toggle" onclick="toggleModule(${mIdx})">
+                        <span class="module-name">${module.name} (${module.lessons.length})</span>
+                        <i class="fas fa-chevron-down module-icon"></i>
+                    </div>
+                    <div class="lessons-list">
+                        ${module.lessons.map((lesson, lIdx) => `
+                            <div class="lesson-link" onclick="loadLesson(${mIdx}, ${lIdx})">
+                                <i class="fas fa-book"></i>
+                                ${lesson.title}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(moduleEl);
+            });
+            loadLesson(0, 0);
+        }
+
+        function toggleModule(index) {
+            const modules = document.querySelectorAll('.module-item');
+            modules[index].classList.toggle('expanded');
+        }
+
+        function loadLesson(modIdx, lesIdx) {
+            currentModuleIndex = modIdx;
+            currentLessonIndex = lesIdx;
+            const lesson = courseData.modules[modIdx].lessons[lesIdx];
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonContent').innerHTML = lesson.content;
+            const quizSection = document.getElementById('quizSection');
+            if (lesson.quiz && lesson.quiz.questions.length > 0) {
+                quizSection.classList.add('show');
+                renderQuiz(lesson.quiz.questions);
+            } else {
+                quizSection.classList.remove('show');
+            }
+            updateActiveLesson();
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function updateActiveLesson() {
+            document.querySelectorAll('.lesson-link').forEach(el => el.classList.remove('active'));
+            const lessons = document.querySelectorAll('.lesson-link');
+            let index = 0;
+            for (let m = 0; m < currentModuleIndex; m++) {
+                index += courseData.modules[m].lessons.length;
+            }
+            index += currentLessonIndex;
+            if (lessons[index]) lessons[index].classList.add('active');
+        }
+
+        function renderQuiz(questions) {
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = questions.map((q, idx) => `
+                <div class="quiz-question">
+                    <div class="question-text">${idx + 1}. ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option" onclick="checkAnswer(${idx}, ${oIdx}, ${q.correct})">
+                                <span class="option-letter">${String.fromCharCode(65 + oIdx)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkAnswer(qIdx, aIdx, correct) {
+            const options = document.querySelectorAll(`.quiz-question:nth-child(${qIdx + 1}) .option`);
+            options.forEach((opt, idx) => {
+                opt.classList.remove('correct', 'incorrect');
+                if (idx === correct) opt.classList.add('correct');
+                else if (idx === aIdx && aIdx !== correct) opt.classList.add('incorrect');
+            });
+        }
+
+        function nextLesson() {
+            let total = 0, current = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) current = total;
+                    total++;
+                }
+            }
+            if (current < total - 1) {
+                let idx = current + 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function previousLesson() {
+            let total = 0, current = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) current = total;
+                    total++;
+                }
+            }
+            if (current > 0) {
+                let idx = current - 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function updateProgress() {
+            let total = 0, completed = 0;
+            courseData.modules.forEach(m => total += m.lessons.length);
+            completed = completedLessons.size;
+            const percent = Math.round((completed / total) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressCount').textContent = `${completed}/${total}`;
+        }
+
+        function markComplete() {
+            const total = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            completedLessons.add(idx);
+            updateProgress();
+            const btn = event.target;
+            btn.textContent = '✓ Marked Complete';
+            setTimeout(() => { btn.textContent = '✓ Mark as Complete'; }, 2000);
+        }
+
+        function bookmarkLesson() {
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            bookmarkedLessons.add(idx);
+            const btn = event.target;
+            btn.textContent = '✓ Bookmarked';
+            btn.style.borderColor = '#FFD700';
+            btn.style.color = '#FFD700';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="far fa-bookmark"></i> Bookmark This Lesson';
+                btn.style.borderColor = '';
+                btn.style.color = '';
+            }, 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', renderCourse);
+    </script>
+</body>
+</html>

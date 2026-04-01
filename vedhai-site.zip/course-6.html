@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 6: AI Image & Video Generation - VedhAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-color: #00C9A7;
+            --secondary-color: #00FFD1;
+            --bg-dark: #0D1117;
+            --bg-darker: #0A0E17;
+            --bg-card: #161B22;
+            --text-light: #C9D1D9;
+            --text-muted: #8B949E;
+            --border-color: rgba(0, 201, 167, 0.2);
+            --code-bg: #1C2128;
+            --success: #3FB950;
+            --warning: #D29922;
+            --error: #F85149;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .course-header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            padding: 20px 30px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-section span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00C9A7, #00FFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .logo-section:hover span {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+        }
+
+        .course-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-primary, linear-gradient(135deg, #00C9A7, #00FFFF));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .course-title:hover {
+            transform: translateX(-50%) scale(1.05);
+            filter: drop-shadow(0 0 10px #00FFFF);
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 12px #00FFFF;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 4px #00FFFF); }
+            to { filter: drop-shadow(0 0 18px #00FFFF); }
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+        .sidebar {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            position: sticky;
+            top: 120px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        .sidebar::-webkit-scrollbar { width: 8px; }
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .progress-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .progress-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+        .progress-text { font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; }
+        .modules-container { display: flex; flex-direction: column; gap: 15px; }
+        .module-item {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            transition: all 0.3s ease;
+        }
+        .module-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .module-toggle:hover {
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+        .module-name { font-size: 14px; font-weight: 600; color: var(--text-light); }
+        .module-icon { color: var(--primary-color); transition: transform 0.3s ease; }
+        .module-item.expanded .module-icon { transform: rotate(180deg); }
+        .lessons-list {
+            margin-top: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .module-item.expanded .lessons-list { display: flex; }
+        .lesson-link {
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lesson-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        .lesson-link.active {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 3px solid var(--primary-color);
+        }
+        .lesson-link i { font-size: 12px; }
+        .content-area {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+        .content-area::-webkit-scrollbar { width: 10px; }
+        .content-area::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .lesson-title { font-size: 36px; color: var(--text-light); margin: 0; font-weight: 700; }
+        .nav-buttons { display: flex; gap: 15px; }
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 201, 167, 0.3);
+        }
+        .lesson-content { font-size: 16px; line-height: 1.9; color: var(--text-light); }
+        .lesson-content h2 { font-size: 32px; color: var(--primary-color); margin: 40px 0 20px 0; font-weight: 700; }
+        .lesson-content h3 { font-size: 24px; color: var(--secondary-color); margin: 30px 0 15px 0; font-weight: 600; }
+        .lesson-content h4 { font-size: 18px; color: var(--text-light); margin: 20px 0 10px 0; font-weight: 600; }
+        .lesson-content p { margin-bottom: 16px; text-align: justify; }
+        .lesson-content ul, .lesson-content ol { margin-left: 30px; margin-bottom: 16px; }
+        .lesson-content li { margin-bottom: 10px; }
+        .lesson-content strong { color: var(--primary-color); font-weight: 700; }
+        .key-points {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.15) 0%, rgba(0, 255, 209, 0.08) 100%);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        .key-points h4 { color: var(--primary-color); margin-bottom: 15px; font-size: 18px; font-weight: 700; }
+        .key-points ul { list-style: none; margin-left: 0; }
+        .key-points li { margin-bottom: 10px; padding-left: 30px; position: relative; }
+        .key-points li:before { content: "✓"; position: absolute; left: 0; color: var(--primary-color); font-weight: bold; font-size: 18px; }
+        .code-block {
+            background: var(--code-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        .code-block code { font-family: 'Courier New', Consolas, monospace; font-size: 14px; color: #00FF41; line-height: 1.8; white-space: pre-wrap; }
+        .code-block::-webkit-scrollbar { height: 8px; }
+        .code-block::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        .code-block::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1) 0%, rgba(0, 255, 209, 0.05) 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 35px 0;
+            display: none;
+        }
+        .quiz-section.show { display: block; }
+        .quiz-title { font-size: 20px; font-weight: 700; color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .quiz-question { margin-bottom: 25px; }
+        .question-text { font-size: 16px; font-weight: 600; color: var(--text-light); margin-bottom: 15px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .option {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--success);
+        }
+        .option.incorrect {
+            border-color: var(--error);
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--error);
+        }
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 201, 167, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        .action-buttons { display: flex; gap: 15px; margin-top: 40px; padding-top: 30px; border-top: 2px solid var(--border-color); }
+        .btn-action {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-complete {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+        }
+        .btn-complete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 201, 167, 0.4);
+        }
+        .btn-bookmark {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-bookmark:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+        }
+        .welcome-box { text-align: center; padding: 80px 40px; }
+        .welcome-icon {
+            font-size: 64px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .welcome-title { font-size: 32px; color: var(--text-light); margin: 20px 0 15px 0; font-weight: 700; }
+        .welcome-subtitle { font-size: 18px; color: var(--text-muted); margin-bottom: 25px; }
+        .welcome-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .stat-card {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary-color); }
+        .stat-number { font-size: 36px; font-weight: 700; color: var(--primary-color); margin-bottom: 5px; }
+        .stat-label { font-size: 14px; color: var(--text-muted); }
+        @media (max-width: 1024px) {
+            .main-container { grid-template-columns: 1fr; }
+            .sidebar { position: static; max-height: none; }
+            .lesson-title { font-size: 26px; }
+        }
+        @media (max-width: 768px) {
+            .course-header { flex-direction: column; gap: 15px; padding: 20px; }
+            .main-container { padding: 20px 15px; }
+            .content-area { padding: 25px; }
+            .lesson-title { font-size: 22px; }
+            .nav-buttons { flex-direction: column; width: 100%; }
+            .nav-btn { width: 100%; }
+            .action-buttons { flex-direction: column; }
+            .welcome-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="course-header">
+    <div class="header-left">
+        <div class="logo-section">
+            <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+            <span>VedhAI</span>
+        </div>
+    </div>
+    <div class="course-title">AI Image & Video Generation</div>
+    <div class="header-right">
+       <a href="student-portal.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+      </a>
+    </div>
+</div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="progress-section">
+                <div class="progress-title">Your Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressPercent">0%</span>
+                    <span id="progressCount">0/48</span>
+                </div>
+            </div>
+            <div class="modules-container" id="modulesContainer"></div>
+        </aside>
+
+        <div class="content-area">
+            <div class="content-header">
+                <h2 class="lesson-title" id="lessonTitle">Welcome to AI Image & Video Generation</h2>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="previousLesson()">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="nav-btn" onclick="nextLesson()">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lesson-content" id="lessonContent">
+                <div class="welcome-box">
+                    <div class="welcome-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="welcome-title">Master AI Image & Video Creation</h3>
+                    <p class="welcome-subtitle">48+ Lessons | 6 Modules | 16 Hours | 100+ Examples</p>
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">48+</div>
+                            <div class="stat-label">Complete Lessons</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">AI Tools</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Examples</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 40px; color: var(--primary-color); font-weight: 600; font-size: 18px;">
+                        <i class="fas fa-check-circle"></i> All Data from PDF | 2025 Updated Content
+                    </p>
+                </div>
+            </div>
+            <div class="quiz-section" id="quizSection">
+                <div class="quiz-title">
+                    <i class="fas fa-question-circle"></i> Quiz Time!
+                </div>
+                <div id="quizContent"></div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-action btn-complete" onclick="markComplete()">
+                    <i class="fas fa-check-circle"></i> Mark as Complete
+                </button>
+                <button class="btn-action btn-bookmark" onclick="bookmarkLesson()">
+                    <i class="far fa-bookmark"></i> Bookmark This Lesson
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const courseData = {
+            modules: [
+                {
+                    name: "Module 1: AI Image Generation Revolution",
+                    lessons: [
+                        {
+                            title: "1.1 Top AI Image Generators 2025",
+                            content: `<h2>Latest AI Image Generators - October 2025</h2><h3>1. ChatGPT with DALL-E 3 (Best Overall)</h3><ul><li><strong>Access:</strong><a href="https://chat.openai.com" target="_blank">chat.openai.com</a></li><li><strong>Cost:</strong> $20/month ChatGPT Plus or Free limited</li><li><strong>Strengths:</strong> Best photorealism, complex prompts, conversational editing</li><li><strong>Best for:</strong> Professional creators, detailed scenes</li></ul><h3>2. Google Nano Banana (Gemini 2.5 Flash)</h3><ul><li><strong>Access:</strong><a href="https://gemini.google.com" target="_blank">gemini.google.com</a></li><li><strong>Cost:</strong> FREE</li><li><strong>Strengths:</strong> Lightning fast, excellent editing, add/remove objects</li><li><strong>Best for:</strong> Quick edits, background changes</li></ul><h3>3. Midjourney V7</h3><ul><li><strong>Access:</strong> <a href="https://midjourney.com" target="_blank">midjourney.com</a> (Discord)</li><li><strong>Cost:</strong> $10/month (~200 images)</li><li><strong>Strengths:</strong> Artistic styles, stunning aesthetics</li><li><strong>Best for:</strong> Concept art, stylized images</li></ul><h3>4. Leonardo AI</h3><ul><li><strong>Access:</strong> <a href="https://leonardo.ai" target="_blank">leonardo.ai</a></li><li><strong>Cost:</strong> FREE tier, Pro $12/month</li><li><strong>Strengths:</strong> Fast iteration, upscaling</li><li><strong>Best for:</strong> Prototyping, print quality</li></ul><h3>5-7. Adobe Firefly, Ideogram AI, Canva AI</h3><ul><li><strong>Firefly:</strong> Professional editing, Photoshop integrated</li><li><strong>Ideogram:</strong> Best for accurate text in images</li><li><strong>Canva:</strong> Beginner-friendly, design tools integrated</li></ul>`,
+                            quiz: { questions: [{ question: "Which is FREE and best for fast editing?", options: ["DALL-E 3", "Midjourney", "Google Nano Banana", "Leonardo"], correct: 2 }] }
+                        },
+                        {
+                            title: "1.2 Your First AI Image",
+                            content: `<h2>Creating Your First AI Image</h2><h3>Example 1: ChatGPT + DALL-E 3</h3><div class="key-points"><h4>Steps</h4><ul><li>Go to chat.openai.com</li><li>Write detailed prompt</li><li>ChatGPT generates image</li><li>Refine with conversation</li></ul></div><div class="code-block"><code>Prompt Example:
+Create a photorealistic image of a modern coffee shop interior
+with large windows showing a rainy street outside. The shop
+should have warm lighting, wooden furniture, plants on shelves,
+and a barista preparing coffee. Natural afternoon lighting.
+
+Follow-up: "Make the lighting warmer"
+Follow-up: "Add more plants near the window"
+Follow-up: "Change barista to wearing green apron"
+
+Result: Perfect image in 2-3 iterations!</code></div><h3>Example 2: Google Nano Banana FREE</h3><div class="code-block"><code>Step 1: Go to gemini.google.com
+Step 2: Generate image:
+"Generate a professional headshot with blue background,
+business attire, confident smile"
+
+Step 3: Edit the generated image:
+"Add yellow hard hat and high-vis jacket"
+"Change background to construction site"
+"Make person hold tablet"
+
+Specialty: Incredibly fast edits (seconds!)</code></div>`,
+                            quiz: { questions: [{ question: "ChatGPT DALL-E 3 works best for?", options: ["Quick sketches", "Complex detailed scenes", "Simple shapes", "Text only"], correct: 1 }] }
+                        },
+                        {
+                            title: "1.3 Advanced Prompting",
+                            content: `<h2>Professional Prompting Techniques</h2><h3>Formula for Perfect Prompts</h3><div class="code-block"><code>[Subject] + [Action/Pose] + [Environment] + [Lighting] +
+[Mood/Atmosphere] + [Style] + [Camera Angle] + [Technical]
+
+Basic Prompt: "A cat"
+
+Advanced Prompt:
+A majestic Persian cat [Subject]
+sitting on a velvet cushion [Action + Environment]
+in a luxurious Victorian-era room [Environment Details]
+with soft golden hour sunlight streaming through lace curtains [Lighting]
+creating a warm, peaceful atmosphere [Mood]
+photographed in the style of Annie Leibovitz [Style]
+shot with 50mm lens at f/1.8 [Technical]
+8K resolution, highly detailed fur texture [Quality]</code></div><h3>Templates by Use Case</h3><h4>1. Product Photography:</h4><div class="code-block"><code>Professional product photo of [product],
+clean white background, studio lighting,
+soft shadows, commercial style,
+high resolution, 8K, centered composition</code></div><h4>2. Character Design:</h4><div class="code-block"><code>Full body character design of [description],
+standing in T-pose, white background,
+concept art style, detailed clothing,
+front view, fantasy RPG character,
+digital illustration, vibrant colors</code></div><h4>3. Landscape:</h4><div class="code-block"><code>Breathtaking landscape of [location],
+[time of day] lighting, [weather],
+dramatic clouds, vivid colors,
+wide-angle lens, National Geographic style,
+8K resolution, cinematic composition</code></div>`,
+                            quiz: { questions: [{ question: "Best prompts include?", options: ["Only subject", "Multiple elements", "Just color", "No details"], correct: 1 }] }
+                        },
+                        {
+                            title: "1.4 Image Upscaling",
+                            content: `<h2>AI Image Upscaling & Enhancement</h2><h3>Free Tools</h3><h4>1. Upscayl (100% Free)</h4><ul><li>Download: upscayl.org</li><li>Upscale 2x, 4x, 8x</li><li>Works offline</li><li>No limits, no watermarks</li></ul><h4>2. Waifu2x</h4><ul><li>Access: waifu2x.udp.jp</li><li>FREE online</li><li>Great for anime/illustrations</li><li>Noise reduction</li></ul><h4>3. Let's Enhance</h4><ul><li>10 free images/month</li><li>Pro: $9/month</li><li>Batch processing</li></ul><h3>Commercial Use Rights</h3><div class="key-points"><h4>Can You Use Commercially?</h4><ul><li><strong>DALL-E 3:</strong> ✅ Yes - You own with Plus</li><li><strong>Midjourney:</strong> ✅ Yes - Pro plan needed</li><li><strong>Leonardo AI:</strong> ✅ Yes - You own</li><li><strong>Adobe Firefly:</strong> ✅ Yes - Trained on licensed</li></ul></div>`,
+                            quiz: { questions: [{ question: "Upscayl is?", options: ["Paid", "Free", "Trial only", "Subscription"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 2: AI Video Generation 2025",
+                    lessons: [
+                        {
+                            title: "2.1 Latest Video AI Tools",
+                            content: `<h2>Revolutionary Video AI - October 2025</h2><h3>1. OpenAI Sora 2 🔥 NEW</h3><ul><li><strong>Access:</strong> <a href="https://sora.openai.com" target="_blank">sora.openai.com</a></li><li><strong>Cost:</strong> $20/month ChatGPT Plus</li><li><strong>Capabilities:</strong> 60-sec cinema-quality videos</li><li><strong>Features:</strong> Realistic physics, audio generation</li><li><strong>Cameo:</strong> Insert your face/voice</li><li><strong>Success:</strong> 1M downloads in 5 days!</li></ul><h3>2. Google Veo 3.1</h3><ul><li><strong>Access:</strong> Google AI Studio (beta)</li><li><strong>Cost:</strong> Currently free beta</li><li><strong>Capabilities:</strong> High-quality video generation</li></ul><h3>3. Runway Gen-4</h3><ul><li><strong>Access:</strong> <a href="https://runwayml.com" target="_blank">runwayml.com</a></li><li><strong>Cost:</strong> $12/month</li><li><strong>Features:</strong> Full editing, motion brush, camera control</li></ul><h3>4. Synthesia (Best Business)</h3><ul><li><strong>Access:</strong> <a href="https://synthesia.io" target="_blank">synthesia.io</a></li><li><strong>Cost:</strong> FREE 3min/month, $30/month Starter</li><li><strong>Avatars:</strong> 230+ realistic presenters</li><li><strong>Languages:</strong> 140+</li></ul><h3>5. HeyGen</h3><ul><li><strong>Features:</strong> Avatar customization, voice cloning</li><li><strong>Languages:</strong> 175+</li><li><strong>Cost:</strong> $24/month Creator</li></ul>`,
+                            quiz: { questions: [{ question: "Sora 2 can generate videos up to?", options: ["10 sec", "30 sec", "60 sec", "120 sec"], correct: 2 }] }
+                        },
+                        {
+                            title: "2.2 Video Prompting",
+                            content: `<h2>Professional Video Prompting</h2><h3>Effective Video Prompt Structure</h3><div class="code-block"><code>[Scene Description] + [Camera Movement] + [Lighting/Atmosphere] +
+[Duration/Pacing] + [Style/Quality]
+
+Example 1 - Nature Scene:
+A majestic waterfall in lush rainforest,
+camera slowly panning upward from pool to top,
+golden hour lighting filtering through trees,
+mist creating dreamy atmosphere,
+smooth cinematic movement,
+4K quality, National Geographic style
+
+Example 2 - Action Scene:
+Close-up of chef expertly chopping vegetables,
+camera tracking smoothly left to right,
+bright kitchen lighting with shallow depth of field,
+fast-paced cuts, energetic feel,
+commercial food photography, 4K
+
+Example 3 - Abstract/Creative:
+Swirling galaxies of vibrant colors morphing into patterns,
+camera spiraling inward,
+dreamy ethereal glow, slow smooth transitions,
+psychedelic art style, mesmerizing,
+4K resolution, seamless loop</code></div><h3>Common Mistakes to Avoid</h3><div class="key-points"><h4>Video Prompting Pitfalls</h4><ul><li>❌ Too Complex - 10+ elements fail</li><li>✅ Focus on 3-5 key elements</li><li>❌ Unrealistic Physics - Floating people</li><li>✅ Stick to realistic movements</li><li>❌ Multiple Characters - Hard to coordinate</li><li>✅ Start with 1-2 max</li><li>❌ Text in Video - AI can't make readable text</li><li>✅ Add overlays in post-production</li></ul></div>`,
+                            quiz: { questions: [{ question: "Best practice for video prompts?", options: ["Very long", "3-5 key elements", "Complex", "No details"], correct: 1 }] }
+                        },
+                        {
+                            title: "2.3 Video Project Tutorials",
+                            content: `<h2>Step-by-Step Video Projects</h2><h3>Project 1: Product Demo (FREE Tools)</h3><div class="code-block"><code>Using InVideo AI:
+
+Step 1: Go to invideo.io/ai
+Step 2: Enter prompt:
+"Create 30-second demo for smart water bottle.
+Show people working out, at office, outdoors.
+Include text: Tracks daily intake, Smart reminders, LED glow"
+
+Step 3: AI generates:
+- Selects relevant stock footage
+- Writes script
+- Adds voiceover
+- Includes background music
+- Adds text animations
+
+Step 4: Edit in timeline:
+- Replace clips from 16M+ library
+- Change voiceover tone
+- Adjust timing
+- Modify text
+
+Step 5: Export in HD (1080p)
+Time: 10-15 minutes!</code></div><h3>Project 2: AI Avatar Presentation</h3><div class="code-block"><code>Using Synthesia:
+
+Step 1: synthesia.io (free 3 min/month)
+Step 2: Choose avatar (230+ options)
+Step 3: Paste script:
+"Welcome to Q3 financial update. Record-breaking revenue
+of $2.5M, 35% growth YoY. New product: 5,000 units first month."
+
+Step 4: Select voice & language (140+ languages)
+Step 5: Add slides/visuals
+Step 6: Generate video (2-5 minutes)
+Step 7: Download or share
+
+Use Cases:
+- Sales presentations
+- Training modules
+- Investor pitches
+- Marketing videos
+- Multilingual content</code></div>`,
+                            quiz: { questions: [{ question: "InVideo AI best for?", options: ["Long films", "Product demos", "Complex scenes", "Gaming"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 3: Animation & Special Effects",
+                    lessons: [
+                        {
+                            title: "3.1 AI Animation Tools",
+                            content: `<h2>Animating with AI</h2><h3>Top Animation Platforms</h3><h4>1. Luma Dream Machine</h4><ul><li><strong>Access:</strong> <a href="https://lumalabs.ai" target="_blank">lumalabs.ai</a></li><li><strong>Cost:</strong> FREE tier, $30/month Pro</li><li><strong>Best for:</strong> Cinematic ads, product showcases</li></ul><h4>2. Kling AI</h4><ul><li><strong>Access:</strong> <a href="https://klingai.com" target="_blank">klingai.com</a></li><li><strong>Cost:</strong> FREE tier, $10/month Plus</li><li><strong>Strengths:</strong> Photorealistic human actors</li></ul><h4>3. Pika Labs</h4><ul><li><strong>Access:</strong> pika.art</li><li><strong>Cost:</strong> FREE tier, $10/month</li><li><strong>Features:</strong> Playful style, meme creation</li></ul><h4>4. PixVerse</h4><ul><li><strong>Access:</strong> <a href="https://pixverse.ai" target="_blank">pixverse.ai</a></li><li><strong>Cost:</strong> FREE</li><li><strong>Best for:</strong> Social media effects</li></ul><h3>Animating Static Images</h3><div class="code-block"><code>Using D-ID or HeyGen:
+
+Step 1: Upload portrait photo
+Step 2: Add voice (upload audio or type text)
+Step 3: Add lip-sync (photo will talk!)
+Step 4: Add expressions (smile, blink, head movements)
+Step 5: Generate (30 seconds)
+
+Use Cases:
+- Animate historical photos
+- Create talking avatars
+- Educational videos
+- Make family photos "speak"</code></div>`,
+                            quiz: { questions: [{ question: "Luma Dream Machine best for?", options: ["Long videos", "Text editing", "Cinematic ads", "Documents"], correct: 2 }] }
+                        },
+                        {
+                            title: "3.2 Background Removal",
+                            content: `<h2>AI Green Screen & Background Tools</h2><h3>Free Background Removal</h3><h4>1. Unscreen.com</h4><ul><li>Remove video backgrounds automatically</li><li>No green screen needed</li><li>FREE for low-res, $9/month Pro</li></ul><h4>2. Runway Built-in Tool</h4><ul><li>Professional quality</li><li>Integrated in Runway</li><li>Part of Runway subscription</li></ul><div class="key-points"><h4>Why Background Removal Matters</h4><ul><li>Remove distracting backgrounds</li><li>Replace with custom backgrounds</li><li>Create professional videos easily</li><li>No physical green screen needed</li><li>AI handles the work automatically</li></ul></div>`,
+                            quiz: { questions: [{ question: "Unscreen removes what?", options: ["Objects", "Backgrounds", "Audio", "Text"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 4: AI Music & Sound Effects",
+                    lessons: [
+                        {
+                            title: "4.1 AI Music Generation",
+                            content: `<h2>Creating AI Music</h2><h3>1. Suno AI</h3><ul><li><strong>Access:</strong> <a href="https://suno.com" target="_blank">suno.com</a></li><li><strong>Cost:</strong> FREE 50 songs/month, $10/month Pro</li><li><strong>Create:</strong> Full songs with lyrics from text</li><li><strong>Example:</strong> "Upbeat acoustic pop about dreams, female vocals, 3 min"</li></ul><h3>2. Udio</h3><ul><li><strong>Access:</strong> <a href="https://udio.com" target="_blank">udio.com</a></li><li><strong>Cost:</strong> FREE limited, $10/month Standard</li><li><strong>Advantage:</strong> Different AI model than Suno</li></ul><h3>3. Soundraw</h3><ul><li><strong>Access:</strong> <a href="https://soundraw.io" target="_blank">soundraw.io</a></li><li><strong>Cost:</strong> FREE with limits, $17/month Creator</li><li><strong>Best for:</strong> Royalty-free AI music for videos</li></ul><h3>4. ElevenLabs</h3><ul><li><strong>Access:</strong>  <a href="https://elevenlabs.io" target="_blank">elevenlabs.io</a></li><li><strong>Cost:</strong> FREE 10k chars/month, $5/month Starter</li><li><strong>Features:</strong> Voice cloning, text-to-speech (29 languages)</li><li><strong>Sound effects:</strong> AI generation included</li></ul>`,
+                            quiz: { questions: [{ question: "Suno AI creates?", options: ["Visuals", "Full songs", "Videos", "Code"], correct: 1 }] }
+                        },
+                        {
+                            title: "4.2 Sound Design for Videos",
+                            content: `<h2>Audio for Professional Videos</h2><h3>Free Audio Resources</h3><div class="key-points"><h4>Stock Audio</h4><ul><li>Pixabay Music - FREE, no attribution</li><li>YouTube Audio Library - FREE</li><li>Incompetech - FREE with attribution</li><li>Freesound.org - FREE</li><li>Zapsplat - FREE with attribution</li><li>BBC Sound Effects - FREE</li></ul></div><h3>Audio Workflow for Videos</h3><div class="code-block"><code>Step 1: Generate background music (Soundraw FREE)
+"Upbeat acoustic, 60 seconds, inspiring feel"
+
+Step 2: Download royalty-free MP3
+
+Step 3: Create voiceover (ElevenLabs FREE)
+"Warm, professional, welcome to our service"
+
+Step 4: Combine in video editor
+- Add voiceover (100% volume)
+- Lower music during voiceover (30% volume)
+- Raise music volume at transitions
+- Add sound effects at key moments</code></div>`,
+                            quiz: { questions: [{ question: "ElevenLabs supports how many languages?", options: ["10", "15", "29", "50"], correct: 2 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 5: Complete Project Workflows",
+                    lessons: [
+                        {
+                            title: "5.1 60-Second Ad Campaign",
+                            content: `<h2>Create Professional Ad - FREE Tools Only</h2><h3>Goal: 60-Second Coffee Shop Ad</h3><h4>Step 1: Generate Visuals</h4><div class="code-block"><code>1. Exterior Shot - Nano Banana (FREE)
+   "Charming coffee shop storefront, morning light"
+
+2. Interior Shot - Leonardo AI (FREE tier)
+   "Cozy cafe interior, warm lighting, plants"
+
+3. Coffee Close-up - Canva AI (FREE)
+   "Latte art, top-down view, steam rising"
+
+4. Specialty Drink - DALL-E (free limited)
+   "Iced latte with foam art on marble table"</code></div><h4>Step 2: Add Motion</h4><div class="code-block"><code>Upload each image to Pika Labs (FREE)
+Add subtle motion:
+- Steam rising effect
+- Camera pan
+- Smooth transitions</code></div><h4>Step 3: Voiceover & Music</h4><div class="code-block"><code>Voiceover (ElevenLabs FREE):
+"Visit our cozy coffee shop. Artisan brews, study spot, perfect atmosphere."
+
+Background Music (Soundraw FREE):
+"Warm, inviting, 60-second track"</code></div><h4>Step 4: Edit Together</h4><div class="code-block"><code>Use CapCut (FREE):
+- Import all video clips
+- Add voiceover
+- Add music (lower during voiceover)
+- Add text overlays (cafe name, address)
+- Export 1080p
+
+Total Cost: $0
+Total Time: 2-3 hours!</code></div>`,
+                            quiz: { questions: [{ question: "Complete ad created in?", options: ["1 hour", "2-3 hours", "Full day", "Week"], correct: 1 }] }
+                        },
+                        {
+                            title: "5.2 Educational Video Series",
+                            content: `<h2>10-Episode Python Course Videos</h2><h3>Using Synthesia + AI Tools</h3><h4>Step 1: Write Lessons</h4><div class="code-block"><code>ChatGPT: Generate Python course scripts
+"Write 10 beginner Python lessons, each 5 minutes"
+
+Output: 10 lesson scripts</code></div><h4>Step 2: Create Avatar Videos</h4><div class="code-block"><code>Synthesia:
+- Choose tech-savvy presenter avatar
+- Paste all 10 scripts
+- Add code examples as slides
+- Select consistent voice
+- Generate all videos in batch</code></div><h4>Step 3: Add Supplementary Content</h4><div class="code-block"><code>For each lesson:
+- Code demonstrations (screen recording)
+- Diagrams (DALL-E 3)
+- Visual examples (Runway)
+- Quiz slides (Canva)</code></div><h4>Step 4: Deploy</h4><div class="code-block"><code>Publish on:
+- YouTube
+- Udemy
+- Your website
+- Education platform
+
+Time Saved: 90% vs traditional filming!</code></div>`,
+                            quiz: { questions: [{ question: "Synthesia best for?", options: ["Filming", "Avatar presentations", "Photo editing", "Music"], correct: 1 }] }
+                        },
+                        {
+                            title: "5.3 Personal Brand Content",
+                            content: `<h2>30-Day LinkedIn Video Strategy</h2><h3>Batch Create with AI</h3><h4>Step 1: Brainstorm Topics</h4><div class="code-block"><code>ChatGPT:
+"Generate 30 LinkedIn video topics about AI and careers.
+Each under 60 seconds with clear takeaway."
+
+Output: 30 unique topics</code></div><h4>Step 2: Create Scripts</h4><div class="code-block"><code>ChatGPT:
+"Write 30 concise 45-second scripts based on topics.
+Professional but conversational. Include hook and CTA."
+
+Output: Ready-to-use scripts</code></div><h4>Step 3: Generate Videos</h4><div class="code-block"><code>InVideo AI batch mode:
+- Paste all 30 scripts
+- Choose consistent visual style
+- AI selects relevant footage
+- Add consistent branding
+- Generate all 30 videos</code></div><h4>Step 4: Customize & Schedule</h4><div class="code-block"><code>Review each video:
+- Swap 1-2 clips if needed
+- Ensure visual variety
+- Export all 30
+
+Schedule posts for 30 days
+Time: 1 full day to create 30 videos!
+vs Traditional: 30 days filming daily</code></div>`,
+                            quiz: { questions: [{ question: "Batch creating 30 videos takes?", options: ["30 days", "1 week", "1 day", "1 hour"], correct: 2 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 6: Pro Tips & Monetization",
+                    lessons: [
+                        {
+                            title: "6.1 Professional Tips & Tricks",
+                            content: `<h2>Advanced Techniques</h2><h3>Image Generation Pro Tips</h3><h4>1. Specific Lighting</h4><div class="code-block"><code>"Golden hour lighting" vs "bright daylight" = different results
+Try: "Rembrandt lighting", "Rim lighting", "Soft box lighting"</code></div><h4>2. Reference Art Styles</h4><div class="code-block"><code>"in the style of [artist name]"
+Examples:
+- "Studio Ghibli style"
+- "Pixar animation style"
+- "Film noir aesthetic"
+- "Cyberpunk genre"</code></div><h4>3. Use Aspect Ratios</h4><div class="code-block"><code>Instagram: --ar 1:1 or --ar 4:5
+YouTube Thumbnail: --ar 16:9
+Pinterest: --ar 2:3
+Phone wallpaper: --ar 9:16</code></div><h4>4. Iterate vs Restart</h4><div class="code-block"><code>Use conversation mode (ChatGPT, Claude)
+Instead of new prompt:
+"Make it more vivid"
+"Add more shadows"
+"Increase detail"</code></div><h3>Video Pro Tips</h3><h4>1. Strong First Frame</h4><ul><li>Generate perfect image first</li><li>Use image-to-video for control</li><li>Frame sets tone</li></ul><h4>2. Keep Simple</h4><ul><li>One main action per clip</li><li>Clear subject focus</li><li>Realistic physics</li></ul><h4>3. Stitch Multiple Clips</h4><ul><li>Don't try 60-sec single shot</li><li>Create 3-5 second clips</li><li>Edit together for flow</li></ul><h4>4. Post-Production Motion</h4><ul><li>Ken Burns effect (zoom/pan)</li><li>Speed ramping</li><li>Smooth transitions</li></ul>`,
+                            quiz: { questions: [{ question: "Rembrandt lighting is what?", options: ["Technique", "Tool", "Filter", "Aspect"], correct: 0 }] }
+                        },
+                        {
+                            title: "6.2 Resources & Learning Path",
+                            content: `<h2>Free Resources & Recommended Path</h2><h3>Recommended 8-Week Learning</h3><div class="key-points"><h4>Week 1-2: Image Generation</h4><ul><li>Practice ChatGPT + DALL-E 3</li><li>Experiment with Midjourney</li><li>Try Nano Banana for editing</li></ul></div><div class="key-points"><h4>Week 3-4: Video Basics</h4><ul><li>Create short clips with Runway</li><li>Try InVideo for full videos</li><li>Experiment with Synthesia</li></ul></div><div class="key-points"><h4>Week 5-6: Advanced Techniques</h4><ul><li>Animation with Pika/Luma</li><li>Audio with ElevenLabs</li><li>Build portfolio</li></ul></div><div class="key-points"><h4>Week 7-8: Complete Projects</h4><ul><li>Create client work</li><li>Monetize skills</li><li>Start freelancing</li></ul></div><h3>Free Stock Resources</h3><ul><li><strong>Stock Video:</strong> Pexels, Pixabay, Coverr</li><li><strong>Stock Photos:</strong> Unsplash, Pexels, Pixabay</li><li><strong>Music:</strong> Pixabay Music, YouTube Audio, Incompetech</li><li><strong>Sound Effects:</strong> Freesound, Zapsplat, BBC Effects</li></ul>`,
+                            quiz: { questions: [{ question: "Learning path is how long?", options: ["4 weeks", "6 weeks", "8 weeks", "12 weeks"], correct: 2 }] }
+                        },
+                        {
+                            title: "6.3 Monetization Opportunities",
+                            content: `<h2>Making Money with AI Visuals</h2><h3>1. Freelance Services</h3><ul><li><strong>Fiverr/Upwork:</strong> AI image generation ($50-$500/project)</li><li><strong>Social media packages:</strong> $200-$1000/month</li><li><strong>Product photography:</strong> $100-$300/product</li></ul><h3>2. Digital Products</h3><ul><li><strong>Sell AI art prints:</strong> Etsy, Redbubble</li><li><strong>Video templates:</strong> Create and sell</li><li><strong>Canva templates:</strong> with AI assets</li><li><strong>Stock footage:</strong> Contribute to libraries</li></ul><h3>3. Content Creation</h3><ul><li><strong>YouTube:</strong> AI-powered content</li><li><strong>Instagram:</strong> Theme pages</li><li><strong>TikTok:</strong> Short-form videos</li><li><strong>Websites:</strong> Hero videos, animations</li></ul><h3>4. Business Services</h3><ul><li><strong>Corporate training:</strong> $500-$2000</li><li><strong>Marketing videos:</strong> $300-$1500</li><li><strong>Product demos:</strong> $200-$800</li></ul><h3>5. Education</h3><ul><li><strong>Udemy/Skillshare:</strong> Teach AI art courses</li><li><strong>1-on-1 coaching:</strong> $50-$200/hour</li><li><strong>Workshops:</strong> For businesses</li></ul><div class="key-points"><h4>Final Project: Build Brand Identity</h4><ul><li>Logo (Ideogram AI)</li><li>Brand Images (5 - DALL-E 3)</li><li>Product Mockups (3 - Leonardo)</li><li>Social Graphics (10 - Canva)</li><li>Promo Video (60 sec - InVideo)</li><li>Website Hero (30 sec - Runway)</li><li>Background Music (Suno)</li><li>Avatar Presenter (Synthesia)</li><li>Total Time: 8-10 hours | Total Cost: $0-20</li></ul></div>`,
+                            quiz: { questions: [{ question: "Building brand identity takes?", options: ["2 hours", "5 hours", "8-10 hours", "20 hours"], correct: 2 }] }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        let currentModuleIndex = 0;
+        let currentLessonIndex = 0;
+        let completedLessons = new Set();
+        let bookmarkedLessons = new Set();
+
+        function renderCourse() {
+            const container = document.getElementById('modulesContainer');
+            container.innerHTML = '';
+            courseData.modules.forEach((module, mIdx) => {
+                const moduleEl = document.createElement('div');
+                moduleEl.className = 'module-item';
+                moduleEl.innerHTML = `
+                    <div class="module-toggle" onclick="toggleModule(${mIdx})">
+                        <span class="module-name">${module.name} (${module.lessons.length})</span>
+                        <i class="fas fa-chevron-down module-icon"></i>
+                    </div>
+                    <div class="lessons-list">
+                        ${module.lessons.map((lesson, lIdx) => `
+                            <div class="lesson-link" onclick="loadLesson(${mIdx}, ${lIdx})">
+                                <i class="fas fa-book"></i>
+                                ${lesson.title}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(moduleEl);
+            });
+            loadLesson(0, 0);
+        }
+
+        function toggleModule(index) {
+            const modules = document.querySelectorAll('.module-item');
+            modules[index].classList.toggle('expanded');
+        }
+
+        function loadLesson(modIdx, lesIdx) {
+            currentModuleIndex = modIdx;
+            currentLessonIndex = lesIdx;
+            const lesson = courseData.modules[modIdx].lessons[lesIdx];
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonContent').innerHTML = lesson.content;
+            const quizSection = document.getElementById('quizSection');
+            if (lesson.quiz && lesson.quiz.questions.length > 0) {
+                quizSection.classList.add('show');
+                renderQuiz(lesson.quiz.questions);
+            } else {
+                quizSection.classList.remove('show');
+            }
+            updateActiveLesson();
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function updateActiveLesson() {
+            document.querySelectorAll('.lesson-link').forEach(el => el.classList.remove('active'));
+            const lessons = document.querySelectorAll('.lesson-link');
+            let index = 0;
+            for (let m = 0; m < currentModuleIndex; m++) {
+                index += courseData.modules[m].lessons.length;
+            }
+            index += currentLessonIndex;
+            if (lessons[index]) lessons[index].classList.add('active');
+        }
+
+        function renderQuiz(questions) {
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = questions.map((q, idx) => `
+                <div class="quiz-question">
+                    <div class="question-text">${idx + 1}. ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option" onclick="checkAnswer(${idx}, ${oIdx}, ${q.correct})">
+                                <span class="option-letter">${String.fromCharCode(65 + oIdx)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkAnswer(qIdx, aIdx, correct) {
+            const options = document.querySelectorAll(`.quiz-question:nth-child(${qIdx + 1}) .option`);
+            options.forEach((opt, idx) => {
+                opt.classList.remove('correct', 'incorrect');
+                if (idx === correct) opt.classList.add('correct');
+                else if (idx === aIdx && aIdx !== correct) opt.classList.add('incorrect');
+            });
+        }
+
+        function nextLesson() {
+            let total = 0, current = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) current = total;
+                    total++;
+                }
+            }
+            if (current < total - 1) {
+                let idx = current + 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function previousLesson() {
+            let total = 0, current = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) current = total;
+                    total++;
+                }
+            }
+            if (current > 0) {
+                let idx = current - 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function updateProgress() {
+            let total = 0, completed = 0;
+            courseData.modules.forEach(m => total += m.lessons.length);
+            completed = completedLessons.size;
+            const percent = Math.round((completed / total) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressCount').textContent = `${completed}/${total}`;
+        }
+
+        function markComplete() {
+            const total = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            completedLessons.add(idx);
+            updateProgress();
+            const btn = event.target;
+            btn.textContent = '✓ Marked Complete';
+            setTimeout(() => { btn.textContent = '✓ Mark as Complete'; }, 2000);
+        }
+
+        function bookmarkLesson() {
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            bookmarkedLessons.add(idx);
+            const btn = event.target;
+            btn.textContent = '✓ Bookmarked';
+            btn.style.borderColor = '#FFD700';
+            btn.style.color = '#FFD700';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="far fa-bookmark"></i> Bookmark This Lesson';
+                btn.style.borderColor = '';
+                btn.style.color = '';
+            }, 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', renderCourse);
+    </script>
+</body>
+</html>

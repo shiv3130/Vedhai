@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Engineering Mastery - Complete Course | VedhAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00C9A7;
+            --primary-dark: #008b7a;
+            --secondary: #00FFD1;
+            --bg-dark: #0D1117;
+            --bg-darker: #0A0E17;
+            --text-light: #C9D1D9;
+            --text-muted: #8B949E;
+            --border-color: rgba(0, 201, 167, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            padding: 20px 30px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-section span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00C9A7, #00FFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .logo-section:hover span {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+        }
+
+        .course-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-primary, linear-gradient(135deg, #00C9A7, #00FFFF));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .course-title:hover {
+            transform: translateX(-50%) scale(1.05);
+            filter: drop-shadow(0 0 10px #00FFFF);
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 12px #00FFFF;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 4px #00FFFF); }
+            to { filter: drop-shadow(0 0 18px #00FFFF); }
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.95), rgba(10, 14, 23, 0.95));
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            height: fit-content;
+            max-height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            animation: slideInLeft 0.7s ease 0.2s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .progress-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(0, 201, 167, 0.6);
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modules-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .module-item {
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .module-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .module-toggle:hover {
+            background: rgba(0, 201, 167, 0.1);
+        }
+
+        .module-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .module-icon {
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+
+        .module-item.expanded .module-icon {
+            transform: rotate(180deg);
+        }
+
+        .lessons-list {
+            margin-top: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .module-item.expanded .lessons-list {
+            display: flex;
+        }
+
+        .lesson-link {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+        }
+
+        .lesson-link.active {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .content-area {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.95), rgba(10, 14, 23, 0.95));
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            animation: slideInRight 0.7s ease 0.3s both;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .lesson-title {
+            font-size: 32px;
+            color: var(--text-light);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            padding: 12px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 201, 167, 0.3);
+        }
+
+        .lesson-content {
+            font-size: 15px;
+            line-height: 2;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .lesson-content h2 {
+            font-size: 28px;
+            color: var(--primary);
+            margin: 40px 0 20px 0;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 201, 167, 0.3);
+        }
+
+        .lesson-content h3 {
+            font-size: 20px;
+            color: var(--secondary);
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .lesson-content p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .lesson-content ul,
+        .lesson-content ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .lesson-content li {
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .lesson-content strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .key-points {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.15), rgba(0, 255, 209, 0.08));
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 201, 167, 0.2);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .key-points h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .key-points ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .key-points li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .key-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #0D1117;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            overflow-x: auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #00FF41;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1), rgba(0, 255, 209, 0.05));
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            display: none;
+            box-shadow: 0 8px 25px rgba(0, 201, 167, 0.2);
+        }
+
+        .quiz-section.show {
+            display: block;
+            animation: slideUp 0.6s ease;
+        }
+
+        .quiz-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: rgba(0, 201, 167, 0.1);
+        }
+
+        .option.correct {
+            border-color: #00FF41;
+            background: rgba(0, 255, 65, 0.15);
+            color: #00FF41;
+        }
+
+        .option.incorrect {
+            border-color: #FF4444;
+            background: rgba(255, 68, 68, 0.15);
+            color: #FF4444;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 201, 167, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+        }
+
+        .btn-complete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 201, 167, 0.4);
+        }
+
+        .btn-bookmark {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-bookmark:hover {
+            background: rgba(0, 201, 167, 0.2);
+        }
+
+        .welcome-box {
+            text-align: center;
+            padding: 80px 40px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .welcome-icon {
+            font-size: 64px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            color: var(--text-light);
+            margin: 20px 0 15px 0;
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .sidebar {
+                position: static;
+                max-height: 400px;
+            }
+
+            .lesson-title {
+                font-size: 24px;
+            }
+
+            .content-area {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .course-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .main-container {
+                padding: 20px;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .lesson-title {
+                font-size: 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="course-header">
+    <div class="header-left">
+        <div class="logo-section">
+            <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+            <span>VedhAI</span>
+        </div>
+    </div>
+    <div class="course-title">Prompt Engineering Mastery</div>
+    <div class="header-right">
+       <a href="student-portal.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+      </a>
+    </div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="main-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="progress-section">
+            <div class="progress-title">Course Progress</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressText">0%</span>
+                <span id="lessonsCount">0/40</span>
+            </div>
+        </div>
+
+        <div class="modules-container" id="modulesContainer">
+            <!-- Modules will be loaded by JavaScript -->
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-area">
+        
+        <!-- CONTENT HEADER -->
+        <div class="content-header">
+            <h2 class="lesson-title" id="lessonTitle">Welcome to Prompt Engineering</h2>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="previousLesson()">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <button class="nav-btn" onclick="nextLesson()">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- LESSON CONTENT -->
+        <div class="lesson-content" id="lessonContent">
+            <div class="welcome-box">
+                <div class="welcome-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3 class="welcome-title">Welcome to Prompt Engineering Mastery!</h3>
+                <p class="welcome-subtitle">Learn to craft powerful prompts and unlock the full potential of AI models like ChatGPT, Claude, and Gemini</p>
+                <p style="margin-top: 30px; color: var(--primary); font-weight: 600;">
+                    <i class="fas fa-star"></i> This course contains 40+ lessons covering everything from basics to advanced techniques
+                </p>
+            </div>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <div class="quiz-section" id="quizSection">
+            <div class="quiz-title">
+                <i class="fas fa-brain"></i> Quick Quiz - Test Your Knowledge
+            </div>
+            <div id="quizContainer"></div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-buttons">
+            <button class="btn-action btn-complete" onclick="markComplete()">
+                <i class="fas fa-check-circle"></i> Mark as Complete
+            </button>
+            <button class="btn-action btn-bookmark" onclick="bookmarkLesson()">
+                <i class="far fa-bookmark"></i> Bookmark This Lesson
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// COMPLETE COURSE 2 DATA - PROMPT ENGINEERING MASTERY (FROM PDF)
+const courseData = {
+    title: "Prompt Engineering Mastery",
+    description: "Master the art and science of crafting effective AI prompts",
+    duration: "8 hours",
+    level: "Beginner",
+    modules: [
+        {
+            id: 1,
+            name: "Module 1: Introduction to Prompt Engineering",
+            lessons: [
+                {
+                    id: "1.1",
+                    title: "What is a Prompt?",
+                    duration: "15 min",
+                    content: `<h2>What is a Prompt?</h2>
+                    <p>A <strong>prompt</strong> is an instruction or question you give to an AI model to get a desired response. Think of it as programming with natural language.</p>
+
+                    <h3>Bad vs Good Prompts:</h3>
+                    <p><strong>Bad Prompt:</strong> "Tell me about AI"</p>
+                    <p><strong>Good Prompt:</strong> "Explain artificial intelligence in 3 simple points for a 10-year-old, using everyday examples"</p>
+
+                    <p>The second prompt is better because it specifies:</p>
+                    <ul>
+                        <li><strong>Format:</strong> 3 points</li>
+                        <li><strong>Audience:</strong> 10-year-old</li>
+                        <li><strong>Style:</strong> Simple, everyday examples</li>
+                    </ul>
+
+                    <h3>The Power of Specificity:</h3>
+                    <p><strong>Same AI, Different Prompts:</strong></p>
+                    <ul>
+                        <li><strong>Prompt 1:</strong> "Write code" → Generic, unclear code</li>
+                        <li><strong>Prompt 2:</strong> "Write a Python function to calculate compound interest with parameters: principal, rate, time, and frequency. Include docstring and test examples." → Specific, documented, production-ready code</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-lightbulb"></i> Key Principle</h4>
+                        <ul>
+                            <li>Garbage in = Garbage out</li>
+                            <li>Quality prompt = Quality response</li>
+                            <li>Specificity matters more than length</li>
+                            <li>Context is crucial for accuracy</li>
+                        </ul>
+                    </div>
+
+                    <h3>Benefits of Good Prompts:</h3>
+                    <ul>
+                        <li>✅ Save time (get answers faster)</li>
+                        <li>✅ Better accuracy (fewer mistakes)</li>
+                        <li>✅ More relevant results</li>
+                        <li>✅ Reduced back-and-forth</li>
+                        <li>✅ Professional outputs</li>
+                    </ul>`
+                },
+                {
+                    id: "1.2",
+                    title: "Why Prompt Engineering Matters",
+                    duration: "15 min",
+                    content: `<h2>Why Prompt Engineering Matters</h2>
+                    <p>Prompt engineering is the bridge between your intentions and AI output quality.</p>
+
+                    <h3>How AI Models Process Prompts:</h3>
+                    <p>Understanding the AI workflow helps you write better prompts:</p>
+                    <ol>
+                        <li><strong>Tokenization:</strong> AI breaks your prompt into pieces (tokens)
+                            <ul>
+                                <li>Example: "Hello world" → ["Hello", " world"]</li>
+                            </ul>
+                        </li>
+                        <li><strong>Context Understanding:</strong> Analyzes relationships between tokens
+                            <ul>
+                                <li>Identifies intent and context</li>
+                            </ul>
+                        </li>
+                        <li><strong>Pattern Matching:</strong> Searches training data for similar patterns
+                            <ul>
+                                <li>Retrieves relevant information</li>
+                            </ul>
+                        </li>
+                        <li><strong>Generation:</strong> Creates response token by token
+                            <ul>
+                                <li>Ensures coherence and relevance</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h3>The Four Essential Elements of Prompts:</h3>
+                    <ul>
+                        <li><strong>Task/Instruction:</strong> What you want the AI to do</li>
+                        <li><strong>Context:</strong> Background information needed</li>
+                        <li><strong>Format:</strong> How you want the output</li>
+                        <li><strong>Constraints:</strong> Limitations or requirements</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-cog"></i> Core Insight</h4>
+                        <ul>
+                            <li>Better prompts = Better results</li>
+                            <li>AI quality depends on input quality</li>
+                            <li>Clarity trumps cleverness</li>
+                            <li>Iteration improves output</li>
+                        </ul>
+                    </div>`
+                },
+                {
+                    id: "1.3",
+                    title: "Basic Prompt Template",
+                    duration: "20 min",
+                    content: `<h2>The Basic Prompt Template</h2>
+                    <p>Use this proven template to structure your prompts:</p>
+
+                    <div class="code-block"><code>[Role]: You are a [profession/expert]
+[Task]: [What you want to accomplish]
+[Context]: [Relevant background info]
+[Format]: [How to structure output]
+[Constraints]: [Limitations like length, style]</code></div>
+
+                    <h3>Example 1: Simple Task</h3>
+                    <p><strong>Prompt:</strong></p>
+                    <div class="code-block"><code>You are a Python programming tutor.
+Task: Write a beginner-friendly tutorial on list comprehensions
+Context: Student knows basic Python loops
+Format: Step-by-step guide with 3 examples
+Constraints: Use simple variable names, add comments</code></div>
+
+                    <h3>Example 2: Cooking Analogy</h3>
+                    <p><strong>Prompt:</strong> Explain machine learning using a cooking analogy. Keep it under 100 words.</p>
+                    
+                    <p><strong>AI Response:</strong> "Machine learning is like teaching someone to cook. Instead of giving exact recipes (traditional programming), you show them many examples of good dishes and let them learn patterns. After seeing 1000 pasta dishes, they understand that pasta needs water, heat, and time—even for recipes they've never seen. That's supervised learning: learning from examples. The more dishes they see, the better they cook!"</p>
+
+                    <h3>Clarity Principles:</h3>
+                    <ul>
+                        <li><strong>✅ DO: Be Specific</strong>
+                            <ul>
+                                <li>Vague: "Write about Python"</li>
+                                <li>Specific: "Write a 300-word introduction to Python for web development"</li>
+                            </ul>
+                        </li>
+                        <li><strong>✅ DO: Provide Context</strong>
+                            <ul>
+                                <li>No Context: "Fix this code"</li>
+                                <li>With Context: "Fix this Python function that should calculate factorial but returns wrong results"</li>
+                            </ul>
+                        </li>
+                        <li><strong>✅ DO: Define Output Format</strong>
+                            <ul>
+                                <li>Undefined: "List programming languages"</li>
+                                <li>Defined: "List top 5 programming languages for AI with descriptions"</li>
+                            </ul>
+                        </li>
+                        <li><strong>❌ DON'T: Use Ambiguous Terms</strong>
+                            <ul>
+                                <li>Ambiguous: "Make it better"</li>
+                                <li>Clear: "Improve code readability by adding comments"</li>
+                            </ul>
+                        </li>
+                    </ul>`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What is the main difference between a bad and good prompt?",
+                                options: ["Length", "Specificity and clarity", "Use of technical terms", "Multiple questions"],
+                                correct: 1,
+                                explanation: "Good prompts are specific and clear about what they want, providing context and format requirements."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 2,
+            name: "Module 2: Advanced Prompting Techniques",
+            lessons: [
+                {
+                    id: "2.1",
+                    title: "Chain-of-Thought (CoT) Prompting",
+                    duration: "20 min",
+                    content: `<h2>Chain-of-Thought Prompting</h2>
+                    <p>Chain-of-Thought is asking AI to show its reasoning step-by-step before arriving at the answer.</p>
+
+                    <h3>Without Chain-of-Thought:</h3>
+                    <p><strong>Question:</strong> What's 15% tip on $85 bill?</p>
+                    <p><strong>Response:</strong> "$12.75"</p>
+
+                    <h3>With Chain-of-Thought:</h3>
+                    <p><strong>Question:</strong> Calculate 15% tip on $85 bill. Show your work step by step.</p>
+                    <p><strong>Response:</strong></p>
+                    <ul>
+                        <li>Step 1: Convert percentage to decimal: 15% = 0.15</li>
+                        <li>Step 2: Multiply bill by percentage: $85 × 0.15 = $12.75</li>
+                        <li>Step 3: Final answer: Tip = $12.75</li>
+                    </ul>
+
+                    <h3>When to Use CoT:</h3>
+                    <ul>
+                        <li>Complex problem-solving</li>
+                        <li>Math problems</li>
+                        <li>Logic puzzles</li>
+                        <li>Multi-step tasks</li>
+                    </ul>
+
+                    <h3>Complex Example:</h3>
+                    <p><strong>Prompt:</strong> "A store has 20 apples. They sell 30% in morning and 50% of remaining in afternoon. How many left? Show step-by-step calculation."</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-arrow-right"></i> CoT Benefits</h4>
+                        <ul>
+                            <li>More accurate complex reasoning</li>
+                            <li>Shows work for verification</li>
+                            <li>Improves transparency</li>
+                            <li>Helps identify errors</li>
+                        </ul>
+                    </div>`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What does Chain-of-Thought prompting help with?",
+                                options: ["Making shorter answers", "Showing step-by-step reasoning", "Reducing response time", "Using simple words"],
+                                correct: 1,
+                                explanation: "Chain-of-Thought makes AI show its reasoning process step-by-step for complex problems."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "2.2",
+                    title: "Few-Shot Learning",
+                    duration: "18 min",
+                    content: `<h2>Few-Shot Learning</h2>
+                    <p>Providing examples before asking for output to guide AI behavior.</p>
+
+                    <h3>Structure:</h3>
+                    <p>Here are examples:</p>
+                    <ul>
+                        <li>Example 1: [Input] → [Output]</li>
+                        <li>Example 2: [Input] → [Output]</li>
+                        <li>Example 3: [Input] → [Output]</li>
+                        <li>Now do this: [Your Input] → ?</li>
+                    </ul>
+
+                    <h3>Example 1: Sentiment Classification</h3>
+                    <p><strong>Prompt:</strong></p>
+                    <div class="code-block"><code>Classify sentiment as Positive, Negative, or Neutral:
+
+Example 1: "This product is amazing!" → Positive
+Example 2: "Terrible service, very disappointed" → Negative
+Example 3: "The package arrived on time" → Neutral
+
+Now classify: "Outstanding quality, highly recommend!"</code></div>
+
+                    <p><strong>Response:</strong> "Positive"</p>
+
+                    <h3>Example 2: Code Translation</h3>
+                    <p><strong>Prompt:</strong></p>
+                    <div class="code-block"><code>Convert code from Python to JavaScript:
+
+Example 1:
+Python: print("Hello")
+JavaScript: console.log("Hello");
+
+Example 2:
+Python: x = 5
+JavaScript: let x = 5;
+
+Now convert:
+Python: for i in range(10):</code></div>
+
+                    <p><strong>Response:</strong></p>
+                    <div class="code-block"><code>JavaScript: for (let i = 0; i < 10; i++) {</code></div>`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What is the main purpose of few-shot learning?",
+                                options: ["Reducing prompt length", "Providing examples to guide output", "Speeding up processing", "Simplifying questions"],
+                                correct: 1,
+                                explanation: "Few-shot learning provides examples to guide the AI on how to respond to your actual request."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "2.3",
+                    title: "Role-Based Prompting",
+                    duration: "18 min",
+                    content: `<h2>Role-Based Prompting</h2>
+                    <p>Asking AI to act as a specific expert to improve response quality.</p>
+
+                    <h3>Template:</h3>
+                    <p>You are a [profession] with [X years] experience in [specialty].<br>
+                    [Task description]<br>
+                    [Additional constraints]</p>
+
+                    <h3>Common Roles:</h3>
+                    <ul>
+                        <li>Software Engineer</li>
+                        <li>Data Scientist</li>
+                        <li>Teacher</li>
+                        <li>Marketing Expert</li>
+                        <li>Doctor</li>
+                        <li>Lawyer</li>
+                        <li>Financial Advisor</li>
+                    </ul>
+
+                    <h3>Example 1: Technical Expert</h3>
+                    <p><strong>Prompt:</strong> "You are a senior software engineer specializing in Python performance optimization. Review this code and suggest improvements for speed"</p>
+
+                    <h3>Example 2: Teacher Role</h3>
+                    <p><strong>Prompt:</strong> "You are a middle school science teacher explaining concepts simply. Explain photosynthesis to a 7th grader using a real-world analogy. Use conversational tone and avoid technical jargon."</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-user-tie"></i> Role Benefits</h4>
+                        <ul>
+                            <li>Tailors response style and depth</li>
+                            <li>Brings expertise perspective</li>
+                            <li>Improves relevance</li>
+                            <li>Enhances professionalism</li>
+                        </ul>
+                    </div>`
+                }
+            ]
+        },
+        {
+            id: 3,
+            name: "Module 3: Constraints & Iterative Refinement",
+            lessons: [
+                {
+                    id: "3.1",
+                    title: "Setting Constraints and Limitations",
+                    duration: "20 min",
+                    content: `<h2>Constraints and Limitations</h2>
+                    <p>Setting boundaries helps AI focus and deliver exactly what you need.</p>
+
+                    <h3>Types of Constraints:</h3>
+                    
+                    <h3>Length Constraints:</h3>
+                    <ul>
+                        <li>"Explain neural networks in exactly 50 words"</li>
+                        <li>"Write a 200-word blog post introduction"</li>
+                    </ul>
+
+                    <h3>Format Constraints:</h3>
+                    <ul>
+                        <li>"Provide answer as a numbered list with 5 items"</li>
+                        <li>"Format output as a markdown table"</li>
+                        <li>"Use only bullet points"</li>
+                    </ul>
+
+                    <h3>Style Constraints:</h3>
+                    <ul>
+                        <li>"Use simple language for beginners"</li>
+                        <li>"Write in professional business tone"</li>
+                        <li>"Make it funny and engaging"</li>
+                    </ul>
+
+                    <h3>Content Constraints:</h3>
+                    <ul>
+                        <li>"Avoid technical jargon"</li>
+                        <li>"Don't mention specific brands"</li>
+                        <li>"Exclude any code examples"</li>
+                    </ul>
+
+                    <h3>Complex Example with Multiple Constraints:</h3>
+                    <p><strong>Prompt:</strong></p>
+                    <div class="code-block"><code>Explain RESTful APIs
+- Length: Exactly 3 paragraphs
+- Audience: Non-technical managers
+- Format: Use office supply analogy
+- Tone: Professional but friendly
+- Avoid: Technical terms like HTTP, JSON</code></div>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-stop"></i> Constraint Tips</h4>
+                        <ul>
+                            <li>More constraints = Better focus</li>
+                            <li>But not too restrictive</li>
+                            <li>Balance specificity with flexibility</li>
+                            <li>Test and iterate</li>
+                        </ul>
+                    </div>`
+                },
+                {
+                    id: "3.2",
+                    title: "Iterative Refinement",
+                    duration: "18 min",
+                    content: `<h2>Iterative Refinement Process</h2>
+                    <p>Start broad, then narrow down through follow-ups.</p>
+
+                    <h3>The Process:</h3>
+                    <ol>
+                        <li><strong>First prompt:</strong> Get general response</li>
+                        <li><strong>Follow-up 1:</strong> Ask for clarification</li>
+                        <li><strong>Follow-up 2:</strong> Request specific details</li>
+                        <li><strong>Follow-up 3:</strong> Fine-tune output</li>
+                    </ol>
+
+                    <h3>Example Conversation:</h3>
+                    <p><strong>Prompt 1:</strong> "Explain machine learning"</p>
+                    <p><strong>AI:</strong> [Gives general overview]</p>
+
+                    <p><strong>Prompt 2:</strong> "Focus specifically on supervised learning with a real-world business example"</p>
+                    <p><strong>AI:</strong> [Provides supervised learning example]</p>
+
+                    <p><strong>Prompt 3:</strong> "Convert that example into Python code with comments"</p>
+                    <p><strong>AI:</strong> [Provides code implementation]</p>
+
+                    <h3>Refinement Phrases to Use:</h3>
+                    <ul>
+                        <li>"Expand on point #2 with code examples"</li>
+                        <li>"Simplify the explanation for beginners"</li>
+                        <li>"Convert this to a different programming language"</li>
+                        <li>"Add more details about the technical aspects"</li>
+                    </ul>`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What is the best strategy for iterative refinement?",
+                                options: ["Ask everything at once", "Start specific then broaden", "Start broad then narrow", "Keep all questions vague"],
+                                correct: 2,
+                                explanation: "Starting with a general prompt and then narrowing down through follow-ups is most effective."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 4,
+            name: "Module 4: Practical Patterns & Applications",
+            lessons: [
+                {
+                    id: "4.1",
+                    title: "Prompting for Code Generation",
+                    duration: "20 min",
+                    content: `<h2>Best Practices for Code Generation</h2>
+
+                    <h3>Key Requirements:</h3>
+                    <ol>
+                        <li><strong>Specify Language and Version</strong>
+                            <ul>
+                                <li>"Write Python 3.10+ code using type hints"</li>
+                            </ul>
+                        </li>
+                        <li><strong>Include Requirements</strong>
+                            <ul>
+                                <li>"Function must: Take list of numbers as input, Return median value, Handle empty list with exception, Include docstring and 3 test cases"</li>
+                            </ul>
+                        </li>
+                        <li><strong>Request Documentation</strong>
+                            <ul>
+                                <li>"Include inline comments explaining complex logic"</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h3>Complete Example:</h3>
+                    <p><strong>Prompt:</strong> "Write a Python class for a Bank Account with: Attributes (account_number, holder_name, balance), Methods (deposit, withdraw, get_balance), Withdraw should check for sufficient funds, Include __str__ method, Add type hints, Write docstrings, Provide usage example"</p>
+
+                    <h3>Expected Output Would Include:</h3>
+                    <ul>
+                        <li>Proper class structure</li>
+                        <li>Type hints</li>
+                        <li>Docstrings</li>
+                        <li>Error handling</li>
+                        <li>Usage examples</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-code"></i> Code Generation Tips</h4>
+                        <ul>
+                            <li>Be specific about requirements</li>
+                            <li>Mention edge cases</li>
+                            <li>Request documentation</li>
+                            <li>Ask for test examples</li>
+                        </ul>
+                    </div>`
+                },
+                {
+                    id: "4.2",
+                    title: "Prompting for Data Analysis",
+                    duration: "18 min",
+                    content: `<h2>Data Analysis Prompting</h2>
+
+                    <h3>Structure:</h3>
+                    <p>Dataset: [Description]<br>
+                    Task: [Analysis type]<br>
+                    Output: [Desired format]<br>
+                    Insights: [What to highlight]</p>
+
+                    <h3>Example:</h3>
+                    <p><strong>Prompt:</strong> "Dataset: Customer purchase data with columns: customer_id, age, income, purchase_amount, product_category. Task: Perform exploratory data analysis. Output: Python code using pandas and matplotlib. Insights: 1. Age distribution, 2. Income vs purchase correlation, 3. Top 3 product categories, 4. Average purchase by age group. Include: Data cleaning, visualization code, summary statistics"</p>
+
+                    <h3>Key Elements:</h3>
+                    <ul>
+                        <li>Clear dataset description</li>
+                        <li>Specific analysis objectives</li>
+                        <li>Preferred tools/libraries</li>
+                        <li>Desired insights</li>
+                        <li>Output format expectations</li>
+                    </ul>`
+                },
+                {
+                    id: "4.3",
+                    title: "Prompting for Content Writing",
+                    duration: "20 min",
+                    content: `<h2>Content Writing Prompts</h2>
+
+                    <h3>Blog Post Template:</h3>
+                    <p><strong>Prompt:</strong> "Write a blog post about [topic]. Target audience: [Description]. Word count: [Number]. Tone: [Style]. Include: Catchy headline, Hook in first paragraph, 3-5 main sections with subheadings, Real-world examples, Conclusion with call-to-action. SEO keywords: [List]"</p>
+
+                    <h3>Complete Example:</h3>
+                    <p><strong>Prompt:</strong> "Write a blog post about 'Benefits of AI in Healthcare'. Target audience: Healthcare professionals, age 30-50. Word count: 800-1000. Tone: Professional, informative, optimistic. Include: Attention-grabbing headline, Strong opening with statistics, 4 main benefit sections, 2 real-world case studies, Future outlook paragraph, CTA to learn more. SEO keywords: AI healthcare, medical AI, diagnostic AI, patient care"</p>
+
+                    <h3>Marketing Copy Example:</h3>
+                    <p><strong>Prompt:</strong> "Create marketing copy for AI-powered fitness app. Target: Busy professionals, 25-40 years old. Format: 10-word headline, 30-word tagline, 5 bullet point features, 50-word 'why choose us'. Emotion: Motivational but not pushy. Highlight: Personalization, time-saving"</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-pen"></i> Content Writing Tips</h4>
+                        <ul>
+                            <li>Define target audience clearly</li>
+                            <li>Set specific word counts</li>
+                            <li>Include tone instructions</li>
+                            <li>List required sections</li>
+                            <li>Add SEO keywords if needed</li>
+                        </ul>
+                    </div>`
+                }
+            ]
+        },
+        {
+            id: 5,
+            name: "Module 5: Using Different AI Tools",
+            lessons: [
+                {
+                    id: "5.1",
+                    title: "ChatGPT & Conversational AI",
+                    duration: "18 min",
+                    content: `<h2>Using ChatGPT Effectively</h2>
+
+                    <h3>Best Practices:</h3>
+                    <ol>
+                        <li><strong>Start New Chat for New Topics</strong>
+                            <ul>
+                                <li>AI has context from previous messages</li>
+                                <li>Reset for unrelated topics</li>
+                            </ul>
+                        </li>
+                        <li><strong>Use Custom Instructions</strong>
+                            <ul>
+                                <li>I am: [Your role/background]</li>
+                                <li>I want: [How AI should respond]</li>
+                            </ul>
+                        </li>
+                        <li><strong>Build on Previous Responses</strong>
+                            <ul>
+                                <li>"Expand on point #2 with code examples"</li>
+                                <li>"Simplify the explanation for beginners"</li>
+                                <li>"Convert this to a different programming language"</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h3>Example Workflow:</h3>
+                    <p><strong>Message 1:</strong> "Explain async/await in JavaScript"<br>
+                    <strong>Message 2:</strong> "Show practical example with API fetch"<br>
+                    <strong>Message 3:</strong> "Add error handling to that code"<br>
+                    <strong>Message 4:</strong> "Compare this with Promises approach"</p>`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What is best practice for ChatGPT organization?",
+                                options: ["Use one chat for everything", "Start new chat for new topics", "Keep chats longer", "Mix unrelated questions"],
+                                correct: 1,
+                                explanation: "Starting new chats for different topics helps maintain clarity and AI context."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "5.2",
+                    title: "Specialized AI Tools",
+                    duration: "20 min",
+                    content: `<h2>Choosing the Right AI Tool</h2>
+
+                    <h3>Perplexity AI - Research with Sources</h3>
+                    <p><strong>When to Use:</strong> Research, fact-checking, current events, technical documentation</p>
+                    <p><strong>Prompting Tips:</strong></p>
+                    <ul>
+                        <li>"Explain quantum computing with peer-reviewed sources"</li>
+                        <li>"Latest developments in AI (2024-2025)"</li>
+                        <li>"Compare GPT-4 vs Claude 3 based on recent benchmarks with citations"</li>
+                    </ul>
+
+                    <h3>Claude - Long-form Content</h3>
+                    <p><strong>Strengths:</strong> Long-form content, detailed analysis, complex reasoning, safety-conscious</p>
+                    <p><strong>Optimal Prompts:</strong></p>
+                    <ul>
+                        <li>"Analyze this 5000-word research paper. Provide: 200-word summary, Key findings (5 bullet points), Methodology critique, Practical applications"</li>
+                        <li>"Discuss ethical implications of facial recognition in schools. Consider: Privacy, safety, effectiveness, alternatives"</li>
+                    </ul>
+
+                    <h3>Gemini (Google AI) - Multimodal</h3>
+                    <p><strong>Strengths:</strong> Multimodal (text + images), Google Search integration, real-time information</p>
+                    <p><strong>Use Cases:</strong></p>
+                    <ul>
+                        <li>"[Upload image] Describe this diagram and explain the workflow shown"</li>
+                        <li>"What are the latest AI model releases in 2025? Include: Model name, company, key features, use cases"</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-tools"></i> Tool Selection</h4>
+                        <ul>
+                            <li>ChatGPT: General purpose</li>
+                            <li>Claude: Complex analysis</li>
+                            <li>Perplexity: Research & sources</li>
+                            <li>Gemini: Images & current info</li>
+                        </ul>
+                    </div>`
+                }
+            ]
+        },
+        {
+            id: 6,
+            name: "Module 6: Practice & Master Prompts",
+            lessons: [
+                {
+                    id: "6.1",
+                    title: "Practice Exercises",
+                    duration: "25 min",
+                    content: `<h2>Practice Your Skills</h2>
+
+                    <h3>Exercise 1: Improve These Prompts</h3>
+                    <p><strong>Bad Prompt 1:</strong> "Tell me about ML"<br>
+                    <strong>Your Improved Version:</strong> [Write better version considering audience, format, constraints]</p>
+
+                    <p><strong>Bad Prompt 2:</strong> "Fix my code"<br>
+                    <strong>Your Improved Version:</strong> [Include context, error description, expected behavior]</p>
+
+                    <h3>Exercise 2: Write Prompts for These Tasks</h3>
+                    <p><strong>Task 1:</strong> Get AI to write a job description for an AI Engineer position<br>
+                    Your Prompt: [Write your prompt here]</p>
+
+                    <p><strong>Task 2:</strong> Ask AI to review and improve a Python function<br>
+                    Your Prompt: [Write your prompt here]</p>
+
+                    <h3>Exercise 3: Chain-of-Thought Practice</h3>
+                    <p><strong>Problem:</strong> A store has 240 items. If 25% are sold Monday, 30% of remainder Tuesday, how many left?<br>
+                    Your CoT Prompt: [Write prompt asking for step-by-step solution]</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-graduation-cap"></i> Practice Tips</h4>
+                        <ul>
+                            <li>Try different AI tools</li>
+                            <li>Experiment with constraints</li>
+                            <li>Build prompt library</li>
+                            <li>Track what works best</li>
+                        </ul>
+                    </div>`
+                },
+                {
+                    id: "6.2",
+                    title: "Prompt Engineering Cheat Sheet",
+                    duration: "15 min",
+                    content: `<h2>Quick Reference Guide</h2>
+
+                    <h3>Basic Template:</h3>
+                    <div class="code-block"><code>Role: [Expert type]
+Task: [What to do]
+Context: [Background]
+Format: [Output structure]
+Tone: [Writing style]
+Constraints: [Limits]</code></div>
+
+                    <h3>Common Patterns:</h3>
+                    
+                    <h3>For Code:</h3>
+                    <div class="code-block"><code>Write [language] code for [task]
+Include: [Requirements]
+Avoid: [What not to do]
+Explanation: [Add comments]</code></div>
+
+                    <h3>For Explanation:</h3>
+                    <div class="code-block"><code>Explain [topic] for [audience]
+Using: [Analogy/Examples]
+Length: [Word count]
+Tone: [Style]</code></div>
+
+                    <h3>For Analysis:</h3>
+                    <div class="code-block"><code>Analyze [subject]
+Focus on: [Aspects]
+Provide: [Deliverables]
+Format: [Structure]</code></div>
+
+                    <h3>For Comparison:</h3>
+                    <div class="code-block"><code>Compare [A] vs [B]
+Based on: [Criteria]
+Format: [Structure]
+Include: [Details]</code></div>
+
+                    <h3>Key Takeaways:</h3>
+                    <ul>
+                        <li>✅ Clarity and specificity make prompts effective</li>
+                        <li>✅ Provide context, format, and constraints</li>
+                        <li>✅ Use advanced techniques: CoT, few-shot, role-based</li>
+                        <li>✅ Iterate and refine for better results</li>
+                        <li>✅ Choose right AI tool for the task</li>
+                        <li>✅ Practice makes perfect</li>
+                    </ul>`
+                },
+                {
+                    id: "6.3",
+                    title: "Final Quiz & Certification",
+                    duration: "20 min",
+                    content: `<h2>Congratulations on Mastering Prompt Engineering!</h2>
+                    <p>You've learned the art and science of crafting effective AI prompts.</p>
+
+                    <h3>What You've Accomplished:</h3>
+                    <ul>
+                        <li>✅ Understood how AI processes prompts</li>
+                        <li>✅ Mastered basic prompt structure</li>
+                        <li>✅ Learned advanced techniques (CoT, few-shot, role-based)</li>
+                        <li>✅ Practiced iterative refinement</li>
+                        <li>✅ Applied prompts for code, data, content</li>
+                        <li>✅ Explored different AI tools</li>
+                        <li>✅ Completed practice exercises</li>
+                    </ul>
+
+                    <h3>Next Steps:</h3>
+                    <ol>
+                        <li>Continue practicing with real AI tools</li>
+                        <li>Experiment with different prompt patterns</li>
+                        <li>Build your own prompt library</li>
+                        <li>Apply skills to your projects</li>
+                        <li>Move to Course 3: Python for AI</li>
+                    </ol>
+
+                    <h3>Your Prompt Engineering Superpowers:</h3>
+                    <ul>
+                        <li>🎯 Get better results from any AI</li>
+                        <li>💡 Solve problems more efficiently</li>
+                        <li>🚀 Boost productivity</li>
+                        <li>🔧 Create custom AI solutions</li>
+                        <li>📊 Make data-driven decisions</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-certificate"></i> Completion</h4>
+                        <ul>
+                            <li>You now master AI communication</li>
+                            <li>Your prompts will get professional results</li>
+                            <li>Ready for advanced AI applications</li>
+                            <li>Prepared for AI-powered career growth</li>
+                        </ul>
+                    </div>`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What makes a prompt effective?",
+                                options: ["Length", "Specificity and clarity", "Complex wording", "Multiple requests"],
+                                correct: 1,
+                                explanation: "Effective prompts are specific, clear, and well-structured with proper context."
+                            },
+                            {
+                                question: "When should you use Chain-of-Thought?",
+                                options: ["Simple facts", "Complex multi-step problems", "Creative writing", "Basic questions"],
+                                correct: 1,
+                                explanation: "Chain-of-Thought works best for complex problems requiring step-by-step reasoning."
+                            },
+                            {
+                                question: "Few-shot learning involves:",
+                                options: ["Asking questions", "Providing examples", "Short prompts", "Avoiding context"],
+                                correct: 1,
+                                explanation: "Few-shot learning means providing examples before asking for the task."
+                            },
+                            {
+                                question: "Best for role-based prompting:",
+                                options: ["Using 'Act as'", "Specifying expertise", "Both A and B", "Neither"],
+                                correct: 2,
+                                explanation: "Role-based prompting works best when you specify both the role and expertise level."
+                            },
+                            {
+                                question: "What's the key to iterative refinement?",
+                                options: ["Ask everything once", "Start broad, narrow down", "Be too specific", "Avoid clarification"],
+                                correct: 1,
+                                explanation: "Starting with general prompts and narrowing down through refinement works best."
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+};
+
+// GLOBAL STATE
+let currentModule = 0;
+let currentLesson = 0;
+let completedLessons = [];
+let progress = 0;
+
+// INITIALIZE
+document.addEventListener('DOMContentLoaded', function() {
+    renderModules();
+    loadLesson(0, 0);
+});
+
+// RENDER MODULES
+function renderModules() {
+    const container = document.getElementById('modulesContainer');
+    container.innerHTML = '';
+
+    courseData.modules.forEach((module, mIdx) => {
+        const moduleLessons = module.lessons;
+        const totalLessons = moduleLessons.length;
+        const completedCount = moduleLessons.filter((lesson, lIdx) => 
+            completedLessons.includes(`${mIdx}-${lIdx}`)
+        ).length;
+
+        const moduleHTML = `
+            <div class="module-item ${mIdx === 0 ? 'expanded' : ''}">
+                <div class="module-toggle" onclick="toggleModule(${mIdx})">
+                    <span class="module-name">${module.name}</span>
+                    <i class="fas fa-chevron-down module-icon"></i>
+                </div>
+                <div class="lessons-list">
+                    ${moduleLessons.map((lesson, lIdx) => `
+                        <div class="lesson-link ${mIdx === currentModule && lIdx === currentLesson ? 'active' : ''}"
+                             onclick="loadLesson(${mIdx}, ${lIdx})">
+                            <i class="fas fa-${completedLessons.includes(`${mIdx}-${lIdx}`) ? 'check-circle' : 'circle'}"></i>
+                            ${lesson.title}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        container.innerHTML += moduleHTML;
+    });
+
+    updateProgress();
+}
+
+// TOGGLE MODULE
+function toggleModule(idx) {
+    const modules = document.querySelectorAll('.module-item');
+    modules[idx].classList.toggle('expanded');
+}
+
+// LOAD LESSON
+function loadLesson(mIdx, lIdx) {
+    currentModule = mIdx;
+    currentLesson = lIdx;
+
+    const lesson = courseData.modules[mIdx].lessons[lIdx];
+
+    document.getElementById('lessonTitle').textContent = lesson.title;
+    document.getElementById('lessonContent').innerHTML = lesson.content;
+
+    // Show/hide quiz
+    if (lesson.quiz) {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.innerHTML = '';
+        lesson.quiz.questions.forEach((q, qIdx) => {
+            const qHTML = `
+                <div class="quiz-question">
+                    <div class="question-text">Question ${qIdx + 1}: ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option" onclick="checkAnswer(${oIdx}, ${q.correct}, ${qIdx})">
+                                <div class="option-letter">${String.fromCharCode(65 + oIdx)}</div>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${qIdx}" style="margin-top: 12px; display: none; padding: 12px; border-radius: 8px; font-size: 13px;"></div>
+                </div>
+            `;
+            quizContainer.innerHTML += qHTML;
+        });
+        document.getElementById('quizSection').classList.add('show');
+    } else {
+        document.getElementById('quizSection').classList.remove('show');
+    }
+
+    renderModules();
+}
+
+// CHECK ANSWER
+function checkAnswer(selected, correct, qIdx) {
+    const lesson = courseData.modules[currentModule].lessons[currentLesson];
+    const question = lesson.quiz.questions[qIdx];
+    const feedback = document.getElementById(`feedback-${qIdx}`);
+    const options = document.querySelectorAll(`.quiz-question:nth-of-type(${qIdx + 1}) .option`);
+
+    options.forEach((opt, idx) => {
+        if (idx === correct) {
+            opt.classList.add('correct');
+        } else if (idx === selected && idx !== correct) {
+            opt.classList.add('incorrect');
+        }
+        opt.style.pointerEvents = 'none';
+        opt.style.cursor = 'not-allowed';
+    });
+
+    feedback.style.display = 'block';
+    if (selected === correct) {
+        feedback.style.background = 'rgba(0, 255, 65, 0.2)';
+        feedback.style.borderLeft = '4px solid #00FF41';
+        feedback.innerHTML = `<strong style="color: #00FF41;">✓ Correct!</strong><br><span>${question.explanation}</span>`;
+    } else {
+        feedback.style.background = 'rgba(255, 68, 68, 0.2)';
+        feedback.style.borderLeft = '4px solid #FF4444';
+        feedback.innerHTML = `<strong style="color: #FF4444;">✗ Incorrect</strong><br><span>${question.explanation}</span>`;
+    }
+}
+
+// NAVIGATION
+function previousLesson() {
+    if (currentLesson > 0) {
+        loadLesson(currentModule, currentLesson - 1);
+    } else if (currentModule > 0) {
+        const prevModLen = courseData.modules[currentModule - 1].lessons.length;
+        loadLesson(currentModule - 1, prevModLen - 1);
+    }
+}
+
+function nextLesson() {
+    const moduleLen = courseData.modules[currentModule].lessons.length;
+    if (currentLesson < moduleLen - 1) {
+        loadLesson(currentModule, currentLesson + 1);
+    } else if (currentModule < courseData.modules.length - 1) {
+        loadLesson(currentModule + 1, 0);
+    }
+}
+
+// MARK COMPLETE
+function markComplete() {
+    const key = `${currentModule}-${currentLesson}`;
+    if (!completedLessons.includes(key)) {
+        completedLessons.push(key);
+        showNotification('✅ Lesson marked as complete!');
+        updateProgress();
+        renderModules();
+    } else {
+        showNotification('Already completed!');
+    }
+}
+
+// BOOKMARK
+function bookmarkLesson() {
+    showNotification('🔖 Lesson bookmarked!');
+}
+
+// UPDATE PROGRESS
+function updateProgress() {
+    const totalLessons = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+    const percentage = Math.round((completedLessons.length / totalLessons) * 100);
+    document.getElementById('progressBar').style.width = percentage + '%';
+    document.getElementById('progressText').textContent = percentage + '%';
+    document.getElementById('lessonsCount').textContent = `${completedLessons.length}/${totalLessons}`;
+}
+
+// NOTIFICATION
+function showNotification(message) {
+    const toast = document.createElement('div');
+    toast.textContent = message;
+    toast.style.cssText = `
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, #00C9A7, #00FFD1);
+        color: #000;
+        padding: 15px 25px;
+        border-radius: 8px;
+        font-weight: 700;
+        z-index: 9999;
+        animation: slideUp 0.5s ease;
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+</script>
+
+</body>
+</html>

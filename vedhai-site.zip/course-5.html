@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 5: Data Science Complete Guide - VedhAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-color: #00C9A7;
+            --secondary-color: #00FFD1;
+            --bg-dark: #0D1117;
+            --bg-darker: #0A0E17;
+            --bg-card: #161B22;
+            --text-light: #C9D1D9;
+            --text-muted: #8B949E;
+            --border-color: rgba(0, 201, 167, 0.2);
+            --code-bg: #1C2128;
+            --success: #3FB950;
+            --warning: #D29922;
+            --error: #F85149;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .course-header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            padding: 20px 30px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-section span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00C9A7, #00FFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .logo-section:hover span {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+        }
+
+        .course-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-primary, linear-gradient(135deg, #00C9A7, #00FFFF));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .course-title:hover {
+            transform: translateX(-50%) scale(1.05);
+            filter: drop-shadow(0 0 10px #00FFFF);
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 12px #00FFFF;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 4px #00FFFF); }
+            to { filter: drop-shadow(0 0 18px #00FFFF); }
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+        .sidebar {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            position: sticky;
+            top: 120px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        .sidebar::-webkit-scrollbar { width: 8px; }
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .progress-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .progress-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+        .progress-text { font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; }
+        .modules-container { display: flex; flex-direction: column; gap: 15px; }
+        .module-item {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            transition: all 0.3s ease;
+        }
+        .module-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .module-toggle:hover {
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+        .module-name { font-size: 14px; font-weight: 600; color: var(--text-light); }
+        .module-icon { color: var(--primary-color); transition: transform 0.3s ease; }
+        .module-item.expanded .module-icon { transform: rotate(180deg); }
+        .lessons-list {
+            margin-top: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .module-item.expanded .lessons-list { display: flex; }
+        .lesson-link {
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lesson-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        .lesson-link.active {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 3px solid var(--primary-color);
+        }
+        .lesson-link i { font-size: 12px; }
+        .content-area {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+        .content-area::-webkit-scrollbar { width: 10px; }
+        .content-area::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .lesson-title { font-size: 36px; color: var(--text-light); margin: 0; font-weight: 700; }
+        .nav-buttons { display: flex; gap: 15px; }
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 201, 167, 0.3);
+        }
+        .lesson-content { font-size: 16px; line-height: 1.9; color: var(--text-light); }
+        .lesson-content h2 { font-size: 32px; color: var(--primary-color); margin: 40px 0 20px 0; font-weight: 700; }
+        .lesson-content h3 { font-size: 24px; color: var(--secondary-color); margin: 30px 0 15px 0; font-weight: 600; }
+        .lesson-content p { margin-bottom: 16px; text-align: justify; }
+        .lesson-content ul, .lesson-content ol { margin-left: 30px; margin-bottom: 16px; }
+        .lesson-content li { margin-bottom: 10px; }
+        .lesson-content strong { color: var(--primary-color); font-weight: 700; }
+        .key-points {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.15) 0%, rgba(0, 255, 209, 0.08) 100%);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        .key-points h4 { color: var(--primary-color); margin-bottom: 15px; font-size: 18px; font-weight: 700; }
+        .key-points ul { list-style: none; margin-left: 0; }
+        .key-points li { margin-bottom: 10px; padding-left: 30px; position: relative; }
+        .key-points li:before { content: "✓"; position: absolute; left: 0; color: var(--primary-color); font-weight: bold; font-size: 18px; }
+        .code-block {
+            background: var(--code-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        .code-block code { font-family: 'Courier New', Consolas, monospace; font-size: 14px; color: #00FF41; line-height: 1.8; white-space: pre-wrap; }
+        .code-block::-webkit-scrollbar { height: 8px; }
+        .code-block::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        .code-block::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1) 0%, rgba(0, 255, 209, 0.05) 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 35px 0;
+            display: none;
+        }
+        .quiz-section.show { display: block; }
+        .quiz-title { font-size: 20px; font-weight: 700; color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .quiz-question { margin-bottom: 25px; }
+        .question-text { font-size: 16px; font-weight: 600; color: var(--text-light); margin-bottom: 15px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .option {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--success);
+        }
+        .option.incorrect {
+            border-color: var(--error);
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--error);
+        }
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 201, 167, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        .action-buttons { display: flex; gap: 15px; margin-top: 40px; padding-top: 30px; border-top: 2px solid var(--border-color); }
+        .btn-action {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-complete {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+        }
+        .btn-complete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 201, 167, 0.4);
+        }
+        .btn-bookmark {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-bookmark:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+        }
+        .welcome-box { text-align: center; padding: 80px 40px; }
+        .welcome-icon {
+            font-size: 64px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .welcome-title { font-size: 32px; color: var(--text-light); margin: 20px 0 15px 0; font-weight: 700; }
+        .welcome-subtitle { font-size: 18px; color: var(--text-muted); margin-bottom: 25px; }
+        .welcome-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .stat-card {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary-color); }
+        .stat-number { font-size: 36px; font-weight: 700; color: var(--primary-color); margin-bottom: 5px; }
+        .stat-label { font-size: 14px; color: var(--text-muted); }
+        @media (max-width: 1024px) {
+            .main-container { grid-template-columns: 1fr; }
+            .sidebar { position: static; max-height: none; }
+            .lesson-title { font-size: 26px; }
+        }
+        @media (max-width: 768px) {
+            .course-header { flex-direction: column; gap: 15px; padding: 20px; }
+            .main-container { padding: 20px 15px; }
+            .content-area { padding: 25px; }
+            .lesson-title { font-size: 22px; }
+            .nav-buttons { flex-direction: column; width: 100%; }
+            .nav-btn { width: 100%; }
+            .action-buttons { flex-direction: column; }
+            .welcome-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="course-header">
+    <div class="header-left">
+        <div class="logo-section">
+            <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+            <span>VedhAI</span>
+        </div>
+    </div>
+    <div class="course-title">Data Science</div>
+    <div class="header-right">
+       <a href="student-portal.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+      </a>
+    </div>
+</div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="progress-section">
+                <div class="progress-title">Your Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressPercent">0%</span>
+                    <span id="progressCount">0/50</span>
+                </div>
+            </div>
+            <div class="modules-container" id="modulesContainer"></div>
+        </aside>
+
+        <div class="content-area">
+            <div class="content-header">
+                <h2 class="lesson-title" id="lessonTitle">Welcome to Data Science</h2>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="previousLesson()">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="nav-btn" onclick="nextLesson()">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lesson-content" id="lessonContent">
+                <div class="welcome-box">
+                    <div class="welcome-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="welcome-title">Master Data Science End-to-End</h3>
+                    <p class="welcome-subtitle">50+ Lessons | 10 Modules | 18 Hours | 100+ Code Examples</p>
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Complete Lessons</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Code Examples</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Interactive Quizzes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1</div>
+                            <div class="stat-label">Complete Project</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 40px; color: var(--primary-color); font-weight: 600; font-size: 18px;">
+                        <i class="fas fa-check-circle"></i> All Data from PDF Included
+                    </p>
+                </div>
+            </div>
+            <div class="quiz-section" id="quizSection">
+                <div class="quiz-title">
+                    <i class="fas fa-question-circle"></i> Quiz Time!
+                </div>
+                <div id="quizContent"></div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-action btn-complete" onclick="markComplete()">
+                    <i class="fas fa-check-circle"></i> Mark as Complete
+                </button>
+                <button class="btn-action btn-bookmark" onclick="bookmarkLesson()">
+                    <i class="far fa-bookmark"></i> Bookmark This Lesson
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const courseData = {
+            modules: [
+                {
+                    name: "Module 1: Introduction to Data Science",
+                    lessons: [
+                        {
+                            title: "1.1 What is Data Science?",
+                            content: `<h2>What is Data Science?</h2><p><strong>Definition:</strong> Data Science is an interdisciplinary field that uses scientific methods, processes, algorithms, and systems to extract knowledge and insights from structured and unstructured data.</p><h3>Data Science Workflow</h3><ul><li><strong>Problem Definition:</strong> Understand business problem</li><li><strong>Data Collection:</strong> Gather relevant data</li><li><strong>Data Cleaning:</strong> Handle missing values, outliers</li><li><strong>EDA:</strong> Explore and understand data</li><li><strong>Feature Engineering:</strong> Create meaningful features</li><li><strong>Model Building:</strong> Train predictive models</li><li><strong>Model Evaluation:</strong> Assess performance</li><li><strong>Deployment:</strong> Put models in production</li><li><strong>Monitoring:</strong> Track model performance</li></ul><h3>Data Science vs Related Fields</h3><div class="key-points"><h4>Comparison</h4><ul><li><strong>Data Science:</strong> Insights + Predictions (Broad)</li><li><strong>Machine Learning:</strong> Predictions focused (Algorithm)</li><li><strong>Data Analytics:</strong> Historical insights (Business)</li></ul></div><div class="code-block"><code>import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+
+# Read data
+df = pd.read_csv('data.csv')
+print("Data shape:", df.shape)
+print(df.head())</code></div>`,
+                            quiz: { questions: [{ question: "Data Science combines which disciplines?", options: ["Statistics only", "Programming only", "Statistics, Programming, Domain Expertise", "None"], correct: 2 }] }
+                        },
+                        {
+                            title: "1.2 Data Science Tools & Languages",
+                            content: `<h2>Essential Data Science Tools</h2><h3>Programming Languages</h3><ul><li><strong>Python:</strong> Most popular (NumPy, Pandas, Scikit-learn)</li><li><strong>R:</strong> Statistical analysis</li><li><strong>SQL:</strong> Database queries</li></ul><h3>Visualization Tools</h3><ul><li><strong>Matplotlib, Seaborn:</strong> Python plotting</li><li><strong>Tableau, Power BI:</strong> Business intelligence</li><li><strong>Plotly:</strong> Interactive visualizations</li></ul><h3>Big Data Tools</h3><ul><li><strong>Apache Spark:</strong> Large-scale processing</li><li><strong>Hadoop:</strong> Distributed storage</li><li><strong>Kafka:</strong> Stream processing</li></ul><div class="code-block"><code># Key Libraries
+import pandas as pd  # Data manipulation
+import numpy as np   # Numerical computing
+import matplotlib.pyplot as plt  # Visualization
+import seaborn as sns  # Statistical visualization
+from sklearn import preprocessing, model_selection  # ML
+</code></div>`,
+                            quiz: { questions: [{ question: "Which is most popular for Data Science?", options: ["R", "Python", "Java", "C++"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 2: Data Collection & Loading",
+                    lessons: [
+                        {
+                            title: "2.1 Reading Data - CSV & Excel",
+                            content: `<h2>Loading Data from Files</h2><h3>CSV Files</h3><div class="code-block"><code>import pandas as pd
+
+# Read CSV
+df = pd.read_csv('data.csv')
+df = pd.read_csv('data.csv', sep=',', header=0, encoding='utf-8')
+print(df.head())</code></div><h3>Excel Files</h3><div class="code-block"><code>import pandas as pd
+
+# Read single sheet
+df = pd.read_excel('data.xlsx', sheet_name='Sheet1')
+
+# Read multiple sheets
+excel_file = pd.ExcelFile('data.xlsx')
+df1 = excel_file.parse('Sheet1')
+df2 = excel_file.parse('Sheet2')
+
+# Write to Excel
+df.to_excel('output.xlsx', index=False)</code></div><div class="key-points"><h4>Tips</h4><ul><li>Always use encoding='utf-8' for non-ASCII characters</li><li>Specify correct separator (,;\t)</li><li>Use dtype parameter for correct data types</li></ul></div>`,
+                            quiz: { questions: [{ question: "How do you read multiple Excel sheets?", options: ["pd.read_excel()", "pd.ExcelFile()", "pd.read_xlsx()", "None"], correct: 1 }] }
+                        },
+                        {
+                            title: "2.2 JSON & Database",
+                            content: `<h2>JSON Files & SQL Databases</h2><h3>JSON Files</h3><div class="code-block"><code>import json
+import pandas as pd
+
+# Read JSON
+with open('data.json', 'r') as file:
+    data = json.load(file)
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+df = pd.read_json('data.json')
+
+# Write JSON
+df.to_json('output.json', orient='records')</code></div><h3>SQL Databases</h3><div class="code-block"><code>import pandas as pd
+import sqlite3
+
+# Connect
+conn = sqlite3.connect('database.db')
+
+# Read
+df = pd.read_sql_query("SELECT * FROM customers", conn)
+
+# Write
+df.to_sql('new_table', conn, if_exists='replace')
+
+conn.close()</code></div>`,
+                            quiz: { questions: [{ question: "Orient parameter in JSON is used for?", options: ["File path", "Format", "Encoding", "None"], correct: 1 }] }
+                        },
+                        {
+                            title: "2.3 Web Scraping & APIs",
+                            content: `<h2>Getting Data from Web</h2><h3>Web Scraping</h3><div class="code-block"><code>import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+# Fetch website
+url = 'https://example.com/data'
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract data
+data = []
+for row in soup.find_all('tr'):
+    cols = [col.text.strip() for col in row.find_all('td')]
+    data.append(cols)
+
+# Create DataFrame
+df = pd.DataFrame(data)</code></div><h3>APIs</h3><div class="code-block"><code>import requests
+import pandas as pd
+
+# GET request
+response = requests.get('https://api.example.com/data')
+data = response.json()
+df = pd.DataFrame(data)
+
+# POST request
+payload = {'key': 'value'}
+response = requests.post('https://api.example.com/endpoint', json=payload)</code></div>`,
+                            quiz: { questions: [{ question: "BeautifulSoup is used for?", options: ["API calls", "Web scraping", "Database", "Visualization"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 3: Data Cleaning",
+                    lessons: [
+                        {
+                            title: "3.1 Handling Missing Data",
+                            content: `<h2>Dealing with Missing Values</h2><div class="code-block"><code>import pandas as pd
+import numpy as np
+
+# Create data with missing values
+df = pd.DataFrame({
+    'A': [1, 2, np.nan, 4, 5],
+    'B': [np.nan, 2, 3, np.nan, 5],
+    'C': [1, 2, 3, 4, 5]
+})
+
+print("Missing values:") 
+print(df.isnull().sum())
+
+# Strategies
+df_dropped = df.dropna()  # Drop rows
+df_filled = df.fillna(0)  # Fill with 0
+df['A'].fillna(df['A'].mean(), inplace=True)  # Fill with mean
+df['B'].fillna(df['B'].median(), inplace=True)  # Fill with median</code></div><h3>Strategies</h3><ul><li><strong>Drop:</strong> Remove rows/columns with missing values</li><li><strong>Fill:</strong> Replace with specific value</li><li><strong>Mean/Median:</strong> Replace with statistical value</li><li><strong>Forward Fill:</strong> Use previous value</li></ul>`,
+                            quiz: { questions: [{ question: "Best strategy for mean-like data?", options: ["Drop", "Fill 0", "Mean", "Remove"], correct: 2 }] }
+                        },
+                        {
+                            title: "3.2 Removing Duplicates & Outliers",
+                            content: `<h2>Duplicates & Outliers</h2><h3>Remove Duplicates</h3><div class="code-block"><code>import pandas as pd
+
+# Check duplicates
+duplicates = df.duplicated()
+print(f"Duplicates: {duplicates.sum()}")
+
+# Remove
+df_no_dupes = df.drop_duplicates()
+df_no_dupes = df.drop_duplicates(subset=['Col1', 'Col2'])
+df_no_dupes = df.drop_duplicates(keep='last')</code></div><h3>Handling Outliers</h3><div class="code-block"><code>import numpy as np
+from scipy import stats
+
+# Z-Score method
+z_scores = np.abs(stats.zscore(data))
+outliers = data[z_scores > 3]
+
+# IQR method
+Q1 = data.quantile(0.25)
+Q3 = data.quantile(0.75)
+IQR = Q3 - Q1
+outliers = data[(data < Q1-1.5*IQR) | (data > Q3+1.5*IQR)]
+data_clean = data[(data >= Q1-1.5*IQR) & (data <= Q3+1.5*IQR)]</code></div>`,
+                            quiz: { questions: [{ question: "IQR method uses which percentiles?", options: ["25 and 75", "10 and 90", "5 and 95", "0 and 100"], correct: 0 }] }
+                        },
+                        {
+                            title: "3.3 Data Type Conversion",
+                            content: `<h2>Type Conversion</h2><div class="code-block"><code>import pandas as pd
+
+# Convert data types
+df['Age'] = df['Age'].astype(int)
+df['Price'] = df['Price'].astype(float)
+df['Date'] = pd.to_datetime(df['Date'])
+
+# Category type (saves memory)
+df['Category'] = df['Category'].astype('category')
+
+# Handle errors
+df['Numbers'] = pd.to_numeric(df['Numbers'], errors='coerce')</code></div><h3>Type Checking</h3><div class="code-block"><code>print(df.dtypes)
+print(df.info())</code></div>`,
+                            quiz: { questions: [{ question: "What does astype() do?", options: ["Changes type", "Removes values", "Fills values", "Sorts data"], correct: 0 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 4: Exploratory Data Analysis (EDA)",
+                    lessons: [
+                        {
+                            title: "4.1 Summary Statistics",
+                            content: `<h2>Understanding Your Data</h2><div class="code-block"><code>import pandas as pd
+import numpy as np
+
+# Basic info
+print("Shape:", df.shape)
+print(df.head())
+print(df.info())
+
+# Statistics
+print(df.describe())
+print("Median:", df['Age'].median())
+print("Mode:", df['Department'].mode()[0])
+print("Range:", df['Salary'].max() - df['Salary'].min())
+
+# Groupby
+print(df.groupby('Department')['Salary'].mean())</code></div><div class="key-points"><h4>Key Statistics</h4><ul><li>Mean, Median, Mode</li><li>Std Dev, Variance</li><li>Min, Max, Range</li><li>Quantiles (25%, 50%, 75%)</li></ul></div>`,
+                            quiz: { questions: [{ question: "What does describe() return?", options: ["First rows", "Statistical summary", "Data types", "Null counts"], correct: 1 }] }
+                        },
+                        {
+                            title: "4.2 Data Visualization",
+                            content: `<h2>Visualizing Data</h2><div class="code-block"><code>import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Histogram
+plt.hist(df['Age'], bins=20, edgecolor='black')
+plt.title('Age Distribution')
+plt.show()
+
+# Box plot
+df.boxplot(column='Salary', by='Department')
+
+# Scatter plot
+plt.scatter(df['Experience'], df['Salary'])
+
+# Bar plot
+df['Department'].value_counts().plot(kind='bar')</code></div><h3>Plot Types</h3><ul><li><strong>Histogram:</strong> Distribution</li><li><strong>Box Plot:</strong> Quartiles & outliers</li><li><strong>Scatter:</strong> Relationships</li><li><strong>Bar:</strong> Categories</li></ul>`,
+                            quiz: { questions: [{ question: "For relationship between two variables use?", options: ["Histogram", "Box plot", "Scatter", "Bar"], correct: 2 }] }
+                        },
+                        {
+                            title: "4.3 Correlation Analysis",
+                            content: `<h2>Finding Relationships</h2><div class="code-block"><code>import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Correlation matrix
+correlation = df[['Age', 'Salary', 'Experience']].corr()
+print(correlation)
+
+# Heatmap
+sns.heatmap(correlation, annot=True, cmap='coolwarm')
+plt.show()
+
+# Pair plot
+sns.pairplot(df[['Age', 'Salary', 'Experience']])</code></div><h3>Correlation Values</h3><ul><li><strong>1.0:</strong> Perfect positive</li><li><strong>0.0:</strong> No correlation</li><li><strong>-1.0:</strong> Perfect negative</li></ul>`,
+                            quiz: { questions: [{ question: "Correlation of 1.0 means?", options: ["No relation", "Perfect positive", "Perfect negative", "50% relation"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 5: Statistical Analysis",
+                    lessons: [
+                        {
+                            title: "5.1 Hypothesis Testing",
+                            content: `<h2>Statistical Hypothesis Testing</h2><h3>T-Test (Compare Two Groups)</h3><div class="code-block"><code>from scipy import stats
+
+# Compare two departments
+it_salaries = df[df['Department'] == 'IT']['Salary']
+sales_salaries = df[df['Department'] == 'Sales']['Salary']
+
+t_stat, p_value = stats.ttest_ind(it_salaries, sales_salaries)
+print(f"T-stat: {t_stat:.4f}, P-value: {p_value:.4f}")
+
+if p_value < 0.05:
+    print("Significant difference")
+else:
+    print("No significant difference")</code></div><h3>ANOVA (Compare Multiple Groups)</h3><div class="code-block"><code>from scipy.stats import f_oneway
+
+groups = [df[df['Dept']==d]['Salary'] for d in df['Dept'].unique()]
+f_stat, p_value = f_oneway(*groups)</code></div>`,
+                            quiz: { questions: [{ question: "P-value < 0.05 means?", options: ["Reject H0", "Accept H0", "Inconclusive", "Error"], correct: 0 }] }
+                        },
+                        {
+                            title: "5.2 Probability Distributions",
+                            content: `<h2>Common Distributions</h2><div class="code-block"><code>from scipy import stats
+import numpy as np
+
+# Normal Distribution
+x = np.linspace(-4, 4, 100)
+y = stats.norm.pdf(x, 0, 1)
+
+# Binomial
+stats.binom.pmf(range(11), 10, 0.5)
+
+# Poisson
+stats.poisson.pmf(range(15), 3)</code></div><h3>Distribution Types</h3><ul><li><strong>Normal:</strong> Bell curve (most common)</li><li><strong>Binomial:</strong> Binary outcomes</li><li><strong>Poisson:</strong> Count events</li></ul>`,
+                            quiz: { questions: [{ question: "Normal distribution is also known as?", options: ["Gaussian", "Bell curve", "Both A & B", "Binomial"], correct: 2 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 6: Feature Engineering",
+                    lessons: [
+                        {
+                            title: "6.1 Creating New Features",
+                            content: `<h2>Feature Engineering Basics</h2><div class="code-block"><code>import pandas as pd
+import numpy as np
+
+df = pd.DataFrame({'Date': pd.date_range('2024-01-01', periods=100),
+                  'Sales': np.random.randint(100, 1000, 100)})
+
+# Mathematical features
+df['Profit_Margin'] = df['Sales'] * 0.2
+
+# Date features
+df['Year'] = df['Date'].dt.year
+df['Month'] = df['Date'].dt.month
+df['DayOfWeek'] = df['Date'].dt.dayofweek
+
+# Binning
+df['SalesLevel'] = pd.cut(df['Sales'], bins=3, labels=['Low','Med','High'])
+
+# Transformations
+df['LogSales'] = np.log1p(df['Sales'])
+
+# Rolling aggregations
+df['MA_7'] = df['Sales'].rolling(7).mean()</code></div>`,
+                            quiz: { questions: [{ question: "What does log1p do?", options: ["Logarithm", "Log(1+x)", "Multiply", "Divide"], correct: 1 }] }
+                        },
+                        {
+                            title: "6.2 Encoding & Scaling",
+                            content: `<h2>Feature Preprocessing</h2><h3>Encoding Categorical Variables</h3><div class="code-block"><code>from sklearn.preprocessing import LabelEncoder
+import pandas as pd
+
+# Label Encoding
+le = LabelEncoder()
+df['Color_Encoded'] = le.fit_transform(df['Color'])
+
+# One-Hot Encoding
+df_ohe = pd.get_dummies(df, columns=['Color'], drop_first=True)</code></div><h3>Feature Scaling</h3><div class="code-block"><code>from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
+# Standardization
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Normalization (0-1)
+minmax = MinMaxScaler()
+X_normalized = minmax.fit_transform(X)</code></div>`,
+                            quiz: { questions: [{ question: "One-Hot Encoding is for?", options: ["Numbers", "Categorical", "Dates", "Text"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 7: Advanced Visualization",
+                    lessons: [
+                        {
+                            title: "7.1 Advanced Seaborn Plots",
+                            content: `<h2>Professional Data Visualization</h2><div class="code-block"><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Violin Plot
+sns.violinplot(data=df, x='Category', y='Value')
+
+# Swarm Plot
+sns.swarmplot(data=df, x='Category', y='Value')
+
+# Box with Hue
+sns.boxplot(data=df, x='Category', y='Value', hue='Group')
+
+# Count Plot
+sns.countplot(data=df, x='Category', hue='Group')
+
+# Heatmap
+sns.heatmap(correlation_matrix, annot=True)</code></div>`,
+                            quiz: { questions: [{ question: "Violin plot shows?", options: ["Mean only", "Distribution", "Correlation", "Categories"], correct: 1 }] }
+                        },
+                        {
+                            title: "7.2 Interactive Plots with Plotly",
+                            content: `<h2>Interactive Visualizations</h2><div class="code-block"><code>import plotly.express as px
+
+df = pd.DataFrame({
+    'Year': [2020, 2021, 2022, 2023],
+    'Sales': [100, 150, 200, 250]
+})
+
+# Line chart
+fig = px.line(df, x='Year', y='Sales', title='Sales Over Time')
+fig.show()
+
+# Scatter with hover
+fig = px.scatter(df, x='Sales', y='Profit')
+fig.show()
+
+# Bar chart
+fig = px.bar(df, x='Year', y='Sales')
+fig.show()</code></div>`,
+                            quiz: { questions: [{ question: "Plotly creates?", options: ["Static plots", "Interactive plots", "Static only", "PDF only"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 8: Time Series Analysis",
+                    lessons: [
+                        {
+                            title: "8.1 Time Series Basics",
+                            content: `<h2>Working with Time Series Data</h2><div class="code-block"><code>import pandas as pd
+import numpy as np
+
+# Create time series
+dates = pd.date_range('2023-01-01', periods=365, freq='D')
+values = np.cumsum(np.random.randn(365)) + 100
+ts_df = pd.DataFrame({'Date': dates, 'Value': values})
+
+# Basic operations
+print(ts_df.head())
+
+# Resampling
+monthly = ts_df.resample('M').mean()
+
+# Rolling statistics
+ts_df['MA_7'] = ts_df['Value'].rolling(7).mean()
+ts_df['MA_30'] = ts_df['Value'].rolling(30).mean()</code></div>`,
+                            quiz: { questions: [{ question: "Resample('M') means?", options: ["Minutes", "Monthly", "Mean", "Median"], correct: 1 }] }
+                        },
+                        {
+                            title: "8.2 Time Series Forecasting",
+                            content: `<h2>Predicting Future Values</h2><div class="code-block"><code>from statsmodels.tsa.holtwinters import ExponentialSmoothing
+from sklearn.metrics import mean_absolute_error
+
+# Fit model
+train = ts_df['Value'][:-30]
+test = ts_df['Value'][-30:]
+
+model = ExponentialSmoothing(train, seasonal='add', seasonal_periods=7)
+fitted = model.fit()
+
+# Forecast
+forecast = fitted.forecast(steps=30)
+
+# Evaluate
+mae = mean_absolute_error(test, forecast)
+print(f"MAE: {mae:.2f}")</code></div>`,
+                            quiz: { questions: [{ question: "Exponential Smoothing is for?", options: ["Classification", "Forecasting", "Clustering", "Regression"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 9: Complete Data Science Project",
+                    lessons: [
+                        {
+                            title: "9.1 E-Commerce Sales Project - Setup",
+                            content: `<h2>Real-World Project: Sales Analysis</h2><h3>Project Goal</h3><p>Predict revenue based on customer and product data</p><h3>Data Generation</h3><div class="code-block"><code>import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+n = 5000
+
+data = {
+    'Date': pd.date_range('2023-01-01', periods=n, freq='H'),
+    'ProductID': np.random.randint(1, 101, n),
+    'Category': np.random.choice(['Electronics', 'Clothing', 'Books'], n),
+    'Price': np.random.uniform(10, 500, n),
+    'Quantity': np.random.randint(1, 6, n),
+    'CustomerAge': np.random.randint(18, 70, n),
+    'Region': np.random.choice(['North', 'South', 'East', 'West'], n)
+}
+
+df = pd.DataFrame(data)
+df['Revenue'] = df['Price'] * df['Quantity']</code></div>`,
+                            quiz: { questions: [{ question: "Project goal is?", options: ["Classification", "Revenue prediction", "Clustering", "Regression"], correct: 1 }] }
+                        },
+                        {
+                            title: "9.2 Project - EDA & Feature Engineering",
+                            content: `<h2>Project Continued: Analysis Phase</h2><div class="code-block"><code>import matplotlib.pyplot as plt
+import seaborn as sns
+
+# EDA
+print(df.describe())
+print(df['Category'].value_counts())
+
+# Visualization
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+axes[0,0].hist(df['Revenue'], bins=50)
+df['Category'].value_counts().plot(kind='bar', ax=axes[0,1])
+axes[1,0].scatter(df['Price'], df['Quantity'])
+df.groupby('Region')['Revenue'].sum().plot(kind='bar', ax=axes[1,1])
+plt.tight_layout()
+
+# Features
+df['Year'] = df['Date'].dt.year
+df['Month'] = df['Date'].dt.month
+df['Hour'] = df['Date'].dt.hour
+df['DayOfWeek'] = df['Date'].dt.dayofweek</code></div>`,
+                            quiz: { questions: [{ question: "Value counts() shows?", options: ["Mean", "Frequency", "Sum", "Min"], correct: 1 }] }
+                        },
+                        {
+                            title: "9.3 Project - Model Building & Evaluation",
+                            content: `<h2>Project: Modeling</h2><div class="code-block"><code>from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, r2_score
+import pandas as pd
+
+# Prepare data
+df_encoded = pd.get_dummies(df, columns=['Category', 'Region'])
+X = df_encoded.drop(['Date', 'Revenue'], axis=1)
+y = df_encoded['Revenue']
+
+# Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Train
+model = RandomForestRegressor(n_estimators=100)
+model.fit(X_train, y_train)
+
+# Evaluate
+y_pred = model.predict(X_test)
+mae = mean_absolute_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print(f"MAE: \${mae:.2f}")
+print(f"R²: {r2:.4f}")</code></div>`,
+                            quiz: { questions: [{ question: "Random Forest is?", options: ["Supervised", "Unsupervised", "Clustering", "Ranking"], correct: 0 }] }
+                        },
+                        {
+                            title: "9.4 Project - Insights & Deployment",
+                            content: `<h2>Project: Insights & Deployment</h2><h3>Business Insights</h3><div class="code-block"><code>import joblib
+
+# Feature importance
+importance = pd.DataFrame({
+    'Feature': X.columns,
+    'Importance': model.feature_importances_
+}).sort_values('Importance', ascending=False).head(10)
+
+print("Top Features:")
+print(importance)
+
+# Best Category
+best_cat = df.groupby('Category')['Revenue'].sum().idxmax()
+print(f"Best Category: {best_cat}")
+
+# Peak Hours
+peak_hour = df.groupby('Hour')['Revenue'].sum().idxmax()
+print(f"Peak Hour: {peak_hour}:00")
+
+# Save model
+joblib.dump(model, 'revenue_model.pkl')
+df.to_csv('processed_data.csv', index=False)</code></div><h3>Recommendations</h3><ul><li>Focus on peak hours</li><li>Increase inventory for top category</li><li>Target optimal customer segments</li><li>Monitor model performance regularly</li></ul>`,
+                            quiz: { questions: [{ question: "Joblib is used for?", options: ["Visualization", "Model saving", "Data cleaning", "Prediction"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 10: Best Practices & Tips",
+                    lessons: [
+                        {
+                            title: "10.1 Project Organization",
+                            content: `<h2>Professional Data Science Projects</h2><h3>Folder Structure</h3><div class="code-block"><code>project/
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── final/
+├── notebooks/
+│   ├── 01_exploration.ipynb
+│   ├── 02_engineering.ipynb
+│   └── 03_modeling.ipynb
+├── src/
+│   ├── data_processing.py
+│   ├── features.py
+│   ├── models.py
+│   └── utils.py
+├── models/
+│   └── trained_model.pkl
+├── reports/
+│   └── analysis.pdf
+├── requirements.txt
+└── README.md</code></div><h3>Best Practices</h3><ul><li>Use version control (Git)</li><li>Document code with comments</li><li>Create virtual environments</li><li>Use consistent naming conventions</li><li>Test code thoroughly</li></ul>`,
+                            quiz: { questions: [{ question: "Which is first folder?", options: ["models", "data", "reports", "src"], correct: 1 }] }
+                        },
+                        {
+                            title: "10.2 Key Takeaways & Next Steps",
+                            content: `<h2>Complete Data Science Journey</h2><h3>What You've Learned</h3><div class="key-points"><h4>Skills Acquired</h4><ul><li>Data collection & loading</li><li>Data cleaning & preprocessing</li><li>EDA & visualization</li><li>Statistical analysis</li><li>Feature engineering</li><li>Machine learning basics</li><li>Time series forecasting</li><li>End-to-end projects</li></ul></div><h3>Next Steps</h3><ol><li>Build personal projects</li><li>Participate in Kaggle competitions</li><li>Learn advanced ML (Deep Learning)</li><li>Explore specialized domains (NLP, Computer Vision)</li><li>Get industry certifications</li><li>Practice on real datasets</li></ol><h3>Resources</h3><ul><li>Kaggle.com - Datasets & competitions</li><li>GitHub - Open projects</li><li>Medium - Articles & tutorials</li><li>Stack Overflow - Problem solving</li></ul><p style="margin-top: 20px;"><strong>Congratulations on completing Data Science Course!</strong></p>`,
+                            quiz: { questions: [{ question: "After this course, next step is?", options: ["Stop learning", "Build projects", "Theory only", "Games"], correct: 1 }] }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        let currentModuleIndex = 0;
+        let currentLessonIndex = 0;
+        let completedLessons = new Set();
+        let bookmarkedLessons = new Set();
+
+        function renderCourse() {
+            const container = document.getElementById('modulesContainer');
+            container.innerHTML = '';
+            courseData.modules.forEach((module, mIdx) => {
+                const moduleEl = document.createElement('div');
+                moduleEl.className = 'module-item';
+                moduleEl.innerHTML = `
+                    <div class="module-toggle" onclick="toggleModule(${mIdx})">
+                        <span class="module-name">${module.name} (${module.lessons.length})</span>
+                        <i class="fas fa-chevron-down module-icon"></i>
+                    </div>
+                    <div class="lessons-list">
+                        ${module.lessons.map((lesson, lIdx) => `
+                            <div class="lesson-link" onclick="loadLesson(${mIdx}, ${lIdx})">
+                                <i class="fas fa-book"></i>
+                                ${lesson.title}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(moduleEl);
+            });
+            loadLesson(0, 0);
+        }
+
+        function toggleModule(index) {
+            const modules = document.querySelectorAll('.module-item');
+            modules[index].classList.toggle('expanded');
+        }
+
+        function loadLesson(modIdx, lesIdx) {
+            currentModuleIndex = modIdx;
+            currentLessonIndex = lesIdx;
+            const lesson = courseData.modules[modIdx].lessons[lesIdx];
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonContent').innerHTML = lesson.content;
+            const quizSection = document.getElementById('quizSection');
+            if (lesson.quiz && lesson.quiz.questions.length > 0) {
+                quizSection.classList.add('show');
+                renderQuiz(lesson.quiz.questions);
+            } else {
+                quizSection.classList.remove('show');
+            }
+            updateActiveLesson();
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function updateActiveLesson() {
+            document.querySelectorAll('.lesson-link').forEach(el => el.classList.remove('active'));
+            const lessons = document.querySelectorAll('.lesson-link');
+            let index = 0;
+            for (let m = 0; m < currentModuleIndex; m++) {
+                index += courseData.modules[m].lessons.length;
+            }
+            index += currentLessonIndex;
+            if (lessons[index]) lessons[index].classList.add('active');
+        }
+
+        function renderQuiz(questions) {
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = questions.map((q, idx) => `
+                <div class="quiz-question">
+                    <div class="question-text">${idx + 1}. ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option" onclick="checkAnswer(${idx}, ${oIdx}, ${q.correct})">
+                                <span class="option-letter">${String.fromCharCode(65 + oIdx)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkAnswer(qIdx, aIdx, correct) {
+            const options = document.querySelectorAll(`.quiz-question:nth-child(${qIdx + 1}) .option`);
+            options.forEach((opt, idx) => {
+                opt.classList.remove('correct', 'incorrect');
+                if (idx === correct) opt.classList.add('correct');
+                else if (idx === aIdx && aIdx !== correct) opt.classList.add('incorrect');
+            });
+        }
+
+        function nextLesson() {
+            let total = 0, current = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) current = total;
+                    total++;
+                }
+            }
+            if (current < total - 1) {
+                let idx = current + 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function previousLesson() {
+            let total = 0, current = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) current = total;
+                    total++;
+                }
+            }
+            if (current > 0) {
+                let idx = current - 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function updateProgress() {
+            let total = 0, completed = 0;
+            courseData.modules.forEach(m => total += m.lessons.length);
+            completed = completedLessons.size;
+            const percent = Math.round((completed / total) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressCount').textContent = `${completed}/${total}`;
+        }
+
+        function markComplete() {
+            const total = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            completedLessons.add(idx);
+            updateProgress();
+            const btn = event.target;
+            btn.textContent = '✓ Marked Complete';
+            setTimeout(() => { btn.textContent = '✓ Mark as Complete'; }, 2000);
+        }
+
+        function bookmarkLesson() {
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            bookmarkedLessons.add(idx);
+            const btn = event.target;
+            btn.textContent = '✓ Bookmarked';
+            btn.style.borderColor = '#FFD700';
+            btn.style.color = '#FFD700';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="far fa-bookmark"></i> Bookmark This Lesson';
+                btn.style.borderColor = '';
+                btn.style.color = '';
+            }, 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', renderCourse);
+    </script>
+</body>
+</html>

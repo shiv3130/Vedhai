@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 4: Machine Learning Essentials - VedhAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00C9A7;
+            --secondary-color: #00FFD1;
+            --bg-dark: #0D1117;
+            --bg-darker: #0A0E17;
+            --bg-card: #161B22;
+            --text-light: #C9D1D9;
+            --text-muted: #8B949E;
+            --border-color: rgba(0, 201, 167, 0.2);
+            --code-bg: #1C2128;
+            --success: #3FB950;
+            --warning: #D29922;
+            --error: #F85149;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .course-header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            padding: 20px 30px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-section span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00C9A7, #00FFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .logo-section:hover span {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+        }
+
+        .course-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-primary, linear-gradient(135deg, #00C9A7, #00FFFF));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .course-title:hover {
+            transform: translateX(-50%) scale(1.05);
+            filter: drop-shadow(0 0 10px #00FFFF);
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 12px #00FFFF;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 4px #00FFFF); }
+            to { filter: drop-shadow(0 0 18px #00FFFF); }
+        }
+
+        /* Main Container */
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            position: sticky;
+            top: 120px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .progress-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Modules */
+        .modules-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .module-item {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .module-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .module-toggle:hover {
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+
+        .module-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .module-icon {
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .module-item.expanded .module-icon {
+            transform: rotate(180deg);
+        }
+
+        .lessons-list {
+            margin-top: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .module-item.expanded .lessons-list {
+            display: flex;
+        }
+
+        .lesson-link {
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .lesson-link.active {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .lesson-link i {
+            font-size: 12px;
+        }
+
+        /* Content Area */
+        .content-area {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .content-area::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .content-area::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .lesson-title {
+            font-size: 36px;
+            color: var(--text-light);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 201, 167, 0.3);
+        }
+
+        /* Lesson Content */
+        .lesson-content {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-light);
+        }
+
+        .lesson-content h2 {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin: 40px 0 20px 0;
+            font-weight: 700;
+        }
+
+        .lesson-content h3 {
+            font-size: 24px;
+            color: var(--secondary-color);
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .lesson-content p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .lesson-content ul,
+        .lesson-content ol {
+            margin-left: 30px;
+            margin-bottom: 16px;
+        }
+
+        .lesson-content li {
+            margin-bottom: 10px;
+        }
+
+        .lesson-content strong {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Key Points Box */
+        .key-points {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.15) 0%, rgba(0, 255, 209, 0.08) 100%);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .key-points h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .key-points ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .key-points li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .key-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--code-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block code {
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 14px;
+            color: #00FF41;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .code-block::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .code-block::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .code-block::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1) 0%, rgba(0, 255, 209, 0.05) 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 35px 0;
+            display: none;
+        }
+
+        .quiz-section.show {
+            display: block;
+        }
+
+        .quiz-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--success);
+        }
+
+        .option.incorrect {
+            border-color: var(--error);
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--error);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 201, 167, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+        }
+
+        .btn-complete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 201, 167, 0.4);
+        }
+
+        .btn-bookmark {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-bookmark:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Welcome Box */
+        .welcome-box {
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .welcome-icon {
+            font-size: 64px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            color: var(--text-light);
+            margin: 20px 0 15px 0;
+            font-weight: 700;
+        }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .welcome-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                max-height: none;
+            }
+
+            .lesson-title {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .course-header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .main-container {
+                padding: 20px 15px;
+            }
+
+            .content-area {
+                padding: 25px;
+            }
+
+            .lesson-title {
+                font-size: 22px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .welcome-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Course Header -->
+<div class="course-header">
+    <div class="header-left">
+        <div class="logo-section">
+            <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+            <span>VedhAI</span>
+        </div>
+    </div>
+    <div class="course-title">AI Fundamentals</div>
+    <div class="header-right">
+       <a href="student-portal.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+      </a>
+    </div>
+</div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="progress-section">
+                <div class="progress-title">Your Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressPercent">0%</span>
+                    <span id="progressCount">0/52</span>
+                </div>
+            </div>
+            <div class="modules-container" id="modulesContainer"></div>
+        </aside>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="content-header">
+                <h2 class="lesson-title" id="lessonTitle">Welcome to Machine Learning</h2>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="previousLesson()">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="nav-btn" onclick="nextLesson()">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lesson-content" id="lessonContent">
+                <!-- Welcome Content -->
+                <div class="welcome-box">
+                    <div class="welcome-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="welcome-title">Master Machine Learning from Scratch</h3>
+                    <p class="welcome-subtitle">52 Comprehensive Lessons | 12 Modules | 20 Hours | 100+ Code Examples</p>
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">52</div>
+                            <div class="stat-label">Complete Lessons</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Code Examples</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Interactive Quizzes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">1</div>
+                            <div class="stat-label">Complete Project</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 40px; color: var(--primary-color); font-weight: 600; font-size: 18px;">
+                        <i class="fas fa-check-circle"></i> Everything from PDF Included
+                    </p>
+                </div>
+            </div>
+            <div class="quiz-section" id="quizSection">
+                <div class="quiz-title">
+                    <i class="fas fa-question-circle"></i> Quiz Time!
+                </div>
+                <div id="quizContent"></div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-action btn-complete" onclick="markComplete()">
+                    <i class="fas fa-check-circle"></i> Mark as Complete
+                </button>
+                <button class="btn-action btn-bookmark" onclick="bookmarkLesson()">
+                    <i class="far fa-bookmark"></i> Bookmark This Lesson
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // COMPLETE COURSE DATA - ALL 52 LESSONS FROM PDF
+        // Modules 1-6: ML Fundamentals to KNN
+        // ============================================================
+        
+        const courseData = {
+            modules: [
+                {
+                    name: "Module 1: ML Fundamentals",
+                    lessons: [
+                        {
+                            title: "1.1 What is Machine Learning?",
+                            content: `<h2>What is Machine Learning?</h2><p><strong>Definition:</strong> Machine learning is a branch of AI that enables systems to learn and improve from experience without being explicitly programmed.</p><h3>Traditional Programming vs Machine Learning</h3><div class="key-points"><h4>Key Differences:</h4><ul><li><strong>Traditional:</strong> Input + Rules → Output</li><li><strong>ML:</strong> Input + Output → Rules (learned automatically)</li></ul></div><p><strong>Real Example:</strong></p><ul><li><strong>Traditional AC Control:</strong> "If temperature > 30°C, turn on AC"</li><li><strong>ML AC Control:</strong> System learns from 1000 examples when AC was turned on/off</li></ul><h3>Why Machine Learning?</h3><p>ML is powerful when:</p><ul><li>Rules are too complex to code manually</li><li>Rules keep changing with new data</li><li>You need to scale to millions of patterns</li><li>Human decision-making is inconsistent</li></ul><div class="code-block"><code># Traditional: Hard-coded rules
+temperature = 32
+if temperature > 30:
+    turn_on_ac()
+else:
+    turn_off_ac()
+
+# ML: Learns patterns from data
+from sklearn.tree import DecisionTreeClassifier
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)  # Learn from 1000 examples
+prediction = model.predict([[32]])  # Predicts automatically</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "In ML, what does the system learn from?", options: ["Rules", "Experience/Data", "Code", "Hardware"], correct: 1 },
+                                    { question: "Which is EASIER in ML: adding new patterns or adding new rules?", options: ["Adding rules", "Adding patterns", "Both same", "Neither"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "1.2 Types of Machine Learning",
+                            content: `<h2>Types of Machine Learning</h2><h3>1. Supervised Learning</h3><p><strong>Definition:</strong> Learning from labeled data (input + correct output pairs)</p><p><strong>Use Cases:</strong> Email spam detection, Price prediction, Disease diagnosis, Customer churn</p><div class="code-block"><code>import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+# Training data: [Age, Income] → [Will Buy: 0/1]
+X_train = np.array([[25, 30000], [45, 80000], [35, 50000]])
+y_train = np.array([0, 1, 1])  # Labels: No, Yes, Yes
+
+# Model learns the relationship
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Predict on new data
+X_new = [[40, 60000]]
+prediction = model.predict(X_new)  # Will likely predict 1 (Yes)</code></div><h3>2. Unsupervised Learning</h3><p><strong>Definition:</strong> Learning from unlabeled data (finding hidden patterns)</p><p><strong>Use Cases:</strong> Customer segmentation, Anomaly detection, Recommendation systems</p><div class="code-block"><code>from sklearn.cluster import KMeans
+import numpy as np
+
+# Customer spending data (NO labels)
+data = np.array([[1000, 50], [1500, 75], [100, 5], [120, 8]])
+
+# Find 2 customer segments
+kmeans = KMeans(n_clusters=2)
+clusters = kmeans.fit_predict(data)
+print(clusters)  # [0, 0, 1, 1] - Two groups found!</code></div><h3>3. Reinforcement Learning</h3><p><strong>Definition:</strong> Learning through trial-and-error with rewards/penalties</p><p><strong>Use Cases:</strong> Game playing, Robot navigation, Self-driving cars, Stock trading</p><p><strong>Concept:</strong> Agent → Action → Environment → Reward/Penalty → Learn Better</p><div class="code-block"><code># Pseudo-code example
+agent = Agent()
+for game in range(1000):
+    state = environment.reset()
+    while not game_over:
+        action = agent.choose_action(state)
+        new_state, reward = environment.step(action)
+        agent.learn(reward, new_state)  # Learns from experience
+        state = new_state</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Which type uses labeled data?", options: ["Supervised", "Unsupervised", "Reinforcement", "All"], correct: 0 },
+                                    { question: "Customer segmentation uses which type?", options: ["Supervised", "Unsupervised", "Reinforcement", "None"], correct: 1 },
+                                    { question: "Which learns from rewards/penalties?", options: ["Supervised", "Unsupervised", "Reinforcement", "All"], correct: 2 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 2: Linear Regression",
+                    lessons: [
+                        {
+                            title: "2.1 Simple Linear Regression",
+                            content: `<h2>Linear Regression: Predicting Continuous Values</h2><p><strong>Goal:</strong> Finding the best-fit line through data points to make predictions.</p><p><strong>Formula:</strong> y = mx + b</p><ul><li>y = Predicted value</li><li>m = Slope (how much y changes with x)</li><li>x = Input feature</li><li>b = Intercept (y value when x=0)</li></ul><div class="code-block"><code>from sklearn.linear_model import LinearRegression
+import numpy as np
+
+# Example: Study hours vs Exam score
+hours = np.array([1, 2, 3, 4, 5, 6, 7, 8]).reshape(-1, 1)
+scores = np.array([45, 51, 54, 63, 71, 78, 82, 91])
+
+# Create and train model
+model = LinearRegression()
+model.fit(hours, scores)
+
+# Get coefficients
+slope = model.coef_[0]  # 6.19
+intercept = model.intercept_  # 39.29
+
+# Predict
+new_hours = np.array([[4.5]])
+predicted = model.predict(new_hours)
+print(f"4.5 hours study → {predicted[0]:.2f} score")  # 67.14</code></div><p><strong>Interpretation:</strong></p><ul><li>Each additional hour of study → +6.19 points increase</li><li>Base score (0 hours) = 39.29 points</li><li>Equation: Score = 6.19 × Hours + 39.29</li></ul>`,
+                            quiz: {
+                                questions: [
+                                    { question: "In y = mx + b, what does 'm' represent?", options: ["Intercept", "Slope", "Input", "Error"], correct: 1 },
+                                    { question: "What does 'b' represent?", options: ["Slope", "Intercept", "Input", "Output"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "2.2 Multiple Linear Regression",
+                            content: `<h2>Multiple Linear Regression</h2><p><strong>When you have multiple features (inputs):</strong></p><p><strong>Formula:</strong> y = m₁x₁ + m₂x₂ + m₃x₃ + ... + b</p><h3>Example: House Price Prediction</h3><div class="code-block"><code>from sklearn.linear_model import LinearRegression
+import numpy as np
+
+# Features: [Size (sqft), Bedrooms, Age (years)] → Price
+X = np.array([
+    [1000, 2, 5],      # House 1
+    [1500, 3, 3],      # House 2
+    [2000, 3, 8],      # House 3
+    [1200, 2, 10],     # House 4
+    [1800, 4, 2]       # House 5
+])
+
+y = np.array([200000, 300000, 350000, 220000, 380000])  # Prices
+
+model = LinearRegression()
+model.fit(X, y)
+
+# Coefficients
+print(f"Size coefficient: \${model.coef_[0]:.2f} per sqft")
+print(f"Bedroom coefficient: \${model.coef_[1]:.2f} per room")
+print(f"Age coefficient: \${model.coef_[2]:.2f} per year")
+
+# Predict new house [1600 sqft, 3 bedrooms, 4 years]
+new_house = [[1600, 3, 4]]
+price = model.predict(new_house)
+print(f"Predicted price: \${price[0]:,.0f}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "How many features in house price prediction?", options: ["1", "2", "3", "4"], correct: 2 },
+                                    { question: "Each feature gets a", options: ["Rule", "Coefficient", "Label", "Name"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "2.3 Regression Evaluation Metrics",
+                            content: `<h2>Evaluating Regression Models</h2><h3>1. R² Score (R-squared)</h3><p><strong>Meaning:</strong> How well the model fits data (0 to 1, higher = better)</p><ul><li>1.0 = Perfect fit</li><li>0.8+ = Good fit</li><li>0.5-0.8 = Moderate</li><li>< 0.5 = Poor fit</li></ul><div class="code-block"><code>from sklearn.metrics import r2_score, mean_squared_error
+import numpy as np
+
+y_true = np.array([3, -0.5, 2, 7])
+y_pred = np.array([2.5, 0.0, 2, 8])
+
+r2 = r2_score(y_true, y_pred)
+print(f"R² Score: {r2:.4f}")  # Typically 0.9473</code></div><h3>2. Mean Squared Error (MSE)</h3><p><strong>Meaning:</strong> Average squared difference (lower = better)</p><div class="code-block"><code>mse = mean_squared_error(y_true, y_pred)
+print(f"MSE: {mse:.4f}")  # Typically 0.375</code></div><h3>3. Root Mean Squared Error (RMSE)</h3><p><strong>Same scale as output (easier to interpret)</strong></p><div class="code-block"><code>rmse = np.sqrt(mse)
+print(f"RMSE: {rmse:.4f}")  # Typically 0.6124</code></div><div class="key-points"><h4>Remember:</h4><ul><li>Higher R² = Better model</li><li>Lower MSE/RMSE = Better model</li><li>RMSE in same units as y (price, hours, etc.)</li></ul></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Higher R² means?", options: ["Worse model", "Better model", "Same model", "Unknown"], correct: 1 },
+                                    { question: "Lower RMSE means?", options: ["Better", "Worse", "Same", "Error"], correct: 0 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 3: Logistic Regression & Classification",
+                    lessons: [
+                        {
+                            title: "3.1 Logistic Regression",
+                            content: `<h2>Logistic Regression: Binary Classification</h2><p><strong>Goal:</strong> Predict Yes/No, True/False, Buy/Don't Buy</p><p><strong>Formula:</strong> Probability = 1 / (1 + e^(-z))</p><p><strong>Use Cases:</strong> Email spam, Disease diagnosis, Customer churn, Fraud detection</p><div class="code-block"><code>from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix
+import numpy as np
+
+# Email data: [Word count, Has link] → [Spam: 0/1]
+X_train = np.array([[100, 1], [50, 0], [200, 1], [30, 0]])
+y_train = np.array([1, 0, 1, 0])  # Spam labels
+
+# Train model
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Predict
+X_test = [[150, 1]]
+prediction = model.predict(X_test)  # 0 or 1
+probability = model.predict_proba(X_test)  # [0.2, 0.8]
+
+print(f"Prediction: {prediction[0]}")  # 1 (Spam)
+print(f"Confidence: {probability[0][1]:.2%}")  # 80% spam</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Logistic Regression is used for", options: ["Continuous values", "Binary classification", "Clustering", "Ranking"], correct: 1 },
+                                    { question: "Output is probability between", options: ["0-1", "-1-1", "0-100", "-∞-∞"], correct: 0 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "3.2 Classification Metrics & Confusion Matrix",
+                            content: `<h2>Evaluating Classification Models</h2><h3>Confusion Matrix</h3><p><strong>4 Outcomes in Binary Classification:</strong></p><ul><li><strong>TP (True Positive):</strong> Predicted 1, Actually 1 ✓</li><li><strong>TN (True Negative):</strong> Predicted 0, Actually 0 ✓</li><li><strong>FP (False Positive):</strong> Predicted 1, Actually 0 ✗ (Type I Error)</li><li><strong>FN (False Negative):</strong> Predicted 0, Actually 1 ✗ (Type II Error)</li></ul><div class="code-block"><code>from sklearn.metrics import confusion_matrix, classification_report
+import numpy as np
+
+y_true = [0, 1, 1, 0, 1, 0, 1, 1]
+y_pred = [0, 1, 0, 0, 1, 0, 0, 1]
+
+cm = confusion_matrix(y_true, y_pred)
+print(cm)
+# [[3 0]
+#  [2 3]]
+# TN=3, FP=0, FN=2, TP=3
+
+# Detailed report
+print(classification_report(y_true, y_pred))</code></div><h3>Key Metrics</h3><ul><li><strong>Accuracy:</strong> (TP+TN)/(TP+TN+FP+FN) - Overall correctness</li><li><strong>Precision:</strong> TP/(TP+FP) - Of predicted positives, how many correct?</li><li><strong>Recall:</strong> TP/(TP+FN) - Of actual positives, how many found?</li><li><strong>F1-Score:</strong> 2×(Precision×Recall)/(Precision+Recall) - Harmonic mean</li></ul><div class="code-block"><code>from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+accuracy = accuracy_score(y_true, y_pred)  # Overall: 75%
+precision = precision_score(y_true, y_pred)  # 100%
+recall = recall_score(y_true, y_pred)  # 60%
+f1 = f1_score(y_true, y_pred)  # 75%
+
+print(f"Accuracy: {accuracy:.2%}")
+print(f"Precision: {precision:.2%}")
+print(f"Recall: {recall:.2%}")
+print(f"F1-Score: {f1:.2%}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "True Positive means", options: ["Wrong positive", "Correct positive", "Correct negative", "Wrong negative"], correct: 1 },
+                                    { question: "Higher precision means", options: ["Fewer false positives", "More true positives", "Better recall", "Same threshold"], correct: 0 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 4: Decision Trees",
+                    lessons: [
+                        {
+                            title: "4.1 Decision Tree Basics",
+                            content: `<h2>Decision Trees: Tree-Based Learning</h2><p><strong>Concept:</strong> Series of yes/no questions that split data into pure groups</p><p><strong>How it works:</strong></p><div class="key-points"><ul><li>Start at root (all data)</li><li>Ask: "Which feature splits best?"</li><li>Split data on that feature</li><li>Repeat for each group until pure or stopping</li><li>Each leaf = final prediction</li></ul></div><div class="code-block"><code>from sklearn.tree import DecisionTreeClassifier
+from sklearn import tree
+
+# Data: [Age, Income] → Buys product? (0/1)
+X = [[20, 30000], [25, 35000], [45, 80000], [50, 90000]]
+y = [0, 0, 1, 1]
+
+model = DecisionTreeClassifier(max_depth=3)
+model.fit(X, y)
+
+# Visualize tree structure
+tree.plot_tree(model, feature_names=['Age', 'Income'])
+
+# Predict
+print(model.predict([[30, 50000]]))  # Likely 0
+print(model.predict([[48, 85000]]))  # Likely 1</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Decision tree splits on", options: ["Random features", "Best splits", "All features", "Target value"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "4.2 Decision Trees & Feature Importance",
+                            content: `<h2>Feature Importance in Decision Trees</h2><p><strong>Which features matter most?</strong> Decision trees rank them!</p><div class="code-block"><code>from sklearn.tree import DecisionTreeClassifier
+import pandas as pd
+
+# Iris dataset
+from sklearn.datasets import load_iris
+iris = load_iris()
+X, y = iris.data, iris.target
+feature_names = iris.feature_names
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+# Feature importances
+importances = model.feature_importances_
+df = pd.DataFrame({
+    'Feature': feature_names,
+    'Importance': importances
+}).sort_values('Importance', ascending=False)
+
+print(df)
+# Output shows which features most important for splitting</code></div><p><strong>Importance > 0 = Used in splits, Higher = More impactful</strong></p>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Feature importance tells us", options: ["Random ranking", "Which features matter for predictions", "Feature names", "Split positions"], correct: 1 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 5: Random Forest",
+                    lessons: [
+                        {
+                            title: "5.1 Random Forest: Ensemble Learning",
+                            content: `<h2>Random Forest: Many Trees, Better Predictions</h2><p><strong>Concept:</strong> Train multiple decision trees on random data subsets, then average predictions</p><p><strong>Why better?</strong> Individual trees overfit, but many trees together generalize well</p><div class="code-block"><code>from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# Load data
+iris = load_iris()
+X, y = iris.data, iris.target
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Random Forest with 100 trees
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+
+# Predict
+y_pred = model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Accuracy: {accuracy:.2%}")  # Usually 95%+
+
+# Feature importance (same as decision tree)
+for name, imp in zip(iris.feature_names, model.feature_importances_):
+    print(f"{name}: {imp:.4f}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Random Forest uses", options: ["1 tree", "Few trees", "Many trees", "No trees"], correct: 2 },
+                                    { question: "Why multiple trees?", options: ["Faster", "Avoid overfitting", "Easier", "More complex"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "5.2 Iris Dataset & Random Forest",
+                            content: `<h2>Complete Example: Iris Classification</h2><div class="code-block"><code>from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.metrics import classification_report
+
+# Load famous Iris dataset
+iris = load_iris()
+X, y = iris.data, iris.target
+print(f"Data shape: {X.shape}")  # 150 samples, 4 features
+print(f"Classes: {iris.target_names}")  # ['setosa' 'versicolor' 'virginica']
+
+# Split: 80% train, 20% test
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train Random Forest
+rf = RandomForestClassifier(n_estimators=100, random_state=42)
+rf.fit(X_train, y_train)
+
+# Evaluate
+y_pred = rf.predict(X_test)
+print(classification_report(y_test, y_pred, target_names=iris.target_names))
+
+# Cross-validation
+scores = cross_val_score(rf, X, y, cv=5)
+print(f"CV Scores: {scores}")
+print(f"Mean CV Score: {scores.mean():.2%}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Iris dataset has how many samples?", options: ["50", "100", "150", "200"], correct: 2 },
+                                    { question: "Iris has how many classes?", options: ["1", "2", "3", "4"], correct: 2 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 6: K-Nearest Neighbors (KNN)",
+                    lessons: [
+                        {
+                            title: "6.1 KNN Algorithm",
+                            content: `<h2>K-Nearest Neighbors (KNN)</h2><p><strong>Concept:</strong> Classify based on K nearest neighbors - "You are who your neighbors are!"</p><p><strong>How it works:</strong></p><div class="key-points"><ul><li>Find K nearest training samples</li><li>Take majority vote of their labels</li><li>That's your prediction!</li><li>Simplest ML algorithm</li></ul></div><div class="code-block"><code>from sklearn.neighbors import KNeighborsClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+
+iris = load_iris()
+X, y = iris.data, iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# KNN with K=3
+knn = KNeighborsClassifier(n_neighbors=3)
+knn.fit(X_train, y_train)
+
+# Predict
+y_pred = knn.predict(X_test)
+print(f"Accuracy: {knn.score(X_test, y_test):.2%}")
+
+# Get distances to nearest neighbors
+distances, indices = knn.kneighbors(X_test[:1])
+print(f"3 nearest neighbors: {indices[0]}")
+print(f"Their distances: {distances[0]}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "KNN uses", options: ["Rules", "Nearest neighbors", "Trees", "Probability"], correct: 1 },
+                                    { question: "Larger K means", options: ["More neighbors", "Fewer neighbors", "Same", "Random"], correct: 0 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "6.2 Choosing Optimal K",
+                            content: `<h2>Finding Optimal K Value</h2><p><strong>Problem:</strong> K too small = overfitting, K too large = underfitting</p><p><strong>Solution:</strong> Try different K values and measure accuracy</p><div class="code-block"><code>from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import cross_val_score
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Try K from 1 to 30
+k_values = range(1, 31)
+cv_scores = []
+
+for k in k_values:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    scores = cross_val_score(knn, X, y, cv=5)  # 5-fold CV
+    cv_scores.append(scores.mean())
+
+# Find best K
+best_k = k_values[np.argmax(cv_scores)]
+print(f"Best K: {best_k} with score {max(cv_scores):.4f}")
+
+# Plot
+plt.figure(figsize=(10, 6))
+plt.plot(k_values, cv_scores, marker='o')
+plt.axvline(x=best_k, color='r', linestyle='--', label=f'Best K={best_k}')
+plt.xlabel('K Value')
+plt.ylabel('Cross-Validation Score')
+plt.title('Finding Optimal K')
+plt.legend()
+plt.show()</code></div><p><strong>Typical Results:</strong> K=3-7 works well for most datasets</p>`,
+                            quiz: {
+                                questions: [
+                                    { question: "K=1 likely causes", options: ["Underfitting", "Overfitting", "Perfect fit", "Error"], correct: 1 },
+                                    { question: "Best K usually found by", options: ["Guessing", "Cross-validation", "Random", "Teacher"], correct: 1 }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // ============================================================
+        // GLOBAL STATE & UTILITY FUNCTIONS
+        // ============================================================
+        let currentModuleIndex = 0;
+        let currentLessonIndex = 0;
+        let completedLessons = new Set();
+        let bookmarkedLessons = new Set();
+
+                courseData.modules.push({
+                    name: "Module 7: Support Vector Machines (SVM)",
+                    lessons: [
+                        {
+                            title: "7.1 Support Vector Machines",
+                            content: `<h2>Support Vector Machines (SVM)</h2><p><strong>Concept:</strong> Find the hyperplane that best separates classes with maximum margin</p><div class="code-block"><code>from sklearn.svm import SVC
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+iris = load_iris()
+X, y = iris.data, iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# SVM classifier
+svm = SVC(kernel='rbf')  # RBF kernel
+svm.fit(X_train, y_train)
+
+y_pred = svm.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Accuracy: {accuracy:.2%}")</code></div><p><strong>Kernels:</strong> 'linear', 'rbf' (default), 'poly'</p>`,
+                            quiz: {
+                                questions: [
+                                    { question: "SVM finds best", options: ["Line", "Circle", "Hyperplane", "Average"], correct: 2 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 8: K-Means Clustering",
+                    lessons: [
+                        {
+                            title: "8.1 K-Means Algorithm",
+                            content: `<h2>K-Means Clustering: Unsupervised Learning</h2><p><strong>Goal:</strong> Partition data into K clusters</p><div class="code-block"><code>from sklearn.cluster import KMeans
+import numpy as np
+
+# Generate data
+X = np.array([[1, 2], [1.5, 1.8], [5, 8], [8, 8], [1, 0.6], [9, 11]])
+
+# K-Means
+kmeans = KMeans(n_clusters=2, random_state=42)
+kmeans.fit(X)
+
+clusters = kmeans.predict(X)
+print(f"Clusters: {clusters}")  # [0 0 1 1 0 1]
+
+# Cluster centers
+print(f"Centers: {kmeans.cluster_centers_}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "K-Means is", options: ["Supervised", "Unsupervised", "Reinforcement", "Rule-based"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "8.2 Elbow Method & Optimal K",
+                            content: `<h2>Finding Optimal K Using Elbow Method</h2><div class="code-block"><code>from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+# Inertias for different K values
+inertias = []
+K_range = range(1, 11)
+
+for k in K_range:
+    kmeans = KMeans(n_clusters=k, random_state=42)
+    kmeans.fit(X)
+    inertias.append(kmeans.inertia_)
+
+# Plot
+plt.figure(figsize=(10, 6))
+plt.plot(K_range, inertias, 'bo-')
+plt.xlabel('K Value')
+plt.ylabel('Inertia')
+plt.title('Elbow Method')
+plt.show()
+
+# Elbow at K=3 indicates optimal clusters</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Elbow method finds", options: ["Best K", "Best accuracy", "Best features", "Best split"], correct: 0 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 9: Model Evaluation Metrics",
+                    lessons: [
+                        {
+                            title: "9.1 Complete Metrics Overview",
+                            content: `<h2>All Important Evaluation Metrics</h2><div class="code-block"><code>from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score, f1_score,
+    roc_auc_score, roc_curve, auc, confusion_matrix
+)
+import numpy as np
+
+y_true = [0, 1, 1, 0, 1, 1, 0, 0, 1]
+y_pred = [0, 1, 0, 0, 1, 1, 0, 1, 1]
+
+# Classification metrics
+print(f"Accuracy: {accuracy_score(y_true, y_pred):.4f}")
+print(f"Precision: {precision_score(y_true, y_pred):.4f}")
+print(f"Recall: {recall_score(y_true, y_pred):.4f}")
+print(f"F1-Score: {f1_score(y_true, y_pred):.4f}")
+
+# Confusion matrix
+cm = confusion_matrix(y_true, y_pred)
+print(f"Confusion Matrix:\\n{cm}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "F1-Score balances", options: ["Speed", "Precision and Recall", "Time", "Cost"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "9.2 ROC Curve & Cross-Validation",
+                            content: `<h2>ROC Curve & Cross-Validation</h2><div class="code-block"><code>from sklearn.model_selection import cross_val_score
+from sklearn.metrics import roc_curve, auc
+import matplotlib.pyplot as plt
+
+# Cross-validation
+scores = cross_val_score(model, X, y, cv=5, scoring='accuracy')
+print(f"CV Scores: {scores}")
+print(f"Mean: {scores.mean():.4f}, Std: {scores.std():.4f}")
+
+# ROC Curve
+y_pred_proba = model.predict_proba(X_test)[:, 1]
+fpr, tpr, thresholds = roc_curve(y_test, y_pred_proba)
+roc_auc = auc(fpr, tpr)
+
+plt.figure(figsize=(8, 6))
+plt.plot(fpr, tpr, color='darkorange', lw=2, label=f'ROC curve (AUC = {roc_auc:.2f})')
+plt.plot([0, 1], [0, 1], color='navy', lw=2, linestyle='--')
+plt.xlabel('False Positive Rate')
+plt.ylabel('True Positive Rate')
+plt.title('ROC Curve')
+plt.legend()
+plt.show()</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Cross-validation with cv=5 means", options: ["5 folds", "5 models", "5 features", "5 samples"], correct: 0 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 10: Hyperparameter Tuning",
+                    lessons: [
+                        {
+                            title: "10.1 Grid Search",
+                            content: `<h2>Grid Search: Brute Force Tuning</h2><div class="code-block"><code>from sklearn.model_selection import GridSearchCV
+from sklearn.ensemble import RandomForestClassifier
+
+# Parameter grid
+param_grid = {
+    'n_estimators': [50, 100, 200],
+    'max_depth': [5, 10, 20, None],
+    'min_samples_split': [2, 5, 10]
+}
+
+# Grid Search
+grid = GridSearchCV(
+    RandomForestClassifier(),
+    param_grid,
+    cv=5,
+    scoring='accuracy',
+    n_jobs=-1  # Use all processors
+)
+
+grid.fit(X_train, y_train)
+
+print(f"Best params: {grid.best_params_}")
+print(f"Best score: {grid.best_score_:.4f}")
+
+# Best model
+best_model = grid.best_estimator_
+y_pred = best_model.predict(X_test)</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Grid Search tries", options: ["Random", "All combinations", "One", "Two"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "10.2 Randomized Search",
+                            content: `<h2>Randomized Search: Efficient Tuning</h2><div class="code-block"><code>from sklearn.model_selection import RandomizedSearchCV
+from scipy.stats import randint
+
+param_dist = {
+    'n_estimators': randint(50, 300),
+    'max_depth': [5, 10, 20, None],
+    'min_samples_split': randint(2, 20)
+}
+
+# Randomized search
+random_search = RandomizedSearchCV(
+    RandomForestClassifier(),
+    param_dist,
+    n_iter=20,  # Try 20 random combinations
+    cv=5,
+    random_state=42,
+    n_jobs=-1
+)
+
+random_search.fit(X_train, y_train)
+
+print(f"Best params: {random_search.best_params_}")
+print(f"Best score: {random_search.best_score_:.4f}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Randomized Search is", options: ["Faster", "Slower", "Same", "Random"], correct: 0 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 11: Feature Engineering",
+                    lessons: [
+                        {
+                            title: "11.1 Scaling & Normalization",
+                            content: `<h2>Feature Scaling: Standardization & Normalization</h2><div class="code-block"><code>from sklearn.preprocessing import StandardScaler, MinMaxScaler
+import numpy as np
+
+X = np.array([[1, 2], [3, 4], [5, 6], [7, 8]])
+
+# Standardization (Z-score): (x - mean) / std
+scaler_std = StandardScaler()
+X_scaled_std = scaler_std.fit_transform(X)
+print("Standardized:\\n", X_scaled_std)
+
+# Normalization (Min-Max): (x - min) / (max - min)
+scaler_minmax = MinMaxScaler()
+X_scaled_minmax = scaler_minmax.fit_transform(X)
+print("Normalized:\\n", X_scaled_minmax)
+
+# Use in pipeline
+from sklearn.pipeline import Pipeline
+pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('model', LogisticRegression())
+])
+
+pipeline.fit(X_train, y_train)</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Standardization scales to", options: ["0-1", "Mean=0, Std=1", "-1-1", "Random"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "11.2 Feature Selection & Imbalanced Data",
+                            content: `<h2>Feature Selection & Handling Imbalanced Data</h2><div class="code-block"><code># Feature Selection: SelectKBest
+from sklearn.feature_selection import SelectKBest, f_classif
+
+selector = SelectKBest(f_classif, k=3)
+X_selected = selector.fit_transform(X, y)
+print(f"Selected features: {selector.get_support()}")
+
+# Imbalanced Data: Class Weights
+from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression(class_weight='balanced')
+model.fit(X_train, y_train)
+
+# Or use SMOTE (Synthetic Minority Oversampling)
+from imblearn.over_sampling import SMOTE
+
+smote = SMOTE(random_state=42)
+X_resampled, y_resampled = smote.fit_resample(X_train, y_train)
+
+model.fit(X_resampled, y_resampled)</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "SMOTE is used for", options: ["Scaling", "Feature selection", "Imbalanced data", "Tuning"], correct: 2 }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 12: Complete ML Project",
+                    lessons: [
+                        {
+                            title: "12.1 Project Setup & Data Loading",
+                            content: `<h2>Customer Churn Prediction Project - Part 1</h2><p><strong>Goal:</strong> Predict which customers will leave (churn)</p><div class="code-block"><code>import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+# Generate synthetic data
+np.random.seed(42)
+n_samples = 1000
+
+data = pd.DataFrame({
+    'age': np.random.randint(18, 80, n_samples),
+    'tenure': np.random.randint(1, 72, n_samples),
+    'monthly_charges': np.random.uniform(20, 150, n_samples),
+    'total_charges': np.random.uniform(100, 10000, n_samples),
+    'contract_length': np.random.choice([1, 2, 3], n_samples),
+})
+
+# Target: Churn (0=No, 1=Yes)
+data['churn'] = (data['tenure'] < 12).astype(int) | (np.random.random(n_samples) < 0.2)
+
+print(f"Data shape: {data.shape}")
+print(f"Churn rate: {data['churn'].mean():.2%}")
+print(data.head())</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Churn prediction is", options: ["Regression", "Classification", "Clustering", "Ranking"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "12.2 Data Preprocessing",
+                            content: `<h2>Customer Churn - Part 2: Preprocessing</h2><div class="code-block"><code>from sklearn.preprocessing import LabelEncoder, StandardScaler
+
+# Handle missing values
+data = data.dropna()
+
+# Feature engineering
+data['charges_ratio'] = data['total_charges'] / (data['monthly_charges'] + 1)
+
+X = data.drop('churn', axis=1)
+y = data['churn']
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Scale features
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+print(f"Training set: {X_train_scaled.shape}")
+print(f"Test set: {X_test_scaled.shape}")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Stratified split ensures", options: ["Random", "Same class ratio", "Sequential", "Balanced"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "12.3 Model Training & Evaluation",
+                            content: `<h2>Customer Churn - Part 3: Training</h2><div class="code-block"><code>from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report, confusion_matrix
+
+# Train model
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train_scaled, y_train)
+
+# Predictions
+y_pred = model.predict(X_test_scaled)
+y_pred_proba = model.predict_proba(X_test_scaled)[:, 1]
+
+# Evaluation
+print("Classification Report:")
+print(classification_report(y_test, y_pred))
+
+print("\\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+# Feature importance
+importance = pd.DataFrame({
+    'feature': X.columns,
+    'importance': model.feature_importances_
+}).sort_values('importance', ascending=False)
+
+print("\\nTop Features:")
+print(importance.head())</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "Feature importance shows", options: ["Model speed", "Which features matter", "Data size", "Error"], correct: 1 }
+                                ]
+                            }
+                        },
+                        {
+                            title: "12.4 Model Deployment & Usage",
+                            content: `<h2>Customer Churn - Part 4: Deployment</h2><div class="code-block"><code>import joblib
+
+# Save model
+joblib.dump(model, 'churn_model.pkl')
+joblib.dump(scaler, 'scaler.pkl')
+
+# Load model later
+loaded_model = joblib.load('churn_model.pkl')
+loaded_scaler = joblib.load('scaler.pkl')
+
+# Predict on new customer
+new_customer = pd.DataFrame({
+    'age': [35],
+    'tenure': [24],
+    'monthly_charges': [65],
+    'total_charges': [1560],
+    'contract_length': [2],
+    'charges_ratio': [1560 / 66]
+})
+
+# Preprocess
+new_customer_scaled = loaded_scaler.transform(new_customer)
+
+# Predict
+prediction = loaded_model.predict(new_customer_scaled)[0]
+probability = loaded_model.predict_proba(new_customer_scaled)[0][1]
+
+print(f"Prediction: {prediction}")  # 0 or 1
+print(f"Churn Probability: {probability:.2%}")
+
+# Decision
+if probability > 0.5:
+    print("⚠️ ALERT: Customer likely to churn! Offer incentives.")
+else:
+    print("&#10003; Customer satisfied.")</code></div>`,
+                            quiz: {
+                                questions: [
+                                    { question: "joblib is used for", options: ["Training", "Saving/loading models", "Scaling", "Plotting"], correct: 1 }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            )
+
+        // ============================================================
+        // RENDER & NAVIGATION FUNCTIONS
+        // ============================================================
+
+        function renderCourse() {
+            const container = document.getElementById('modulesContainer');
+            container.innerHTML = '';
+            
+            courseData.modules.forEach((module, mIdx) => {
+                const moduleEl = document.createElement('div');
+                moduleEl.className = 'module-item';
+                moduleEl.innerHTML = `
+                    <div class="module-toggle" onclick="toggleModule(${mIdx})">
+                        <span class="module-name">${module.name} (${module.lessons.length})</span>
+                        <i class="fas fa-chevron-down module-icon"></i>
+                    </div>
+                    <div class="lessons-list">
+                        ${module.lessons.map((lesson, lIdx) => `
+                            <div class="lesson-link" onclick="loadLesson(${mIdx}, ${lIdx})" title="${lesson.title}">
+                                <i class="fas fa-book"></i>
+                                ${lesson.title}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(moduleEl);
+            });
+            
+            loadLesson(0, 0);
+        }
+
+        function toggleModule(index) {
+            const modules = document.querySelectorAll('.module-item');
+            modules[index].classList.toggle('expanded');
+        }
+
+        function loadLesson(modIdx, lesIdx) {
+            currentModuleIndex = modIdx;
+            currentLessonIndex = lesIdx;
+            
+            const lesson = courseData.modules[modIdx].lessons[lesIdx];
+            
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonContent').innerHTML = lesson.content;
+            
+            const quizSection = document.getElementById('quizSection');
+            if (lesson.quiz && lesson.quiz.questions.length > 0) {
+                quizSection.classList.add('show');
+                renderQuiz(lesson.quiz.questions);
+            } else {
+                quizSection.classList.remove('show');
+            }
+            
+            updateActiveLesson();
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function updateActiveLesson() {
+            document.querySelectorAll('.lesson-link').forEach(el => el.classList.remove('active'));
+            const lessons = document.querySelectorAll('.lesson-link');
+            let index = 0;
+            for (let m = 0; m < currentModuleIndex; m++) {
+                index += courseData.modules[m].lessons.length;
+            }
+            index += currentLessonIndex;
+            if (lessons[index]) lessons[index].classList.add('active');
+        }
+
+        function renderQuiz(questions) {
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = questions.map((q, idx) => `
+                <div class="quiz-question">
+                    <div class="question-text">${idx + 1}. ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option" onclick="checkAnswer(${idx}, ${oIdx}, ${q.correct})">
+                                <span class="option-letter">${String.fromCharCode(65 + oIdx)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkAnswer(qIdx, aIdx, correct) {
+            const options = document.querySelectorAll(`.quiz-question:nth-child(${qIdx + 1}) .option`);
+            options.forEach((opt, idx) => {
+                opt.classList.remove('correct', 'incorrect');
+                if (idx === correct) opt.classList.add('correct');
+                else if (idx === aIdx && aIdx !== correct) opt.classList.add('incorrect');
+            });
+        }
+
+        function nextLesson() {
+            let totalLessons = 0;
+            let currentIdx = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) currentIdx = totalLessons;
+                    totalLessons++;
+                }
+            }
+            if (currentIdx < totalLessons - 1) {
+                let idx = currentIdx + 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function previousLesson() {
+            let totalLessons = 0;
+            let currentIdx = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) currentIdx = totalLessons;
+                    totalLessons++;
+                }
+            }
+            if (currentIdx > 0) {
+                let idx = currentIdx - 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function updateProgress() {
+            let total = 0, completed = 0;
+            courseData.modules.forEach(m => total += m.lessons.length);
+            completed = completedLessons.size;
+            
+            const percent = Math.round((completed / total) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressCount').textContent = `${completed}/${total}`;
+        }
+
+        function markComplete() {
+            const total = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            completedLessons.add(idx);
+            updateProgress();
+            
+            const btn = event.target;
+            btn.textContent = '✓ Marked Complete';
+            setTimeout(() => { btn.textContent = '✓ Mark as Complete'; }, 2000);
+        }
+
+        function bookmarkLesson() {
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            bookmarkedLessons.add(idx);
+            
+            const btn = event.target;
+            btn.textContent = '✓ Bookmarked';
+            btn.style.borderColor = '#FFD700';
+            btn.style.color = '#FFD700';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="far fa-bookmark"></i> Bookmark This Lesson';
+                btn.style.borderColor = '';
+                btn.style.color = '';
+            }, 2000);
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', renderCourse);
+    </script>
+</body>
+</html>

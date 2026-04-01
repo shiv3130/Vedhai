@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fundamentals - Complete Course | VedhAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></link>
+    <link href="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></link>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00C9A7;
+            --primary-dark: #008b7a;
+            --secondary: #00FFD1;
+            --bg-dark: #0D1117;
+            --bg-darker: #0A0E17;
+            --text-light: #C9D1D9;
+            --text-muted: #8B949E;
+            --border-color: rgba(0, 201, 167, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ============ HEADER ============ */
+        .course-header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            padding: 20px 30px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-section span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00C9A7, #00FFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .logo-section:hover span {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+        }
+
+        .course-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-primary, linear-gradient(135deg, #00C9A7, #00FFFF));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .course-title:hover {
+            transform: translateX(-50%) scale(1.05);
+            filter: drop-shadow(0 0 10px #00FFFF);
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 12px #00FFFF;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 4px #00FFFF); }
+            to { filter: drop-shadow(0 0 18px #00FFFF); }
+        }
+
+        /* ============ MAIN CONTAINER ============ */
+        .main-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* ============ SIDEBAR ============ */
+        .sidebar {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.95), rgba(10, 14, 23, 0.95));
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            height: fit-content;
+            max-height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            animation: slideInLeft 0.7s ease 0.2s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .progress-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(0, 201, 167, 0.6);
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modules-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .module-item {
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .module-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .module-toggle:hover {
+            background: rgba(0, 201, 167, 0.1);
+        }
+
+        .module-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .module-icon {
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+
+        .module-item.expanded .module-icon {
+            transform: rotate(180deg);
+        }
+
+        .lessons-list {
+            margin-top: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .module-item.expanded .lessons-list {
+            display: flex;
+        }
+
+        .lesson-link {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+        }
+
+        .lesson-link.active {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ============ MAIN CONTENT ============ */
+        .content-area {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.95), rgba(10, 14, 23, 0.95));
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            animation: slideInRight 0.7s ease 0.3s both;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .lesson-title {
+            font-size: 32px;
+            color: var(--text-light);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            padding: 12px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 201, 167, 0.3);
+        }
+
+        /* ============ CONTENT STYLES ============ */
+        .lesson-content {
+            font-size: 15px;
+            line-height: 2;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .lesson-content h2 {
+            font-size: 28px;
+            color: var(--primary);
+            margin: 40px 0 20px 0;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 201, 167, 0.3);
+        }
+
+        .lesson-content h3 {
+            font-size: 20px;
+            color: var(--secondary);
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .lesson-content p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .lesson-content ul,
+        .lesson-content ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .lesson-content li {
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .lesson-content strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* ============ KEY POINTS BOX ============ */
+        .key-points {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.15), rgba(0, 255, 209, 0.08));
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 201, 167, 0.2);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .key-points h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .key-points ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .key-points li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .key-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* ============ CODE BLOCKS ============ */
+        .code-block {
+            background: #0D1117;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            overflow-x: auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #00FF41;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .code-block .output {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            color: #FFD700;
+        }
+
+        /* ============ CODE PLAYGROUND ============ */
+        .playground-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1), rgba(0, 255, 209, 0.05));
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            display: none;
+            box-shadow: 0 8px 25px rgba(0, 201, 167, 0.2);
+        }
+
+        .playground-section.show {
+            display: block;
+            animation: slideUp 0.6s ease;
+        }
+
+        .playground-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-editor {
+            width: 100%;
+            min-height: 200px;
+            background: #0D1117;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            color: #00FF41;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+
+        .code-editor:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 201, 167, 0.3);
+        }
+
+        .btn-run {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-run:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 201, 167, 0.4);
+        }
+
+        .btn-run:active {
+            transform: scale(0.98);
+        }
+
+        .code-output {
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 80px;
+            font-family: 'Courier New', monospace;
+            color: #00FF41;
+            font-size: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+
+        /* ============ QUIZ SECTION ============ */
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1), rgba(0, 255, 209, 0.05));
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            display: none;
+            box-shadow: 0 8px 25px rgba(0, 201, 167, 0.2);
+        }
+
+        .quiz-section.show {
+            display: block;
+            animation: slideUp 0.6s ease;
+        }
+
+        .quiz-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .quiz-question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: rgba(0, 201, 167, 0.1);
+        }
+
+        .option.correct {
+            border-color: #00FF41;
+            background: rgba(0, 255, 65, 0.15);
+            color: #00FF41;
+        }
+
+        .option.incorrect {
+            border-color: #FF4444;
+            background: rgba(255, 68, 68, 0.15);
+            color: #FF4444;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: rgba(0, 201, 167, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* ============ ACTION BUTTONS ============ */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+        }
+
+        .btn-complete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 201, 167, 0.4);
+        }
+
+        .btn-bookmark {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-bookmark:hover {
+            background: rgba(0, 201, 167, 0.2);
+        }
+
+        /* ============ WELCOME MESSAGE ============ */
+        .welcome-box {
+            text-align: center;
+            padding: 80px 40px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .welcome-icon {
+            font-size: 64px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            color: var(--text-light);
+            margin: 20px 0 15px 0;
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .sidebar {
+                position: static;
+                max-height: 400px;
+            }
+
+            .lesson-title {
+                font-size: 24px;
+            }
+
+            .content-area {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .course-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .main-container {
+                padding: 20px;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .lesson-title {
+                font-size: 20px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="course-header">
+    <div class="header-left">
+        <div class="logo-section">
+            <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+            <span>VedhAI</span>
+        </div>
+    </div>
+    <div class="course-title">AI Fundamentals</div>
+    <div class="header-right">
+       <a href="student-portal.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+      </a>
+    </div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="main-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="progress-section">
+            <div class="progress-title">Course Progress</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressText">0%</span>
+                <span id="lessonsCount">0/50</span>
+            </div>
+        </div>
+
+        <div class="modules-container" id="modulesContainer">
+            <!-- Modules will be loaded by JavaScript -->
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-area">
+        
+        <!-- CONTENT HEADER -->
+        <div class="content-header">
+            <h2 class="lesson-title" id="lessonTitle">Welcome to AI Fundamentals</h2>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="previousLesson()">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <button class="nav-btn" onclick="nextLesson()">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- LESSON CONTENT -->
+        <div class="lesson-content" id="lessonContent">
+            <div class="welcome-box">
+                <div class="welcome-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="welcome-title">Welcome to AI Fundamentals!</h3>
+                <p class="welcome-subtitle">Select a lesson from the sidebar to begin your journey into Artificial Intelligence</p>
+                <p style="margin-top: 30px; color: var(--primary); font-weight: 600;">
+                    <i class="fas fa-star"></i> This course contains 50+ lessons with code examples, quizzes, and real-world applications
+                </p>
+            </div>
+        </div>
+
+        <!-- CODE PLAYGROUND -->
+        <div class="playground-section" id="playgroundSection">
+            <div class="playground-title">
+                <i class="fas fa-play-circle"></i> Interactive Code Playground
+            </div>
+            <textarea id="codeEditor" class="code-editor" placeholder="# Write your Python code here...
+# Example:
+temperature = 30
+if temperature > 25:
+    print('Turn on AC')
+else:
+    print('AC not needed')"></textarea>
+            <button class="btn-run" onclick="runCode()">
+                <i class="fas fa-play"></i> Run Code
+            </button>
+            <div class="code-output" id="codeOutput"></div>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <div class="quiz-section" id="quizSection">
+            <div class="quiz-title">
+                <i class="fas fa-brain"></i> Quick Quiz - Test Your Knowledge
+            </div>
+            <div id="quizContainer"></div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-buttons">
+            <button class="btn-action btn-complete" onclick="markComplete()">
+                <i class="fas fa-check-circle"></i> Mark as Complete
+            </button>
+            <button class="btn-action btn-bookmark" onclick="bookmarkLesson()">
+                <i class="far fa-bookmark"></i> Bookmark This Lesson
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+<script>
+// COMPLETE COURSE DATA - AI FUNDAMENTALS (FROM PDF)
+const courseData = {
+    title: "AI Fundamentals",
+    description: "Complete Learning Material - W3Schools Style",
+    duration: "12 hours",
+    level: "Beginner",
+    modules: [
+        {
+            id: 1,
+            name: "Module 1: Introduction to Artificial Intelligence",
+            lessons: [
+                {
+                    id: "1.1",
+                    title: "What is Artificial Intelligence?",
+                    duration: "15 min",
+                    content: `<h2>What is Artificial Intelligence?</h2>
+                    <p><strong>Artificial Intelligence (AI)</strong> is the simulation of human intelligence by machines, particularly computer systems. AI enables machines to learn from experience, adjust to new inputs, and perform human-like tasks.</p>
+                    
+                    <h3>Key Characteristics of AI:</h3>
+                    <ul>
+                        <li><strong>Learning:</strong> AI systems improve through experience</li>
+                        <li><strong>Reasoning:</strong> Making logical decisions based on data</li>
+                        <li><strong>Self-correction:</strong> Adjusting algorithms for better accuracy</li>
+                        <li><strong>Problem-solving:</strong> Finding solutions to complex challenges</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-lightbulb"></i> Key Insights</h4>
+                        <ul>
+                            <li>AI is transforming every industry</li>
+                            <li>Machine learning is a subset of AI</li>
+                            <li>Data quality determines AI success</li>
+                            <li>AI requires continuous learning and adaptation</li>
+                        </ul>
+                    </div>
+
+                    <h3>Example: AI in Daily Life</h3>
+                    <p>Artificial intelligence is already around us:</p>
+                    <ul>
+                        <li><strong>Voice Assistants:</strong> Siri, Alexa, Google Assistant</li>
+                        <li><strong>Recommendations:</strong> Netflix, Amazon, YouTube personalized content</li>
+                        <li><strong>Navigation:</strong> Google Maps traffic predictions</li>
+                        <li><strong>Healthcare:</strong> Disease diagnosis from medical images</li>
+                        <li><strong>Finance:</strong> Fraud detection and credit scoring</li>
+                    </ul>`,
+                    hasCode: true,
+                    starterCode: `# Simple AI decision making
+temperature = 30
+if temperature > 25:
+    action = "Turn on AC"
+else:
+    action = "AC not needed"
+    
+print(f"Temperature: {temperature}°C")
+print(f"Action: {action}")`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What does AI stand for?",
+                                options: ["Automatic Intelligence", "Artificial Intelligence", "Advanced Integration", "Applied Information"],
+                                correct: 1,
+                                explanation: "AI stands for Artificial Intelligence - the simulation of human intelligence by machines."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "1.2",
+                    title: "History of AI",
+                    duration: "20 min",
+                    content: `<h2>Timeline of AI Development</h2>
+                    <p>AI development spans over 70 years of innovation and breakthrough discoveries.</p>
+
+                    <h3>1950s - The Birth of AI</h3>
+                    <ul>
+                        <li><strong>1950:</strong> Alan Turing proposes the "Turing Test"</li>
+                        <li><strong>1956:</strong> Term "Artificial Intelligence" coined at Dartmouth Conference</li>
+                        <li><strong>1958:</strong> First neural network created</li>
+                    </ul>
+
+                    <h3>1960s-1970s - Early Development</h3>
+                    <ul>
+                        <li>Development of ELIZA (early chatbot)</li>
+                        <li>Expert systems emerge</li>
+                        <li>Limited computing power constrains AI growth</li>
+                    </ul>
+
+                    <h3>1980s-1990s - AI Renaissance</h3>
+                    <ul>
+                        <li>AI winters due to unmet expectations</li>
+                        <li>Machine learning algorithms advance significantly</li>
+                        <li>Neural networks gain popularity</li>
+                        <li><strong>1997:</strong> IBM Deep Blue defeats chess champion Garry Kasparov</li>
+                    </ul>
+
+                    <h3>2000s-Present - Modern AI Era</h3>
+                    <ul>
+                        <li>Big Data enables better AI training</li>
+                        <li>Deep learning breakthroughs</li>
+                        <li>AI becomes mainstream (Siri, Alexa, ChatGPT)</li>
+                        <li>Rapid advancement in natural language processing</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-history"></i> Historical Milestones</h4>
+                        <ul>
+                            <li>70+ years of continuous AI research</li>
+                            <li>From theoretical concepts to practical applications</li>
+                            <li>Computing power exponentially increased</li>
+                            <li>AI now part of everyday technology</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "In which year was the term 'Artificial Intelligence' coined?",
+                                options: ["1950", "1956", "1958", "1960"],
+                                correct: 1,
+                                explanation: "The term 'Artificial Intelligence' was coined at the Dartmouth Conference in 1956."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "1.3",
+                    title: "Types of Artificial Intelligence",
+                    duration: "25 min",
+                    content: `<h2>Types of Artificial Intelligence</h2>
+                    <p>AI can be classified into three main types based on capabilities and level of autonomy.</p>
+
+                    <h3>1. Narrow AI (Weak AI)</h3>
+                    <p><strong>Definition:</strong> AI designed to perform specific tasks in a limited domain.</p>
+                    
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Specialized in one domain</li>
+                        <li>Cannot generalize to other tasks</li>
+                        <li>Most AI we use today is Narrow AI</li>
+                    </ul>
+
+                    <p><strong>Real-World Examples:</strong></p>
+                    <ul>
+                        <li>Voice assistants (Siri, Alexa, Google Assistant)</li>
+                        <li>Recommendation systems (Netflix, Amazon, YouTube)</li>
+                        <li>Spam filters in email</li>
+                        <li>Face recognition in photos</li>
+                        <li>Chess and Go playing programs</li>
+                    </ul>
+
+                    <h3>2. General AI (Strong AI)</h3>
+                    <p><strong>Definition:</strong> AI that can understand, learn, and apply knowledge across different domains (like humans).</p>
+                    
+                    <p><strong>Status:</strong> Not yet achieved</p>
+                    
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Can perform any intellectual task a human can</li>
+                        <li>Can transfer learning from one domain to another</li>
+                        <li>Possesses consciousness and self-awareness</li>
+                        <li>Can solve unfamiliar problems</li>
+                    </ul>
+
+                    <p><strong>Theoretical Examples:</strong></p>
+                    <ul>
+                        <li>A robot that can cook, drive, teach, and program</li>
+                        <li>AI that truly understands human emotions</li>
+                        <li>Systems with genuine creativity and intuition</li>
+                    </ul>
+
+                    <h3>3. Super AI (ASI)</h3>
+                    <p><strong>Definition:</strong> AI that surpasses human intelligence in all aspects.</p>
+                    
+                    <p><strong>Status:</strong> Purely theoretical</p>
+                    
+                    <p><strong>Characteristics:</strong></p>
+                    <ul>
+                        <li>Exceeds human capabilities in creativity, problem-solving</li>
+                        <li>Could improve itself recursively</li>
+                        <li>Raises ethical and existential questions</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-robot"></i> AI Type Summary</h4>
+                        <ul>
+                            <li><strong>Narrow AI:</strong> Today's reality</li>
+                            <li><strong>General AI:</strong> Near future (maybe 10-30 years)</li>
+                            <li><strong>Super AI:</strong> Far future / Theoretical</li>
+                        </ul>
+                    </div>`,
+                    hasCode: true,
+                    starterCode: `# Email spam detector (Narrow AI example)
+def detect_spam(email_text):
+    spam_words = ['win', 'free', 'prize', 'urgent', 'click here']
+    spam_score = 0
+    
+    for word in spam_words:
+        if word.lower() in email_text.lower():
+            spam_score += 1
+    
+    if spam_score >= 2:
+        return "SPAM"
+    else:
+        return "NOT SPAM"
+
+# Test
+email1 = "You won a FREE prize! Click here urgently!"
+email2 = "Meeting scheduled for tomorrow at 3 PM"
+print(f"Email 1: {detect_spam(email1)}")
+print(f"Email 2: {detect_spam(email2)}")`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Which type of AI exists today?",
+                                options: ["Narrow AI", "General AI", "Super AI", "None of above"],
+                                correct: 0,
+                                explanation: "Narrow AI (Weak AI) is the only type of AI that exists today. It's designed for specific tasks."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 2,
+            name: "Module 2: Machine Learning Fundamentals",
+            lessons: [
+                {
+                    id: "2.1",
+                    title: "What is Machine Learning?",
+                    duration: "20 min",
+                    content: `<h2>Machine Learning: The Core of AI</h2>
+                    <p><strong>Machine Learning</strong> is a subset of AI that enables systems to learn and improve from experience without being explicitly programmed.</p>
+
+                    <h3>Key Concept:</h3>
+                    <p>Instead of writing specific instructions, we feed data to algorithms and let them learn patterns automatically.</p>
+
+                    <h3>Types of Machine Learning:</h3>
+                    
+                    <h3>1. Supervised Learning</h3>
+                    <p><strong>Definition:</strong> Learning from labeled data (input + correct output)</p>
+                    
+                    <p><strong>How it works:</strong></p>
+                    <ol>
+                        <li>Feed algorithm training data with answers</li>
+                        <li>Algorithm learns patterns</li>
+                        <li>Make predictions on new data</li>
+                    </ol>
+
+                    <p><strong>Real-World Examples:</strong></p>
+                    <ul>
+                        <li>Email spam detection</li>
+                        <li>Image classification (cat vs dog)</li>
+                        <li>Price prediction</li>
+                        <li>Medical diagnosis</li>
+                    </ul>
+
+                    <h3>2. Unsupervised Learning</h3>
+                    <p><strong>Definition:</strong> Learning from unlabeled data (finding patterns)</p>
+                    
+                    <p><strong>How it works:</strong></p>
+                    <ol>
+                        <li>Feed algorithm data without answers</li>
+                        <li>Algorithm finds hidden patterns</li>
+                        <li>Groups or structures data automatically</li>
+                    </ol>
+
+                    <p><strong>Real-World Applications:</strong></p>
+                    <ul>
+                        <li>Customer segmentation</li>
+                        <li>Anomaly detection</li>
+                        <li>Recommendation systems</li>
+                        <li>Data compression</li>
+                    </ul>
+
+                    <h3>3. Reinforcement Learning</h3>
+                    <p><strong>Definition:</strong> Learning through trial and error with rewards/penalties</p>
+                    
+                    <p><strong>How it works:</strong></p>
+                    <ol>
+                        <li>Agent takes action in environment</li>
+                        <li>Receives reward or penalty</li>
+                        <li>Learns optimal strategy over time</li>
+                    </ol>
+
+                    <p><strong>Real-World Applications:</strong></p>
+                    <ul>
+                        <li>Game playing (AlphaGo, Chess AI)</li>
+                        <li>Robot navigation</li>
+                        <li>Self-driving cars</li>
+                        <li>Stock trading algorithms</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-chart-line"></i> Learning Types at a Glance</h4>
+                        <ul>
+                            <li>Supervised: Learn from labeled examples</li>
+                            <li>Unsupervised: Find patterns in unlabeled data</li>
+                            <li>Reinforcement: Learn through rewards and penalties</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false
+                },
+                {
+                    id: "2.2",
+                    title: "Supervised Learning Examples",
+                    duration: "25 min",
+                    content: `<h2>Supervised Learning in Action</h2>
+                    <p>Let's explore practical supervised learning examples.</p>
+
+                    <h3>Example 1: Disease Prediction</h3>
+                    <p>Using patient data to predict disease risk.</p>
+
+                    <h3>Example 2: House Price Prediction</h3>
+                    <p>Predicting house prices based on features like size, location, and age.</p>
+
+                    <h3>Applications of Supervised Learning:</h3>
+                    <ul>
+                        <li><strong>Email Classification:</strong> Spam vs legitimate</li>
+                        <li><strong>Image Recognition:</strong> Identifying objects in images</li>
+                        <li><strong>Medical Diagnosis:</strong> Disease detection from symptoms</li>
+                        <li><strong>Financial Prediction:</strong> Stock price forecasting</li>
+                        <li><strong>Sentiment Analysis:</strong> Understanding emotions in text</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-check"></i> Supervised Learning Benefits</h4>
+                        <ul>
+                            <li>Highly accurate predictions</li>
+                            <li>Works well with labeled data</li>
+                            <li>Interpretable results</li>
+                            <li>Proven in production systems</li>
+                        </ul>
+                    </div>`,
+                    hasCode: true,
+                    starterCode: `# Simplified diabetes risk predictor
+def predict_diabetes_risk(age, bmi, glucose_level):
+    risk_score = 0
+    
+    if age > 45:
+        risk_score += 20
+    if bmi > 30:
+        risk_score += 30
+    if glucose_level > 140:
+        risk_score += 50
+    
+    if risk_score >= 70:
+        return "High Risk"
+    elif risk_score >= 40:
+        return "Medium Risk"
+    else:
+        return "Low Risk"
+
+# Test
+result = predict_diabetes_risk(50, 32, 150)
+print(f"Diabetes Risk: {result}")`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "In supervised learning, we need:",
+                                options: ["Only input data", "Only output data", "Both input and labeled output", "No data"],
+                                correct: 2,
+                                explanation: "Supervised learning requires both input data and labeled outputs for training."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "2.3",
+                    title: "Unsupervised Learning & Clustering",
+                    duration: "20 min",
+                    content: `<h2>Unsupervised Learning</h2>
+                    <p>Finding hidden patterns in data without labels or predefined answers.</p>
+
+                    <h3>Key Applications:</h3>
+                    <ul>
+                        <li><strong>Customer Segmentation:</strong> Grouping customers by behavior</li>
+                        <li><strong>Anomaly Detection:</strong> Finding unusual patterns</li>
+                        <li><strong>Recommendation Systems:</strong> Similar product suggestions</li>
+                        <li><strong>Data Compression:</strong> Reducing data dimensionality</li>
+                    </ul>
+
+                    <h3>Clustering Example:</h3>
+                    <p>Grouping customers into segments based on purchase behavior.</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-sitemap"></i> Unsupervised Learning Use Cases</h4>
+                        <ul>
+                            <li>Discover natural groupings in data</li>
+                            <li>No need for labeled training data</li>
+                            <li>Useful for exploration and pattern discovery</li>
+                            <li>More cost-effective for large datasets</li>
+                        </ul>
+                    </div>`,
+                    hasCode: true,
+                    starterCode: `# Customer clustering example
+from sklearn.cluster import KMeans
+import numpy as np
+
+# Customer purchase data: [Amount spent, Purchase frequency]
+data = np.array([
+    [100, 2],
+    [150, 3],
+    [200, 5],
+    [250, 4],
+    [50, 1],
+    [80, 2]
+])
+
+# Cluster customers into 2 groups
+kmeans = KMeans(n_clusters=2, random_state=42)
+clusters = kmeans.fit_predict(data)
+print("Customer Groups:", clusters)`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What is a key characteristic of unsupervised learning?",
+                                options: ["Requires labeled data", "Finds patterns without labels", "Needs human feedback", "Always produces errors"],
+                                correct: 1,
+                                explanation: "Unsupervised learning finds patterns in data without predefined labels or answers."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 3,
+            name: "Module 3: Real-World AI Applications",
+            lessons: [
+                {
+                    id: "3.1",
+                    title: "AI in Healthcare",
+                    duration: "18 min",
+                    content: `<h2>AI Transforming Healthcare</h2>
+                    <p>Artificial Intelligence is revolutionizing medical diagnosis, treatment, and patient care.</p>
+
+                    <h3>Key Healthcare Applications:</h3>
+                    <ul>
+                        <li><strong>Disease Diagnosis:</strong> Using medical images (X-rays, CT scans, MRI) to detect diseases like cancer, pneumonia, and heart conditions</li>
+                        <li><strong>Drug Discovery:</strong> AI accelerates pharmaceutical research by analyzing molecular structures and predicting drug interactions</li>
+                        <li><strong>Personalized Treatment:</strong> Creating customized treatment plans based on patient genetics and medical history</li>
+                        <li><strong>Patient Monitoring:</strong> Continuous health monitoring using wearables and IoT devices</li>
+                        <li><strong>Surgical Robots:</strong> Precision robotic surgery with AI assistance for complex procedures</li>
+                    </ul>
+
+                    <h3>Impact:</h3>
+                    <ul>
+                        <li>Faster diagnosis = Better patient outcomes</li>
+                        <li>Reduced medical errors</li>
+                        <li>Lower treatment costs</li>
+                        <li>Improved accessibility to healthcare</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-hospital"></i> Healthcare AI Benefits</h4>
+                        <ul>
+                            <li>Early disease detection</li>
+                            <li>Personalized medicine</li>
+                            <li>Reduced healthcare costs</li>
+                            <li>Improved patient outcomes</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false
+                },
+                {
+                    id: "3.2",
+                    title: "AI in Business & Finance",
+                    duration: "18 min",
+                    content: `<h2>AI Applications in Business and Finance</h2>
+                    <p>AI is transforming how businesses operate and make financial decisions.</p>
+
+                    <h3>Key Applications:</h3>
+                    <ul>
+                        <li><strong>Fraud Detection:</strong> Detecting suspicious transactions in real-time using pattern recognition</li>
+                        <li><strong>Credit Scoring:</strong> Assessing creditworthiness based on financial history and behavior</li>
+                        <li><strong>Algorithmic Trading:</strong> Automated trading based on market analysis and predictions</li>
+                        <li><strong>Customer Service Chatbots:</strong> 24/7 customer support with natural language understanding</li>
+                        <li><strong>Sales Forecasting:</strong> Predicting future sales based on historical data</li>
+                        <li><strong>Market Analysis:</strong> Identifying market trends and investment opportunities</li>
+                    </ul>
+
+                    <h3>Example: Fraud Detection</h3>
+                    <p>AI systems analyze transaction patterns to identify fraudulent activities instantly.</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-chart-pie"></i> Business AI Impact</h4>
+                        <ul>
+                            <li>Increased efficiency and productivity</li>
+                            <li>Better decision-making with data insights</li>
+                            <li>Reduced operational costs</li>
+                            <li>Improved customer experience</li>
+                        </ul>
+                    </div>`,
+                    hasCode: true,
+                    starterCode: `# Simple fraud detection system
+def detect_fraud(transaction_amount, location, time_hour):
+    fraud_score = 0
+    
+    # Large transaction
+    if transaction_amount > 10000:
+        fraud_score += 40
+    
+    # Foreign location
+    if location != "home_country":
+        fraud_score += 30
+    
+    # Late night transaction
+    if time_hour < 6 or time_hour > 23:
+        fraud_score += 30
+    
+    return "FRAUD" if fraud_score >= 60 else "LEGITIMATE"
+
+# Test cases
+print(detect_fraud(15000, "foreign", 2))  # High amount, foreign, late night
+print(detect_fraud(50, "home_country", 14))  # Normal transaction`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Which is an AI application in finance?",
+                                options: ["Cooking recipes", "Fraud detection", "Weather forecasting", "Movie recommendations"],
+                                correct: 1,
+                                explanation: "Fraud detection is a major AI application in finance that identifies suspicious transactions."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "3.3",
+                    title: "AI in Transportation & Entertainment",
+                    duration: "20 min",
+                    content: `<h2>AI in Transportation and Entertainment</h2>
+                    <p>AI is reshaping how we travel and consume entertainment.</p>
+
+                    <h3>Transportation Applications:</h3>
+                    <ul>
+                        <li><strong>Self-Driving Cars:</strong> Autonomous vehicles by Tesla, Waymo reducing accidents</li>
+                        <li><strong>Traffic Prediction:</strong> Optimizing routes and reducing congestion</li>
+                        <li><strong>Route Planning:</strong> Finding most efficient paths for delivery</li>
+                        <li><strong>Predictive Maintenance:</strong> Preventing vehicle breakdowns</li>
+                        <li><strong>Ride-Sharing Optimization:</strong> Uber and Lyft matching riders efficiently</li>
+                    </ul>
+
+                    <h3>Entertainment Applications:</h3>
+                    <ul>
+                        <li><strong>Netflix Recommendations:</strong> Personalized movie/show suggestions</li>
+                        <li><strong>Spotify Music Suggestions:</strong> Curated playlists based on listening history</li>
+                        <li><strong>Video Game AI:</strong> Intelligent game opponents that learn</li>
+                        <li><strong>Content Creation:</strong> ChatGPT, DALL-E, tools creating content</li>
+                        <li><strong>Video Enhancement:</strong> AI upscaling and editing</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-car"></i> Transportation & Entertainment Impact</h4>
+                        <ul>
+                            <li>Safer transportation</li>
+                            <li>Personalized content experience</li>
+                            <li>Improved efficiency</li>
+                            <li>New creative possibilities</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false
+                }
+            ]
+        },
+        {
+            id: 4,
+            name: "Module 4: Deep Learning & Neural Networks",
+            lessons: [
+                {
+                    id: "4.1",
+                    title: "Introduction to Neural Networks",
+                    duration: "22 min",
+                    content: `<h2>Neural Networks Basics</h2>
+                    <p>Neural networks are computational systems inspired by biological neural networks in animal brains.</p>
+
+                    <h3>What is a Neural Network?</h3>
+                    <p>A neural network is a computer system modeled after the human brain, consisting of interconnected nodes (neurons) that process information.</p>
+
+                    <h3>Structure of a Neural Network:</h3>
+                    <ul>
+                        <li><strong>Input Layer:</strong> Receives data</li>
+                        <li><strong>Hidden Layers:</strong> Process information and extract features</li>
+                        <li><strong>Output Layer:</strong> Produces final result</li>
+                    </ul>
+
+                    <h3>How Neurons Work:</h3>
+                    <p>Each neuron receives inputs, multiplies them by weights, adds a bias, and applies an activation function.</p>
+
+                    <h3>Key Concepts:</h3>
+                    <ul>
+                        <li><strong>Weights:</strong> Parameters that determine input importance</li>
+                        <li><strong>Bias:</strong> Adjusts the neuron's output</li>
+                        <li><strong>Activation Function:</strong> Introduces non-linearity (ReLU, Sigmoid, Tanh)</li>
+                        <li><strong>Backpropagation:</strong> Learning algorithm for training networks</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-brain"></i> Neural Network Advantages</h4>
+                        <ul>
+                            <li>Can learn complex non-linear patterns</li>
+                            <li>Works well with large datasets</li>
+                            <li>Flexible architecture for different problems</li>
+                            <li>Powers modern AI applications</li>
+                        </ul>
+                    </div>`,
+                    hasCode: true,
+                    starterCode: `# Simple neural network simulation
+class SimpleNeuron:
+    def __init__(self, weights, bias):
+        self.weights = weights
+        self.bias = bias
+    
+    def activate(self, inputs):
+        # Calculate weighted sum
+        total = sum(w * i for w, i in zip(self.weights, inputs))
+        total += self.bias
+        
+        # Activation function (ReLU)
+        return max(0, total)
+
+# Create neuron
+neuron = SimpleNeuron(weights=[0.5, 0.8, 0.2], bias=-1.0)
+
+# Test inputs
+inputs = [1.0, 2.0, 3.0]
+output = neuron.activate(inputs)
+print(f"Inputs: {inputs}")
+print(f"Output: {output}")`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What are the main components of a neural network?",
+                                options: ["Only input and output", "Input, hidden, and output layers", "Just neurons", "Only weights"],
+                                correct: 1,
+                                explanation: "Neural networks consist of input layers, hidden layers, and output layers."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "4.2",
+                    title: "Deep Learning Fundamentals",
+                    duration: "20 min",
+                    content: `<h2>Deep Learning</h2>
+                    <p>Deep learning uses neural networks with multiple layers (deep networks) to learn complex patterns from data.</p>
+
+                    <h3>Why is it "Deep"?</h3>
+                    <ul>
+                        <li>Multiple hidden layers (3+ layers)</li>
+                        <li>Can learn hierarchical features</li>
+                        <li>Automatically discovers patterns</li>
+                        <li>Each layer learns progressively complex features</li>
+                    </ul>
+
+                    <h3>Key Architectures:</h3>
+                    <ul>
+                        <li><strong>Convolutional Neural Networks (CNN):</strong> For image processing</li>
+                        <li><strong>Recurrent Neural Networks (RNN):</strong> For sequential data</li>
+                        <li><strong>Transformers:</strong> For natural language processing</li>
+                    </ul>
+
+                    <h3>Deep Learning Applications:</h3>
+                    <ul>
+                        <li>Image recognition (facial recognition, object detection)</li>
+                        <li>Natural language processing (translation, chatbots)</li>
+                        <li>Speech recognition (Siri, Alexa)</li>
+                        <li>Video analysis and generation</li>
+                        <li>Game playing (AlphaGo)</li>
+                    </ul>
+
+                    <h3>Advantages of Deep Learning:</h3>
+                    <ul>
+                        <li>Automatic feature extraction</li>
+                        <li>Handles large complex datasets</li>
+                        <li>State-of-the-art results in many domains</li>
+                        <li>Can learn from raw data</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-layer-group"></i> Deep Learning Highlights</h4>
+                        <ul>
+                            <li>Powers modern AI breakthroughs</li>
+                            <li>Requires significant computational power</li>
+                            <li>Needs large amounts of training data</li>
+                            <li>Increasingly accessible through cloud services</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false
+                }
+            ]
+        },
+        {
+            id: 5,
+            name: "Module 5: Natural Language Processing & Computer Vision",
+            lessons: [
+                {
+                    id: "5.1",
+                    title: "Natural Language Processing (NLP)",
+                    duration: "20 min",
+                    content: `<h2>Natural Language Processing (NLP)</h2>
+                    <p>NLP enables computers to understand, interpret, and generate human language.</p>
+
+                    <h3>Key NLP Tasks:</h3>
+                    <ul>
+                        <li><strong>Sentiment Analysis:</strong> Determining emotions in text (positive, negative, neutral)</li>
+                        <li><strong>Text Classification:</strong> Categorizing documents (spam, news topics)</li>
+                        <li><strong>Machine Translation:</strong> Translating between languages (Google Translate)</li>
+                        <li><strong>Text Generation:</strong> Creating human-like text (ChatGPT, article writing)</li>
+                        <li><strong>Named Entity Recognition:</strong> Identifying people, places, organizations</li>
+                    </ul>
+
+                    <h3>NLP Applications:</h3>
+                    <ul>
+                        <li>Chatbots and virtual assistants</li>
+                        <li>Email spam detection</li>
+                        <li>Language translation services</li>
+                        <li>Content recommendation</li>
+                        <li>Social media sentiment analysis</li>
+                    </ul>
+
+                    <h3>Example: Sentiment Analysis</h3>
+                    <p>Analyzing customer reviews to understand satisfaction levels.</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-comments"></i> NLP Importance</h4>
+                        <ul>
+                            <li>Bridge between humans and machines</li>
+                            <li>Enables AI assistants and chatbots</li>
+                            <li>Powers content recommendations</li>
+                            <li>Drives machine translation services</li>
+                        </ul>
+                    </div>`,
+                    hasCode: true,
+                    starterCode: `# Simple sentiment analyzer
+def analyze_sentiment(text):
+    positive_words = ['good', 'great', 'excellent', 'love', 'amazing']
+    negative_words = ['bad', 'terrible', 'hate', 'awful', 'poor']
+    
+    text_lower = text.lower()
+    pos_count = sum(word in text_lower for word in positive_words)
+    neg_count = sum(word in text_lower for word in negative_words)
+    
+    if pos_count > neg_count:
+        return "Positive 😊"
+    elif neg_count > pos_count:
+        return "Negative 😞"
+    else:
+        return "Neutral 😐"
+
+# Test
+print(analyze_sentiment("This product is amazing and great!"))
+print(analyze_sentiment("Terrible service, very bad experience"))
+print(analyze_sentiment("The weather is cloudy today"))`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What is sentiment analysis?",
+                                options: ["Analyzing sentence structure", "Understanding emotions in text", "Translating languages", "Creating new words"],
+                                correct: 1,
+                                explanation: "Sentiment analysis determines the emotional tone of text (positive, negative, or neutral)."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "5.2",
+                    title: "Computer Vision Basics",
+                    duration: "20 min",
+                    content: `<h2>Computer Vision</h2>
+                    <p>Computer vision enables computers to see, understand, and process visual information from images and videos.</p>
+
+                    <h3>Key Computer Vision Tasks:</h3>
+                    <ul>
+                        <li><strong>Image Classification:</strong> Identifying objects in images (cat vs dog)</li>
+                        <li><strong>Object Detection:</strong> Locating and identifying multiple objects</li>
+                        <li><strong>Image Segmentation:</strong> Separating objects from background</li>
+                        <li><strong>Face Recognition:</strong> Identifying faces for security or tagging</li>
+                        <li><strong>Medical Image Analysis:</strong> Detecting diseases in X-rays and scans</li>
+                    </ul>
+
+                    <h3>Real-World Applications:</h3>
+                    <ul>
+                        <li>Face detection and recognition</li>
+                        <li>License plate recognition for traffic</li>
+                        <li>Medical image analysis</li>
+                        <li>Autonomous vehicle perception</li>
+                        <li>Facial unlock on smartphones</li>
+                        <li>Photo organization and search</li>
+                    </ul>
+
+                    <h3>How It Works:</h3>
+                    <p>Computer vision extracts features from images, processes them through neural networks, and makes predictions.</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-image"></i> Computer Vision Impact</h4>
+                        <ul>
+                            <li>Automated visual inspection</li>
+                            <li>Enhanced security systems</li>
+                            <li>Medical diagnosis assistance</li>
+                            <li>Autonomous vehicle navigation</li>
+                        </ul>
+                    </div>`,
+                    hasCode: true,
+                    starterCode: `# Simplified image classifier concept
+def classify_image(image_features):
+    """
+    Classify image based on features
+    Features: [brightness, edges, colors]
+    """
+    brightness, edges, colors = image_features
+    
+    if brightness > 0.7 and colors > 50:
+        return "Outdoor sunny scene"
+    elif edges > 100:
+        return "Building or architecture"
+    elif colors < 20:
+        return "Black and white photo"
+    else:
+        return "Indoor scene"
+
+# Test
+image1 = [0.8, 50, 60]  # Bright, moderate edges, many colors
+print(classify_image(image1))`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Which is a computer vision task?",
+                                options: ["Grammar checking", "Image classification", "Weather forecasting", "Email filtering"],
+                                correct: 1,
+                                explanation: "Image classification is a key computer vision task for identifying objects in images."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 6,
+            name: "Module 6: Ethics, Challenges & Future of AI",
+            lessons: [
+                {
+                    id: "6.1",
+                    title: "AI Ethics & Challenges",
+                    duration: "20 min",
+                    content: `<h2>Ethics and Challenges in AI</h2>
+                    <p>As AI becomes more powerful, ethical considerations and challenges become increasingly important.</p>
+
+                    <h3>Key Ethical Issues:</h3>
+                    <ul>
+                        <li><strong>Bias in AI:</strong> AI learning from biased data, discriminating based on gender/race
+                            <ul>
+                                <li>Example: Hiring AI discriminating based on gender</li>
+                                <li>Solution: Use diverse, representative data</li>
+                            </ul>
+                        </li>
+                        <li><strong>Privacy:</strong> AI systems collecting vast personal data
+                            <ul>
+                                <li>Concern: Personal information security</li>
+                                <li>Solution: Strong data protection, encryption</li>
+                            </ul>
+                        </li>
+                        <li><strong>Transparency:</strong> AI decisions can be "black boxes"
+                            <ul>
+                                <li>Need: Explainable AI (XAI)</li>
+                                <li>Solution: Interpret model decisions</li>
+                            </ul>
+                        </li>
+                        <li><strong>Job Displacement:</strong> Automation replacing human workers
+                            <ul>
+                                <li>Reality: Some jobs eliminated, new jobs created</li>
+                                <li>Approach: Reskilling and adaptation</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h3>Technical Challenges:</h3>
+                    <ul>
+                        <li><strong>Data Quality:</strong> Need large, high-quality datasets; expensive collection; privacy regulations limit access</li>
+                        <li><strong>Computational Power:</strong> Deep learning requires GPUs/TPUs; expensive hardware; cloud computing helps but adds costs</li>
+                        <li><strong>Interpretability:</strong> Complex models hard to understand; difficult explaining decisions; regulatory requirements for transparency</li>
+                        <li><strong>Generalization:</strong> Models may not work on new data; overfitting to training data; need robust testing</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-shield-alt"></i> AI Ethics Principles</h4>
+                        <ul>
+                            <li>Fairness: Unbiased and equitable AI</li>
+                            <li>Transparency: Understandable AI decisions</li>
+                            <li>Accountability: Responsible AI development</li>
+                            <li>Privacy: Protecting user data</li>
+                            <li>Safety: Secure AI systems</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false
+                },
+                {
+                    id: "6.2",
+                    title: "Future of AI & Career Opportunities",
+                    duration: "22 min",
+                    content: `<h2>The Future of AI and Career Opportunities</h2>
+                    <p>AI continues to evolve rapidly with exciting emerging trends and abundant career opportunities.</p>
+
+                    <h3>Emerging Trends:</h3>
+                    <ul>
+                        <li><strong>Multimodal AI:</strong> Combining text, image, audio, video
+                            <ul>
+                                <li>Examples: GPT-4, Gemini</li>
+                                <li>More human-like understanding and interaction</li>
+                            </ul>
+                        </li>
+                        <li><strong>Edge AI:</strong> AI running on devices (phones, IoT)
+                            <ul>
+                                <li>Faster processing, more privacy</li>
+                                <li>No constant internet needed</li>
+                            </ul>
+                        </li>
+                        <li><strong>Quantum AI:</strong> Using quantum computers for AI
+                            <ul>
+                                <li>Exponentially faster processing</li>
+                                <li>Still experimental, 5-10 years away</li>
+                            </ul>
+                        </li>
+                        <li><strong>AI in Robotics:</strong> Humanoid robots, autonomous vehicles, industrial automation
+                            <ul>
+                                <li>Real-world applications expanding</li>
+                                <li>Integration with IoT and cloud services</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h3>AI-Related Career Opportunities:</h3>
+                    <ul>
+                        <li><strong>Machine Learning Engineer:</strong> Salary: $120,000-$180,000/year
+                            <ul>
+                                <li>Skills: Python, ML algorithms, statistics, TensorFlow/PyTorch</li>
+                            </ul>
+                        </li>
+                        <li><strong>Data Scientist:</strong> Salary: $100,000-$150,000/year
+                            <ul>
+                                <li>Skills: Statistics, Python, data analysis, visualization</li>
+                            </ul>
+                        </li>
+                        <li><strong>AI Research Scientist:</strong> Salary: $150,000-$250,000/year
+                            <ul>
+                                <li>Skills: PhD, research, deep learning, publications</li>
+                            </ul>
+                        </li>
+                        <li><strong>Prompt Engineer:</strong> Salary: $80,000-$150,000/year
+                            <ul>
+                                <li>Skills: Natural language, AI tools, creative prompting</li>
+                            </ul>
+                        </li>
+                        <li><strong>Computer Vision Engineer:</strong> Salary: $110,000-$170,000/year
+                            <ul>
+                                <li>Skills: Image processing, deep learning, OpenCV</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h3>Skills to Develop:</h3>
+                    <ul>
+                        <li>Programming: Python, JavaScript</li>
+                        <li>Mathematics: Linear algebra, calculus, statistics</li>
+                        <li>ML/AI: TensorFlow, PyTorch, Scikit-learn</li>
+                        <li>Data Processing: Pandas, NumPy, SQL</li>
+                        <li>Cloud Platforms: AWS, Google Cloud, Azure</li>
+                        <li>Problem-solving and creativity</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-rocket"></i> AI Future Outlook</h4>
+                        <ul>
+                            <li>Explosive growth in AI jobs</li>
+                            <li>Higher salaries and opportunities</li>
+                            <li>AI will augment, not replace most jobs</li>
+                            <li>Continuous learning is essential</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false
+                }
+            ]
+        },
+        {
+            id: 7,
+            name: "Module 7: Getting Started with AI Tools",
+            lessons: [
+                {
+                    id: "7.1",
+                    title: "Setting Up Python for AI",
+                    duration: "25 min",
+                    content: `<h2>Setting Up Python for AI</h2>
+                    <p>Python is the go-to language for AI and machine learning development.</p>
+
+                    <h3>Why Python for AI?</h3>
+                    <ul>
+                        <li><strong>Simple syntax:</strong> Easy to learn and read</li>
+                        <li><strong>Rich libraries:</strong> NumPy, Pandas, Scikit-learn, TensorFlow</li>
+                        <li><strong>Large community:</strong> Extensive support and resources</li>
+                        <li><strong>Industry standard:</strong> Most companies use Python for AI</li>
+                        <li><strong>Great for prototyping:</strong> Quick development cycles</li>
+                    </ul>
+
+                    <h3>Installation Steps:</h3>
+                    <ul>
+                        <li><strong>Step 1:</strong> Install Python from python.org (Python 3.9 or higher)</li>
+                        <li><strong>Step 2:</strong> Verify installation: python --version</li>
+                        <li><strong>Step 3:</strong> Install pip (package manager)</li>
+                        <li><strong>Step 4:</strong> Install essential libraries</li>
+                    </ul>
+
+                    <h3>Essential AI Libraries:</h3>
+                    <ul>
+                        <li><strong>NumPy:</strong> Numerical computing and arrays</li>
+                        <li><strong>Pandas:</strong> Data manipulation and analysis</li>
+                        <li><strong>Matplotlib:</strong> Data visualization</li>
+                        <li><strong>Scikit-learn:</strong> Machine learning algorithms</li>
+                        <li><strong>TensorFlow/PyTorch:</strong> Deep learning frameworks</li>
+                    </ul>
+
+                    <h3>IDE/Editor Options:</h3>
+                    <ul>
+                        <li>Jupyter Notebook (best for learning)</li>
+                        <li>VS Code with Python extension</li>
+                        <li>PyCharm (full-featured IDE)</li>
+                        <li>Google Colab (free cloud-based)</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-code"></i> Python Setup Tips</h4>
+                        <ul>
+                            <li>Use virtual environments for projects</li>
+                            <li>Keep libraries updated</li>
+                            <li>Follow Python best practices</li>
+                            <li>Join Python communities for help</li>
+                        </ul>
+                    </div>`,
+                    hasCode: true,
+                    starterCode: `# Verify Python and library installation
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn import datasets
+
+print("NumPy version:", np.__version__)
+print("Pandas version:", pd.__version__)
+print("All libraries installed successfully!")
+
+# Quick test
+data = np.array([1, 2, 3, 4, 5])
+print("Array:", data)
+print("Mean:", np.mean(data))`
+                },
+                {
+                    id: "7.2",
+                    title: "Popular AI Tools & Platforms",
+                    duration: "20 min",
+                    content: `<h2>Understanding AI Tools</h2>
+                    <p>Several powerful AI platforms have emerged for different use cases.</p>
+
+                    <h3>1. ChatGPT (OpenAI)</h3>
+                    <ul>
+                        <li><strong>Use:</strong> Conversational AI, text generation</li>
+                        <li><strong>Best for:</strong> Writing, coding help, explanations</li>
+                        <li><strong>Access:</strong> chat.openai.com</li>
+                        <li><strong>Features:</strong> Code generation, content creation, problem-solving</li>
+                    </ul>
+
+                    <h3>2. Google Gemini</h3>
+                    <ul>
+                        <li><strong>Use:</strong> Multimodal AI (text, image, code)</li>
+                        <li><strong>Best for:</strong> Research, analysis, coding</li>
+                        <li><strong>Access:</strong> gemini.google.com</li>
+                        <li><strong>Features:</strong> Image understanding, code execution, real-time analysis</li>
+                    </ul>
+
+                    <h3>3. Claude (Anthropic)</h3>
+                    <ul>
+                        <li><strong>Use:</strong> Thoughtful AI assistant</li>
+                        <li><strong>Best for:</strong> Long-form content, analysis</li>
+                        <li><strong>Access:</strong> claude.ai</li>
+                        <li><strong>Features:</strong> Extended context, nuanced reasoning</li>
+                    </ul>
+
+                    <h3>4. DALL-E & Midjourney</h3>
+                    <ul>
+                        <li><strong>Use:</strong> AI image generation</li>
+                        <li><strong>Best for:</strong> Creating artwork, designs</li>
+                        <li><strong>Access:</strong> openai.com/dall-e, midjourney.com</li>
+                        <li><strong>Features:</strong> Text-to-image, style control, editing</li>
+                    </ul>
+
+                    <h3>5. GitHub Copilot</h3>
+                    <ul>
+                        <li><strong>Use:</strong> AI coding assistant</li>
+                        <li><strong>Best for:</strong> Programming, code suggestions</li>
+                        <li><strong>Access:</strong> copilot.github.com</li>
+                        <li><strong>Features:</strong> Code completion, documentation generation</li>
+                    </ul>
+
+                    <h3>6. TensorFlow & PyTorch</h3>
+                    <ul>
+                        <li><strong>Use:</strong> Deep learning frameworks</li>
+                        <li><strong>Best for:</strong> Building custom models</li>
+                        <li><strong>Access:</strong> Open-source libraries</li>
+                        <li><strong>Features:</strong> Neural networks, GPU acceleration, community support</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-tools"></i> Tool Selection Guide</h4>
+                        <ul>
+                            <li>Use ChatGPT for general AI assistance</li>
+                            <li>Use Gemini for multimodal tasks</li>
+                            <li>Use DALL-E for image generation</li>
+                            <li>Use TensorFlow for custom models</li>
+                            <li>Use Copilot for coding help</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false
+                }
+            ]
+        },
+        {
+            id: 8,
+            name: "Module 8: Practice Projects & Quiz",
+            lessons: [
+                {
+                    id: "8.1",
+                    title: "Project: Spam Email Detector",
+                    duration: "30 min",
+                    content: `<h2>Project: Build a Spam Email Detector</h2>
+                    <p>Let's apply machine learning concepts to build a practical spam detection system.</p>
+
+                    <h3>Project Overview:</h3>
+                    <ul>
+                        <li>Classify emails as spam or legitimate</li>
+                        <li>Use text features from emails</li>
+                        <li>Train a machine learning model</li>
+                        <li>Make predictions on new emails</li>
+                    </ul>
+
+                    <h3>Key Concepts Used:</h3>
+                    <ul>
+                        <li>Text preprocessing</li>
+                        <li>Feature extraction</li>
+                        <li>Naive Bayes classifier</li>
+                        <li>Model evaluation</li>
+                    </ul>
+
+                    <h3>Skills Gained:</h3>
+                    <ul>
+                        <li>Practical machine learning experience</li>
+                        <li>Text processing with Python</li>
+                        <li>Model training and evaluation</li>
+                        <li>Real-world problem solving</li>
+                    </ul>
+
+                    <h3>How to Extend:</h3>
+                    <ul>
+                        <li>Use more training data</li>
+                        <li>Try different algorithms</li>
+                        <li>Add more features</li>
+                        <li>Implement a web interface</li>
+                    </ul>`,
+                    hasCode: true,
+                    starterCode: `from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.model_selection import train_test_split
+
+# Sample email data
+emails = [
+    "Win free prize now!",
+    "Meeting at 3pm tomorrow",
+    "Claim your lottery winnings",
+    "Project deadline extended",
+    "Congratulations! You won $1000",
+    "Team lunch on Friday"
+]
+labels = ['spam', 'ham', 'spam', 'ham', 'spam', 'ham']
+
+# Convert text to numbers
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(emails)
+
+# Train model
+model = MultinomialNB()
+model.fit(X, labels)
+
+# Test
+test_emails = ["Free money now!", "Schedule meeting"]
+X_test = vectorizer.transform(test_emails)
+predictions = model.predict(X_test)
+
+for email, pred in zip(test_emails, predictions):
+    print(f"Email: '{email}' → {pred.upper()}")`
+                },
+                {
+                    id: "8.2",
+                    title: "Project: Grade Predictor",
+                    duration: "25 min",
+                    content: `<h2>Project: Student Grade Predictor</h2>
+                    <p>Build a model to predict student grades based on study habits.</p>
+
+                    <h3>Project Goal:</h3>
+                    <p>Create a regression model that predicts final grades based on study hours and previous scores.</p>
+
+                    <h3>Data Features:</h3>
+                    <ul>
+                        <li>Study hours per week</li>
+                        <li>Previous exam scores</li>
+                        <li>Final grade (target)</li>
+                    </ul>
+
+                    <h3>Learning Outcomes:</h3>
+                    <ul>
+                        <li>Regression modeling basics</li>
+                        <li>Data preparation</li>
+                        <li>Model accuracy evaluation</li>
+                        <li>Making predictions</li>
+                    </ul>
+
+                    <h3>Real-World Applications:</h3>
+                    <ul>
+                        <li>Educational institutions</li>
+                        <li>Personalized learning systems</li>
+                        <li>Student advising</li>
+                        <li>Resource allocation</li>
+                    </ul>`,
+                    hasCode: true,
+                    starterCode: `import numpy as np
+from sklearn.linear_model import LinearRegression
+
+# Data: [Study hours, Previous score] → Final grade
+X = np.array([
+    [2, 60],
+    [4, 70],
+    [6, 80],
+    [8, 90],
+    [3, 65]
+])
+y = np.array([65, 75, 85, 95, 70])
+
+# Train model
+model = LinearRegression()
+model.fit(X, y)
+
+# Predict
+new_student = [[5, 75]]
+predicted_grade = model.predict(new_student)
+print(f"Student studies 5 hours, previous score 75")
+print(f"Predicted final grade: {predicted_grade[0]:.2f}")`
+                },
+                {
+                    id: "8.3",
+                    title: "Final Quiz: Test Your Knowledge",
+                    duration: "15 min",
+                    content: `<h2>Congratulations on Completing AI Fundamentals!</h2>
+                    <p>You've learned the core concepts of AI, machine learning, and neural networks.</p>
+
+                    <h3>What You've Learned:</h3>
+                    <ul>
+                        <li>✅ AI fundamentals and types</li>
+                        <li>✅ Machine learning basics</li>
+                        <li>✅ Real-world applications</li>
+                        <li>✅ Setting up Python for AI</li>
+                        <li>✅ Data preprocessing</li>
+                        <li>✅ Model training and evaluation</li>
+                        <li>✅ Ethics and challenges</li>
+                        <li>✅ Future trends and careers</li>
+                    </ul>
+
+                    <h3>Next Steps:</h3>
+                    <ul>
+                        <li>1. Practice coding examples</li>
+                        <li>2. Build your own projects</li>
+                        <li>3. Explore AI tools (ChatGPT, Gemini)</li>
+                        <li>4. Complete the quiz below</li>
+                        <li>5. Move to Course 2: Prompt Engineering</li>
+                    </ul>
+
+                    <h3>Resources:</h3>
+                    <ul>
+                        <li>Python.org - Official Python website</li>
+                        <li>Scikit-learn documentation</li>
+                        <li>TensorFlow tutorials</li>
+                        <li>Kaggle datasets for practice</li>
+                        <li>GitHub for code examples</li>
+                    </ul>
+
+                    <h3>Certificate of Completion:</h3>
+                    <p>After completing all lessons and the quiz, you'll receive a certificate of completion from VedhAI!</p>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-certificate"></i> Your AI Journey</h4>
+                        <ul>
+                            <li>You now understand AI fundamentals</li>
+                            <li>You can build simple ML models</li>
+                            <li>You know about real-world applications</li>
+                            <li>You're ready for advanced courses</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What does AI stand for?",
+                                options: ["Automatic Intelligence", "Artificial Intelligence", "Advanced Integration", "Applied Information"],
+                                correct: 1,
+                                explanation: "AI stands for Artificial Intelligence."
+                            },
+                            {
+                                question: "Which type of AI exists today?",
+                                options: ["Narrow AI", "General AI", "Super AI", "None"],
+                                correct: 0,
+                                explanation: "Narrow AI (Weak AI) is the only type that exists today."
+                            },
+                            {
+                                question: "In supervised learning, we need:",
+                                options: ["Only inputs", "Only outputs", "Both inputs and labeled outputs", "No data"],
+                                correct: 2,
+                                explanation: "Supervised learning requires both input data and labeled outputs."
+                            },
+                            {
+                                question: "What is the main programming language for AI?",
+                                options: ["Java", "C++", "Python", "JavaScript"],
+                                correct: 2,
+                                explanation: "Python is the industry standard for AI and machine learning."
+                            },
+                            {
+                                question: "Neural networks are inspired by:",
+                                options: ["Computers", "Human brain", "Mathematics", "Physics"],
+                                correct: 1,
+                                explanation: "Neural networks are modeled after biological neural networks in brains."
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+};
+
+// GLOBAL STATE
+let currentModule = 0;
+let currentLesson = 0;
+let completedLessons = [];
+let progress = 0;
+
+// INITIALIZE
+document.addEventListener('DOMContentLoaded', function() {
+    renderModules();
+    loadLesson(0, 0);
+});
+
+// RENDER MODULES IN SIDEBAR
+function renderModules() {
+    const container = document.getElementById('modulesContainer');
+    container.innerHTML = '';
+
+    courseData.modules.forEach((module, mIdx) => {
+        const moduleLessons = module.lessons;
+        const totalLessons = moduleLessons.length;
+        const completedCount = moduleLessons.filter((lesson, lIdx) => 
+            completedLessons.includes(`${mIdx}-${lIdx}`)
+        ).length;
+
+        const moduleHTML = `
+            <div class="module-item ${mIdx === 0 ? 'expanded' : ''}">
+                <div class="module-toggle" onclick="toggleModule(${mIdx})">
+                    <span class="module-name">${module.name}</span>
+                    <i class="fas fa-chevron-down module-icon"></i>
+                </div>
+                <div class="lessons-list">
+                    ${moduleLessons.map((lesson, lIdx) => `
+                        <div class="lesson-link ${mIdx === currentModule && lIdx === currentLesson ? 'active' : ''} ${completedLessons.includes(`${mIdx}-${lIdx}`) ? '' : ''}"
+                             onclick="loadLesson(${mIdx}, ${lIdx})">
+                            <i class="fas fa-${completedLessons.includes(`${mIdx}-${lIdx}`) ? 'check-circle' : 'circle'}"></i>
+                            ${lesson.title}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        container.innerHTML += moduleHTML;
+    });
+
+    updateProgress();
+}
+
+// TOGGLE MODULE
+function toggleModule(idx) {
+    const modules = document.querySelectorAll('.module-item');
+    modules[idx].classList.toggle('expanded');
+}
+
+// LOAD LESSON
+function loadLesson(mIdx, lIdx) {
+    currentModule = mIdx;
+    currentLesson = lIdx;
+
+    const lesson = courseData.modules[mIdx].lessons[lIdx];
+
+    document.getElementById('lessonTitle').textContent = lesson.title;
+    document.getElementById('lessonContent').innerHTML = lesson.content;
+
+    // Show/hide playground
+    if (lesson.hasCode) {
+        document.getElementById('playgroundSection').classList.add('show');
+        document.getElementById('codeEditor').value = lesson.starterCode;
+    } else {
+        document.getElementById('playgroundSection').classList.remove('show');
+    }
+
+    // Show/hide quiz
+    if (lesson.quiz) {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.innerHTML = '';
+        lesson.quiz.questions.forEach((q, qIdx) => {
+            const qHTML = `
+                <div class="quiz-question">
+                    <div class="question-text">Question ${qIdx + 1}: ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option" onclick="checkAnswer(${oIdx}, ${q.correct}, ${qIdx})">
+                                <div class="option-letter">${String.fromCharCode(65 + oIdx)}</div>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${qIdx}" style="margin-top: 12px; display: none; padding: 12px; border-radius: 8px; font-size: 13px;"></div>
+                </div>
+            `;
+            quizContainer.innerHTML += qHTML;
+        });
+        document.getElementById('quizSection').classList.add('show');
+    } else {
+        document.getElementById('quizSection').classList.remove('show');
+    }
+
+    renderModules();
+}
+
+// RUN CODE
+function runCode() {
+    const code = document.getElementById('codeEditor').value;
+    const output = document.getElementById('codeOutput');
+    output.innerHTML = '▶ Running code...';
+
+    try {
+        if (typeof Sk === 'undefined') {
+            output.innerHTML = '❌ Skulpt library not loaded.';
+            return;
+        }
+
+        Sk.configure({
+            output: function(text) { output.innerHTML += text; }
+        });
+
+        output.innerHTML = '';
+        Sk.misceval.asyncToPromise(function() {
+            return Sk.importMainWithBody("<stdin>", false, code, true);
+        }).then(function(module) {
+            if (output.innerHTML === '') {
+                output.innerHTML = '✓ Success (no output)';
+            }
+        }, function(err) {
+            output.innerHTML = `❌ Error: ${err.toString()}`;
+        });
+    } catch(err) {
+        output.innerHTML = `❌ Error: ${err.message}`;
+    }
+}
+
+// CHECK ANSWER
+function checkAnswer(selected, correct, qIdx) {
+    const lesson = courseData.modules[currentModule].lessons[currentLesson];
+    const question = lesson.quiz.questions[qIdx];
+    const feedback = document.getElementById(`feedback-${qIdx}`);
+    const options = document.querySelectorAll(`.quiz-question:nth-of-type(${qIdx + 1}) .option`);
+
+    options.forEach((opt, idx) => {
+        if (idx === correct) {
+            opt.classList.add('correct');
+        } else if (idx === selected && idx !== correct) {
+            opt.classList.add('incorrect');
+        }
+        opt.style.pointerEvents = 'none';
+        opt.style.cursor = 'not-allowed';
+    });
+
+    feedback.style.display = 'block';
+    if (selected === correct) {
+        feedback.style.background = 'rgba(0, 255, 65, 0.2)';
+        feedback.style.borderLeft = '4px solid #00FF41';
+        feedback.innerHTML = `<strong style="color: #00FF41;">✓ Correct!</strong><br><span>${question.explanation}</span>`;
+    } else {
+        feedback.style.background = 'rgba(255, 68, 68, 0.2)';
+        feedback.style.borderLeft = '4px solid #FF4444';
+        feedback.innerHTML = `<strong style="color: #FF4444;">✗ Incorrect</strong><br><span>${question.explanation}</span>`;
+    }
+}
+
+// NAVIGATION
+function previousLesson() {
+    if (currentLesson > 0) {
+        loadLesson(currentModule, currentLesson - 1);
+    } else if (currentModule > 0) {
+        const prevModLen = courseData.modules[currentModule - 1].lessons.length;
+        loadLesson(currentModule - 1, prevModLen - 1);
+    }
+}
+
+function nextLesson() {
+    const moduleLen = courseData.modules[currentModule].lessons.length;
+    if (currentLesson < moduleLen - 1) {
+        loadLesson(currentModule, currentLesson + 1);
+    } else if (currentModule < courseData.modules.length - 1) {
+        loadLesson(currentModule + 1, 0);
+    }
+}
+
+// MARK COMPLETE
+function markComplete() {
+    const key = `${currentModule}-${currentLesson}`;
+    if (!completedLessons.includes(key)) {
+        completedLessons.push(key);
+        showNotification('✅ Lesson marked as complete!');
+        updateProgress();
+        renderModules();
+    } else {
+        showNotification('Already completed!');
+    }
+}
+
+// BOOKMARK
+function bookmarkLesson() {
+    showNotification('🔖 Lesson bookmarked!');
+}
+
+// UPDATE PROGRESS
+function updateProgress() {
+    const totalLessons = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+    const percentage = Math.round((completedLessons.length / totalLessons) * 100);
+    document.getElementById('progressBar').style.width = percentage + '%';
+    document.getElementById('progressText').textContent = percentage + '%';
+    document.getElementById('lessonsCount').textContent = `${completedLessons.length}/${totalLessons}`;
+}
+
+// NOTIFICATION
+function showNotification(message) {
+    const toast = document.createElement('div');
+    toast.textContent = message;
+    toast.style.cssText = `
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, #00C9A7, #00FFD1);
+        color: #000;
+        padding: 15px 25px;
+        border-radius: 8px;
+        font-weight: 700;
+        z-index: 9999;
+        animation: slideUp 0.5s ease;
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+</script>
+
+</body>
+</html>

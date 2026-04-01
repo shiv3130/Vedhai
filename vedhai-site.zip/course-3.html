@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python for AI - Complete Course | VedhAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></link>
+    <link href="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></link>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00C9A7;
+            --primary-dark: #008b7a;
+            --secondary: #00FFD1;
+            --bg-dark: #0D1117;
+            --bg-darker: #0A0E17;
+            --text-light: #C9D1D9;
+            --text-muted: #8B949E;
+            --border-color: rgba(0, 201, 167, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            padding: 20px 30px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-section span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00C9A7, #00FFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .logo-section:hover span {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+        }
+
+        .course-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-primary, linear-gradient(135deg, #00C9A7, #00FFFF));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .course-title:hover {
+            transform: translateX(-50%) scale(1.05);
+            filter: drop-shadow(0 0 10px #00FFFF);
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 12px #00FFFF;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 4px #00FFFF); }
+            to { filter: drop-shadow(0 0 18px #00FFFF); }
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.95), rgba(10, 14, 23, 0.95));
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            height: fit-content;
+            max-height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            animation: slideInLeft 0.7s ease 0.2s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .progress-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(0, 201, 167, 0.6);
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .modules-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .module-item {
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .module-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .module-toggle:hover {
+            background: rgba(0, 201, 167, 0.1);
+        }
+
+        .module-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .module-icon {
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+
+        .module-item.expanded .module-icon {
+            transform: rotate(180deg);
+        }
+
+        .lessons-list {
+            margin-top: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .module-item.expanded .lessons-list {
+            display: flex;
+        }
+
+        .lesson-link {
+            padding: 8px 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+        }
+
+        .lesson-link.active {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .content-area {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.95), rgba(10, 14, 23, 0.95));
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            animation: slideInRight 0.7s ease 0.3s both;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .lesson-title {
+            font-size: 32px;
+            color: var(--text-light);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            padding: 12px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 201, 167, 0.3);
+        }
+
+        .lesson-content {
+            font-size: 15px;
+            line-height: 2;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .lesson-content h2 {
+            font-size: 28px;
+            color: var(--primary);
+            margin: 40px 0 20px 0;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 201, 167, 0.3);
+        }
+
+        .lesson-content h3 {
+            font-size: 20px;
+            color: var(--secondary);
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .lesson-content p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .lesson-content ul,
+        .lesson-content ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .lesson-content li {
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .lesson-content strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .key-points {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.15), rgba(0, 255, 209, 0.08));
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0, 201, 167, 0.2);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .key-points h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .key-points ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .key-points li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .key-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #0D1117;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            overflow-x: auto;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #00FF41;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .code-playground {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1), rgba(0, 255, 209, 0.05));
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            display: none;
+            box-shadow: 0 8px 25px rgba(0, 201, 167, 0.2);
+        }
+
+        .code-playground.show {
+            display: block;
+            animation: slideUp 0.6s ease;
+        }
+
+        .code-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .code-editor {
+            width: 100%;
+            min-height: 150px;
+            background: #0D1117;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            color: #00FF41;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        .btn-run {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 6px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .btn-run:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 201, 167, 0.3);
+        }
+
+        .code-output {
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            min-height: 60px;
+            font-family: 'Courier New', monospace;
+            color: #00FF41;
+            font-size: 11px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1), rgba(0, 255, 209, 0.05));
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            display: none;
+            box-shadow: 0 8px 25px rgba(0, 201, 167, 0.2);
+        }
+
+        .quiz-section.show {
+            display: block;
+            animation: slideUp 0.6s ease;
+        }
+
+        .quiz-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .quiz-question {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option {
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: rgba(0, 201, 167, 0.1);
+        }
+
+        .option.correct {
+            border-color: #00FF41;
+            background: rgba(0, 255, 65, 0.15);
+            color: #00FF41;
+        }
+
+        .option.incorrect {
+            border-color: #FF4444;
+            background: rgba(255, 68, 68, 0.15);
+            color: #FF4444;
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            background: rgba(0, 201, 167, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #000;
+        }
+
+        .btn-complete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 201, 167, 0.35);
+        }
+
+        .btn-bookmark {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-bookmark:hover {
+            background: rgba(0, 201, 167, 0.15);
+        }
+
+        .welcome-box {
+            text-align: center;
+            padding: 70px 35px;
+            animation: fadeIn 0.7s ease;
+        }
+
+        .welcome-icon {
+            font-size: 56px;
+            color: var(--primary);
+            margin-bottom: 18px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-18px); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .welcome-title {
+            font-size: 26px;
+            color: var(--text-light);
+            margin: 18px 0 12px 0;
+        }
+
+        .welcome-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .sidebar {
+                position: static;
+                max-height: 350px;
+            }
+
+            .lesson-title {
+                font-size: 22px;
+            }
+
+            .content-area {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .course-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .main-container {
+                padding: 18px;
+            }
+
+            .content-area {
+                padding: 18px;
+            }
+
+            .lesson-title {
+                font-size: 18px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="course-header">
+    <div class="header-left">
+        <div class="logo-section">
+            <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+            <span>VedhAI</span>
+        </div>
+    </div>
+    <div class="course-title">AI Fundamentals</div>
+    <div class="header-right">
+       <a href="student-portal.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+      </a>
+    </div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="main-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="progress-section">
+            <div class="progress-title">Course Progress</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progressText">0%</span>
+                <span id="lessonsCount">0/55</span>
+            </div>
+        </div>
+
+        <div class="modules-container" id="modulesContainer">
+            <!-- Modules loaded by JavaScript -->
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-area">
+        
+        <!-- HEADER -->
+        <div class="content-header">
+            <h2 class="lesson-title" id="lessonTitle">Welcome to Python for AI</h2>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="previousLesson()">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <button class="nav-btn" onclick="nextLesson()">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="lesson-content" id="lessonContent">
+            <div class="welcome-box">
+                <div class="welcome-icon">
+                    <i class="fas fa-python"></i>
+                </div>
+                <h3 class="welcome-title">Master Python for AI Development</h3>
+                <p class="welcome-subtitle">Learn Python from basics to building AI/ML projects with industry-standard libraries</p>
+                <p style="margin-top: 25px; color: var(--primary); font-weight: 600;">
+                    <i class="fas fa-star"></i> 55+ lessons covering NumPy, Pandas, Matplotlib, Scikit-learn & more
+                </p>
+            </div>
+        </div>
+
+        <!-- CODE PLAYGROUND -->
+        <div class="code-playground" id="playgroundSection">
+            <div class="code-title">
+                <i class="fas fa-play-circle"></i> Try Python Code
+            </div>
+            <textarea id="codeEditor" class="code-editor" placeholder="# Write Python code here
+# Example:
+print('Hello Python!')
+
+# Variables
+name = 'Alice'
+age = 25
+print(f'{name} is {age} years old')"></textarea>
+            <button class="btn-run" onclick="runCode()">
+                <i class="fas fa-play"></i> Run Code
+            </button>
+            <div class="code-output" id="codeOutput"></div>
+        </div>
+
+        <!-- QUIZ -->
+        <div class="quiz-section" id="quizSection">
+            <div class="quiz-title">
+                <i class="fas fa-brain"></i> Quiz
+            </div>
+            <div id="quizContainer"></div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="action-buttons">
+            <button class="btn-action btn-complete" onclick="markComplete()">
+                <i class="fas fa-check-circle"></i> Mark Complete
+            </button>
+            <button class="btn-action btn-bookmark" onclick="bookmarkLesson()">
+                <i class="far fa-bookmark"></i> Bookmark
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+<script>
+// COURSE 3: PYTHON FOR AI (FROM PDF)
+const courseData = {
+    title: "Python for AI Development",
+    duration: "15 hours",
+    level: "Beginner",
+    modules: [
+        {
+            id: 1,
+            name: "Module 1: Python Basics for AI",
+            lessons: [
+                {
+                    id: "1.1",
+                    title: "Why Python for AI?",
+                    duration: "15 min",
+                    content: `<h2>Why Python for AI?</h2>
+                    <p><strong>Python</strong> is the #1 programming language for AI and machine learning development.</p>
+
+                    <h3>Key Advantages:</h3>
+                    <ul>
+                        <li><strong>Simple Syntax:</strong> Easy to learn and read, reduces development time</li>
+                        <li><strong>Rich Libraries:</strong> NumPy, Pandas, TensorFlow, PyTorch, Scikit-learn</li>
+                        <li><strong>Large Community:</strong> Extensive support, tutorials, and resources</li>
+                        <li><strong>Industry Standard:</strong> Used by Google, Facebook, OpenAI, Tesla</li>
+                        <li><strong>Rapid Development:</strong> Quick prototyping and experimentation</li>
+                    </ul>
+
+                    <h3>Python vs Other Languages:</h3>
+                    <table style="width: 100%; margin: 20px 0; border-collapse: collapse;">
+                        <tr style="border-bottom: 2px solid var(--border-color);">
+                            <th style="text-align: left; padding: 10px; color: var(--primary);">Feature</th>
+                            <th style="text-align: center; padding: 10px; color: var(--primary);">Python</th>
+                            <th style="text-align: center; padding: 10px; color: var(--primary);">Java</th>
+                            <th style="text-align: center; padding: 10px; color: var(--primary);">C++</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 10px;">Ease of Learning</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐⭐⭐⭐</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐⭐</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 10px;">AI Libraries</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐⭐⭐⭐</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐⭐</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐⭐</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;">Community</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐⭐⭐⭐</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐⭐⭐</td>
+                            <td style="text-align: center; padding: 10px;">⭐⭐⭐</td>
+                        </tr>
+                    </table>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-rocket"></i> Why Choose Python?</h4>
+                        <ul>
+                            <li>Best for AI/ML development</li>
+                            <li>Fastest to prototype and test</li>
+                            <li>Industry-standard across companies</li>
+                            <li>Huge ecosystem of AI libraries</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Which language is most popular for AI development?",
+                                options: ["Java", "Python", "C++", "JavaScript"],
+                                correct: 1,
+                                explanation: "Python is the industry-standard language for AI and machine learning."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "1.2",
+                    title: "Setting Up Python",
+                    duration: "20 min",
+                    content: `<h2>Setting Up Python Environment</h2>
+                    <p>Let's get Python installed and ready for AI development.</p>
+
+                    <h3>Installation Steps:</h3>
+                    <ol>
+                        <li><strong>Download Python</strong> from python.org</li>
+                        <li><strong>Download Python 3.9 or higher</strong> (latest version recommended)</li>
+                        <li><strong>Install with "Add to PATH" option checked</strong> (important!)</li>
+                        <li><strong>Verify Installation</strong> by running: python --version</li>
+                    </ol>
+
+                    <h3>Verify Installation:</h3>
+                    <div class="code-block"><code>python --version
+# Should show: Python 3.9+ or higher
+
+pip --version
+# Should show: pip version</code></div>
+
+                    <h3>Install AI Libraries:</h3>
+                    <div class="code-block"><code>pip install numpy pandas matplotlib scikit-learn</code></div>
+
+                    <h3>Verify All Libraries:</h3>
+                    <div class="code-block"><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn import datasets
+
+print("All libraries installed successfully!")</code></div>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-check"></i> Setup Complete!</h4>
+                        <ul>
+                            <li>Python 3.9+ installed</li>
+                            <li>pip package manager ready</li>
+                            <li>All AI libraries available</li>
+                            <li>Ready to code</li>
+                        </ul>
+                    </div>`,
+                    hasCode: false
+                },
+                {
+                    id: "1.3",
+                    title: "Python Basics Refresher",
+                    duration: "25 min",
+                    content: `<h2>Python Fundamentals</h2>
+                    
+                    <h3>Variables and Data Types:</h3>
+                    <div class="code-block"><code># Numbers
+age = 25  # Integer
+price = 99.99  # Float
+
+# Strings
+name = "John Doe"
+message = 'Hello World'
+
+# Booleans
+is_active = True
+is_valid = False
+
+# Lists (arrays)
+numbers = [1, 2, 3, 4, 5]
+names = ["Alice", "Bob", "Charlie"]
+
+# Dictionaries (key-value pairs)
+person = {
+    "name": "John",
+    "age": 30,
+    "city": "New York"
+}
+
+print(f"Name: {name}, Age: {age}")</code></div>
+
+                    <h3>Operators:</h3>
+                    <div class="code-block"><code># Arithmetic
+a = 10
+b = 3
+print(a + b)   # 13
+print(a * b)   # 30
+print(a ** b)  # 1000 (exponentiation)
+
+# Comparison
+print(a > b)   # True
+print(a == b)  # False
+
+# Logical
+x = True
+y = False
+print(x and y)  # False
+print(x or y)   # True</code></div>
+
+                    <h3>Control Flow:</h3>
+                    <div class="code-block"><code>temperature = 25
+
+if temperature > 30:
+    print("It's hot!")
+elif temperature > 20:
+    print("It's warm!")
+else:
+    print("It's cold!")
+
+# Loops
+for i in range(5):
+    print(f"Number: {i}")
+
+# While loop
+count = 0
+while count < 3:
+    print(f"Count: {count}")
+    count += 1</code></div>
+
+                    <h3>Functions:</h3>
+                    <div class="code-block"><code>def greet(name):
+    return f"Hello, {name}!"
+
+def power(base, exponent=2):
+    return base ** exponent
+
+def calculate(a, b):
+    return a + b, a - b
+
+print(greet("Alice"))  # Hello, Alice!
+print(power(5))        # 25
+print(power(5, 3))     # 125
+total, diff = calculate(10, 3)</code></div>
+
+                    <h3>List Comprehensions (Important for AI!):</h3>
+                    <div class="code-block"><code># Traditional way
+squares = []
+for i in range(10):
+    squares.append(i ** 2)
+
+# Pythonic way with comprehension
+squares = [i ** 2 for i in range(10)]
+print(squares)  # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+
+# With condition
+evens = [x for x in range(20) if x % 2 == 0]
+
+# Nested
+matrix = [[i*j for j in range(3)] for i in range(3)]</code></div>`,
+                    hasCode: true,
+                    starterCode: `# Practice Python basics
+name = "Student"
+age = 20
+score = 95.5
+
+# Print with f-string
+print(f"Name: {name}, Age: {age}, Score: {score}")
+
+# List and operations
+grades = [85, 90, 78, 92, 88]
+print(f"Average grade: {sum(grades) / len(grades):.2f}")
+
+# Dictionary
+student = {
+    "name": "Alice",
+    "grade": "A",
+    "score": 95
+}
+print(student)`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What's the output of [i**2 for i in range(5)]?",
+                                options: ["[0,1,2,3,4]", "[1,4,9,16,25]", "[0,1,4,9,16]", "[1,2,3,4,5]"],
+                                correct: 2,
+                                explanation: "List comprehension [i**2 for i in range(5)] creates [0,1,4,9,16]"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 2,
+            name: "Module 2: NumPy - Numerical Computing",
+            lessons: [
+                {
+                    id: "2.1",
+                    title: "Introduction to NumPy",
+                    duration: "20 min",
+                    content: `<h2>NumPy: Foundation of Scientific Computing</h2>
+                    <p><strong>NumPy</strong> provides support for large, multi-dimensional arrays and matrices. It's the foundation for all AI/ML work in Python.</p>
+
+                    <h3>Why NumPy?</h3>
+                    <ul>
+                        <li><strong>Fast:</strong> 50-100x faster than Python lists</li>
+                        <li><strong>Memory Efficient:</strong> Uses significantly less memory</li>
+                        <li><strong>Convenient:</strong> Built-in mathematical and statistical functions</li>
+                        <li><strong>Foundation:</strong> Pandas, TensorFlow, and Scikit-learn build on NumPy</li>
+                    </ul>
+
+                    <h3>Creating NumPy Arrays:</h3>
+                    <div class="code-block"><code>import numpy as np
+
+# From list
+arr1 = np.array([1, 2, 3, 4, 5])
+print(arr1)  # [1 2 3 4 5]
+
+# 2D array
+arr2 = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr2)
+# [[1 2 3]
+#  [4 5 6]]
+
+# Special arrays
+zeros = np.zeros((3, 3))     # 3x3 of zeros
+ones = np.ones((2, 4))       # 2x4 of ones
+identity = np.eye(4)          # 4x4 identity
+random = np.random.rand(3, 3) # 3x3 random values
+
+# Range arrays
+range_arr = np.arange(0, 10, 2)   # [0, 2, 4, 6, 8]
+linspace = np.linspace(0, 1, 5)   # [0, 0.25, 0.5, 0.75, 1]</code></div>
+
+                    <h3>Array Operations:</h3>
+                    <div class="code-block"><code>import numpy as np
+
+a = np.array([1, 2, 3, 4])
+b = np.array([10, 20, 30, 40])
+
+# Element-wise operations
+print(a + b)   # [11 22 33 44]
+print(a * b)   # [10 40 90 160]
+print(a ** 2)  # [1 4 9 16]
+
+# Statistical operations
+data = np.array([2, 4, 6, 8, 10])
+print(np.mean(data))    # 6.0
+print(np.median(data))  # 6.0
+print(np.std(data))     # 2.828...
+print(np.min(data))     # 2
+print(np.max(data))     # 10
+print(np.sum(data))     # 30</code></div>`,
+                    hasCode: true,
+                    starterCode: `import numpy as np
+
+# Create arrays
+arr1d = np.array([1, 2, 3, 4, 5])
+arr2d = np.array([[1, 2, 3], [4, 5, 6]])
+
+print("1D Array:", arr1d)
+print("2D Array:\n", arr2d)
+
+# Operations
+result = arr1d * 2
+print("Array * 2:", result)
+
+# Statistical
+print("Mean:", np.mean(arr1d))
+print("Max:", np.max(arr1d))`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Which is fastest: Python list or NumPy array?",
+                                options: ["Python list", "NumPy array", "Same speed", "Depends on data"],
+                                correct: 1,
+                                explanation: "NumPy arrays are 50-100x faster than Python lists."
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: "2.2",
+                    title: "Array Indexing & Slicing",
+                    duration: "18 min",
+                    content: `<h2>Array Indexing and Slicing</h2>
+                    <p>Learn how to access and manipulate array elements.</p>
+
+                    <h3>1D Array Indexing:</h3>
+                    <div class="code-block"><code>import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[0])      # 10 (first element)
+print(arr[-1])     # 50 (last element)
+print(arr[1:4])    # [20 30 40] (slice)
+print(arr[::2])    # [10 30 50] (every 2nd element)</code></div>
+
+                    <h3>2D Array Indexing:</h3>
+                    <div class="code-block"><code>import numpy as np
+
+matrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+
+print(matrix[0, 0])     # 1
+print(matrix[1, 2])     # 6
+print(matrix[:, 0])     # [1 4 7] (first column)
+print(matrix[0, :])     # [1 2 3] (first row)
+print(matrix[0:2, 1:3]) # [[2 3] [5 6]]</code></div>`,
+                    hasCode: true,
+                    starterCode: `import numpy as np
+
+# 1D array
+arr = np.array([10, 20, 30, 40, 50])
+print("First element:", arr[0])
+print("Last element:", arr[-1])
+print("Slice [1:4]:", arr[1:4])
+
+# 2D array
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+print("Element [0,2]:", matrix[0, 2])
+print("First row:", matrix[0, :])`
+                }
+            ]
+        },
+        {
+            id: 3,
+            name: "Module 3: Pandas - Data Manipulation",
+            lessons: [
+                {
+                    id: "3.1",
+                    title: "Introduction to Pandas",
+                    duration: "20 min",
+                    content: `<h2>Pandas: Data Manipulation Powerhouse</h2>
+                    <p><strong>Pandas</strong> is the primary tool for data manipulation and analysis. It provides DataFrame and Series structures.</p>
+
+                    <h3>Why Pandas?</h3>
+                    <ul>
+                        <li><strong>Tabular Data:</strong> Perfect for Excel/CSV-like data</li>
+                        <li><strong>Easy Cleaning:</strong> Remove duplicates, handle missing values</li>
+                        <li><strong>Powerful Operations:</strong> Group, merge, pivot data</li>
+                        <li><strong>Integration:</strong> Works seamlessly with NumPy, Matplotlib, Scikit-learn</li>
+                    </ul>
+
+                    <h3>Pandas Series (1D):</h3>
+                    <div class="code-block"><code>import pandas as pd
+
+# Create Series with labels
+ages = pd.Series([25, 30, 35, 40], 
+                  index=['Alice', 'Bob', 'Charlie', 'David'])
+print(ages)
+
+print(ages['Bob'])      # 30
+print(ages[ages > 30])  # Filter</code></div>
+
+                    <h3>Pandas DataFrame (2D):</h3>
+                    <div class="code-block"><code>import pandas as pd
+
+# From dictionary
+data = {
+    'Name': ['Alice', 'Bob', 'Charlie', 'David'],
+    'Age': [25, 30, 35, 40],
+    'City': ['New York', 'London', 'Paris', 'Tokyo'],
+    'Salary': [50000, 60000, 70000, 80000]
+}
+df = pd.DataFrame(data)
+print(df)
+
+# From CSV
+# df = pd.read_csv('data.csv')
+
+# From Excel
+# df = pd.read_excel('data.xlsx')</code></div>
+
+                    <h3>Exploring DataFrames:</h3>
+                    <div class="code-block"><code>import pandas as pd
+
+df = pd.read_csv('data.csv')  # Load data
+
+# First/Last rows
+print(df.head())     # First 5 rows
+print(df.tail(3))    # Last 3 rows
+
+# Info
+print(df.info())     # Data types, null counts
+print(df.describe()) # Statistics
+
+# Shape
+print(df.shape)      # (rows, columns)
+print(df.columns)    # Column names</code></div>`,
+                    hasCode: false
+                },
+                {
+                    id: "3.2",
+                    title: "Data Manipulation & Analysis",
+                    duration: "22 min",
+                    content: `<h2>Manipulating and Analyzing Data</h2>
+
+                    <h3>Selecting Data:</h3>
+                    <div class="code-block"><code>import pandas as pd
+
+df = pd.DataFrame({
+    'Name': ['Alice', 'Bob', 'Charlie'],
+    'Age': [25, 30, 35],
+    'Salary': [50000, 60000, 70000]
+})
+
+# Select column
+print(df['Name'])          # Single column as Series
+print(df[['Name', 'Age']]) # Multiple columns
+
+# Select rows by index/position
+print(df.loc[0])     # By label
+print(df.iloc[0])    # By position
+print(df[df['Age'] > 25])  # Conditional</code></div>
+
+                    <h3>Data Manipulation:</h3>
+                    <div class="code-block"><code>import pandas as pd
+
+df = pd.DataFrame(...)
+
+# Add column
+df['Department'] = ['IT', 'HR', 'Sales']
+
+# Modify column
+df['Salary'] = df['Salary'] * 1.1  # 10% raise
+
+# Delete column
+df = df.drop('Department', axis=1)
+
+# Sort
+df_sorted = df.sort_values('Salary', ascending=False)
+
+# Group by
+grouped = df.groupby('Department')['Salary'].mean()</code></div>
+
+                    <h3>Handling Missing Data:</h3>
+                    <div class="code-block"><code>import pandas as pd
+import numpy as np
+
+# DataFrame with missing values
+df = pd.DataFrame({
+    'A': [1, 2, np.nan, 4],
+    'B': [5, np.nan, np.nan, 8]
+})
+
+# Check for nulls
+print(df.isnull().sum())
+
+# Drop rows with null
+df_dropped = df.dropna()
+
+# Fill nulls
+df_filled = df.fillna(0)
+df['A'].fillna(df['A'].mean(), inplace=True)</code></div>
+
+                    <h3>Real-World Example: Sales Analysis</h3>
+                    <div class="code-block"><code>import pandas as pd
+
+sales_data = {
+    'Product': ['A', 'B', 'A', 'C', 'B', 'A'],
+    'Region': ['East', 'East', 'West', 'East', 'West', 'East'],
+    'Sales': [100, 150, 120, 90, 180, 110]
+}
+
+df = pd.DataFrame(sales_data)
+
+# Analysis
+print(df.groupby('Product')['Sales'].sum())
+print(df.groupby('Region')['Sales'].mean())
+
+# Best selling
+best = df.groupby('Product')['Sales'].sum().idxmax()
+print(f"Best product: {best}")</code></div>`,
+                    hasCode: true,
+                    starterCode: `import pandas as pd
+import numpy as np
+
+# Create DataFrame
+data = {
+    'Name': ['Alice', 'Bob', 'Charlie'],
+    'Age': [25, 30, 35],
+    'Score': [85, 90, 78]
+}
+df = pd.DataFrame(data)
+
+print("DataFrame:")
+print(df)
+
+# Select data
+print("\nNames column:")
+print(df['Name'])
+
+# Filter
+print("\nAge > 25:")
+print(df[df['Age'] > 25])
+
+# Statistics
+print("\nMean score:", df['Score'].mean())`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What does df.head() return?",
+                                options: ["Last 5 rows", "First 5 rows", "All rows", "Column names"],
+                                correct: 1,
+                                explanation: "df.head() shows the first 5 rows of a DataFrame."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 4,
+            name: "Module 4: Matplotlib - Data Visualization",
+            lessons: [
+                {
+                    id: "4.1",
+                    title: "Creating Plots with Matplotlib",
+                    duration: "20 min",
+                    content: `<h2>Matplotlib: Creating Visualizations</h2>
+                    <p><strong>Matplotlib</strong> is Python's primary plotting library for creating static, animated, and interactive visualizations.</p>
+
+                    <h3>Line Plot:</h3>
+                    <div class="code-block"><code>import matplotlib.pyplot as plt
+import numpy as np
+
+# Data
+x = np.linspace(0, 10, 100)
+y = np.sin(x)
+
+# Create plot
+plt.figure(figsize=(10, 6))
+plt.plot(x, y, color='blue', linewidth=2, label='sin(x)')
+plt.title('Sine Wave', fontsize=16)
+plt.xlabel('X-axis', fontsize=12)
+plt.ylabel('Y-axis', fontsize=12)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()</code></div>
+
+                    <h3>Bar Chart:</h3>
+                    <div class="code-block"><code>import matplotlib.pyplot as plt
+
+products = ['Product A', 'Product B', 'Product C']
+sales = [100, 150, 120]
+
+plt.figure(figsize=(8, 6))
+plt.bar(products, sales, color=['red', 'blue', 'green'])
+plt.title('Product Sales')
+plt.xlabel('Products')
+plt.ylabel('Sales ($)')
+
+# Add value labels
+for i, v in enumerate(sales):
+    plt.text(i, v + 5, str(v), ha='center')
+
+plt.show()</code></div>
+
+                    <h3>Scatter Plot:</h3>
+                    <div class="code-block"><code>import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.random.rand(50) * 100
+y = 2 * x + 10 + np.random.randn(50) * 10
+
+plt.figure(figsize=(8, 6))
+plt.scatter(x, y, c='purple', alpha=0.6, s=100)
+plt.title('Scatter Plot')
+plt.xlabel('X values')
+plt.ylabel('Y values')
+plt.grid(True, alpha=0.3)
+plt.show()</code></div>`,
+                    hasCode: false
+                },
+                {
+                    id: "4.2",
+                    title: "Advanced Visualizations",
+                    duration: "18 min",
+                    content: `<h2>Advanced Visualization Techniques</h2>
+
+                    <h3>Histogram:</h3>
+                    <div class="code-block"><code>import matplotlib.pyplot as plt
+import numpy as np
+
+# Generate random data
+data = np.random.randn(1000)
+
+plt.figure(figsize=(8, 6))
+plt.hist(data, bins=30, color='skyblue', edgecolor='black')
+plt.title('Histogram')
+plt.xlabel('Value')
+plt.ylabel('Frequency')
+plt.show()</code></div>
+
+                    <h3>Multiple Subplots:</h3>
+                    <div class="code-block"><code>import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.linspace(0, 10, 100)
+
+# 2x2 grid
+fig, axs = plt.subplots(2, 2, figsize=(12, 10))
+
+axs[0, 0].plot(x, np.sin(x), 'r')
+axs[0, 0].set_title('Sine')
+
+axs[0, 1].plot(x, np.cos(x), 'b')
+axs[0, 1].set_title('Cosine')
+
+axs[1, 0].plot(x, np.tan(x), 'g')
+axs[1, 0].set_title('Tangent')
+
+axs[1, 1].plot(x, np.exp(x/5), 'purple')
+axs[1, 1].set_title('Exponential')
+
+plt.tight_layout()
+plt.show()</code></div>`,
+                    hasCode: false
+                }
+            ]
+        },
+        {
+            id: 5,
+            name: "Module 5: Scikit-learn - Machine Learning",
+            lessons: [
+                {
+                    id: "5.1",
+                    title: "Classification with Scikit-learn",
+                    duration: "20 min",
+                    content: `<h2>Scikit-learn: Machine Learning Library</h2>
+                    <p><strong>Scikit-learn</strong> provides simple and efficient tools for data analysis and modeling.</p>
+
+                    <h3>Classification Example:</h3>
+                    <div class="code-block"><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+# Load dataset
+iris = load_iris()
+X = iris.data   # Features
+y = iris.target # Labels
+
+# Split data (80% train, 20% test)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create and train model
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X_train, y_train)
+
+# Make predictions
+y_pred = model.predict(X_test)
+
+# Evaluate
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Accuracy: {accuracy * 100:.2f}%")
+print(classification_report(y_test, y_pred, 
+                           target_names=iris.target_names))</code></div>`,
+                    hasCode: false
+                },
+                {
+                    id: "5.2",
+                    title: "Regression & Model Evaluation",
+                    duration: "20 min",
+                    content: `<h2>Regression and Model Evaluation</h2>
+
+                    <h3>Linear Regression:</h3>
+                    <div class="code-block"><code>from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+import numpy as np
+
+# Data: House size → Price
+X = np.array([[600], [800], [1000], [1200], [1400], [1600]])
+y = np.array([150000, 200000, 250000, 300000, 350000, 400000])
+
+# Create and train model
+model = LinearRegression()
+model.fit(X, y)
+
+# Predictions
+X_test = np.array([[900], [1100], [1300]])
+predictions = model.predict(X_test)
+
+print("Predictions:")
+for size, price in zip(X_test, predictions):
+    print(f"Price: \${pred[0]:,.0f}")</code></div>
+
+# Model parameters
+print(f"Slope: \${model.coef_[0]:.2f} per sq ft")
+print(f"Intercept: \${model.intercept_:,.2f}")
+
+# Evaluate
+y_pred = model.predict(X)
+r2 = r2_score(y, y_pred)
+print(f"R² Score: {r2:.4f}")</code></div>
+
+                    <h3>Model Evaluation Metrics:</h3>
+                    <div class="code-block"><code>from sklearn.metrics import accuracy_score, precision_score
+from sklearn.metrics import recall_score, f1_score
+
+# Classification metrics
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred)
+
+print(f"Accuracy: {accuracy:.2f}")
+print(f"Precision: {precision:.2f}")
+print(f"Recall: {recall:.2f}")
+print(f"F1 Score: {f1:.2f}")</code></div>`,
+                    hasCode: false,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What's the standard test-train split?",
+                                options: ["50-50", "60-40", "70-30", "80-20"],
+                                correct: 3,
+                                explanation: "The standard split is 80% for training, 20% for testing."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 6,
+            name: "Module 6: File Handling & APIs",
+            lessons: [
+                {
+                    id: "6.1",
+                    title: "Working with Files and Data",
+                    duration: "18 min",
+                    content: `<h2>File Handling and Data Input/Output</h2>
+
+                    <h3>Reading/Writing CSV Files:</h3>
+                    <div class="code-block"><code>import pandas as pd
+
+# Write DataFrame to CSV
+df.to_csv('data.csv', index=False)
+
+# Read CSV
+df = pd.read_csv('data.csv')
+
+# Read specific columns
+df = pd.read_csv('data.csv', usecols=['Name', 'Age'])
+
+# Handle missing values
+df = pd.read_csv('data.csv', na_values=['NA', 'null'])</code></div>
+
+                    <h3>Working with APIs:</h3>
+                    <div class="code-block"><code>import requests
+import pandas as pd
+
+# Fetch data from API
+response = requests.get('https://api.example.com/data')
+data = response.json()
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+
+# Save to CSV
+df.to_csv('api_data.csv', index=False)</code></div>`,
+                    hasCode: false
+                }
+            ]
+        },
+        {
+            id: 7,
+            name: "Module 7: Data Preprocessing",
+            lessons: [
+                {
+                    id: "7.1",
+                    title: "Preparing Data for ML",
+                    duration: "20 min",
+                    content: `<h2>Data Preprocessing for Machine Learning</h2>
+                    <p>Clean data is crucial for model success.</p>
+
+                    <h3>Preprocessing Techniques:</h3>
+                    <div class="code-block"><code>from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.impute import SimpleImputer
+
+# Handle missing values
+imputer = SimpleImputer(strategy='mean')
+X_imputed = imputer.fit_transform(X)
+
+# Encode categorical variables
+le = LabelEncoder()
+y_encoded = le.fit_transform(y)
+
+# Feature scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)</code></div>
+
+                    <h3>Why Preprocessing?</h3>
+                    <ul>
+                        <li>Removes missing values and outliers</li>
+                        <li>Scales features to same range</li>
+                        <li>Encodes categorical data</li>
+                        <li>Improves model performance</li>
+                    </ul>`,
+                    hasCode: false
+                }
+            ]
+        },
+        {
+            id: 8,
+            name: "Module 8: Complete ML Pipeline",
+            lessons: [
+                {
+                    id: "8.1",
+                    title: "End-to-End ML Project",
+                    duration: "30 min",
+                    content: `<h2>Building a Complete ML Pipeline</h2>
+                    <p>Let's build a complete machine learning project from start to finish.</p>
+
+                    <h3>Complete Pipeline Steps:</h3>
+                    <div class="code-block"><code>import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# 1. Load and prepare data
+data = {
+    'Age': [25, 35, 45, 30, 50],
+    'Income': [50000, 60000, 75000, 55000, 80000],
+    'Purchased': [0, 1, 1, 0, 1]
+}
+df = pd.DataFrame(data)
+X = df[['Age', 'Income']]
+y = df['Purchased']
+
+# 2. Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# 3. Feature scaling
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# 4. Train model
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train_scaled, y_train)
+
+# 5. Predict
+y_pred = model.predict(X_test_scaled)
+
+# 6. Evaluate
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Accuracy: {accuracy * 100:.2f}%")
+
+# 7. Feature importance
+print("Feature Importance:")
+for feature, imp in zip(X.columns, model.feature_importances_):
+    print(f"{feature}: {imp:.2f}")</code></div>`,
+                    hasCode: true,
+                    starterCode: `import pandas as pd
+import numpy as np
+
+# Create sample data
+data = {
+    'Hours': [2, 4, 6, 8, 10],
+    'Score': [50, 60, 75, 85, 95]
+}
+df = pd.DataFrame(data)
+
+print("Data:")
+print(df)
+
+# Calculate correlation
+print(f"\nCorrelation: {df['Hours'].corr(df['Score']):.2f}")
+
+# Linear trend
+print(f"Average score: {df['Score'].mean():.2f}")`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "What is the first step in ML pipeline?",
+                                options: ["Train model", "Load data", "Evaluate", "Deploy"],
+                                correct: 1,
+                                explanation: "The first step is always to load and prepare your data."
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            id: 9,
+            name: "Module 9: Real Project",
+            lessons: [
+                {
+                    id: "9.1",
+                    title: "Student Performance Predictor",
+                    duration: "40 min",
+                    content: `<h2>Final Project: Student Performance Prediction</h2>
+                    <p>Build a machine learning model to predict student grades.</p>
+
+                    <h3>Project Overview:</h3>
+                    <div class="code-block"><code>import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+
+# 1. Generate synthetic data
+np.random.seed(42)
+n_students = 200
+data = {
+    'Study_Hours': np.random.randint(1, 10, n_students),
+    'Previous_Score': np.random.randint(40, 100, n_students),
+    'Sleep_Hours': np.random.randint(4, 10, n_students),
+    'Attendance': np.random.randint(50, 100, n_students)
+}
+
+df = pd.DataFrame(data)
+df['Final_Score'] = (
+    df['Study_Hours'] * 5 +
+    df['Previous_Score'] * 0.3 +
+    df['Sleep_Hours'] * 2 +
+    df['Attendance'] * 0.2 +
+    np.random.randn(n_students) * 5
+).clip(0, 100)
+
+# 2. Prepare data
+X = df[['Study_Hours', 'Previous_Score', 'Sleep_Hours', 'Attendance']]
+y = df['Final_Score']
+
+# 3. Split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 4. Train
+model = RandomForestRegressor(n_estimators=100, random_state=42)
+model.fit(X_train, y_train)
+
+# 5. Evaluate
+y_pred = model.predict(X_test)
+r2 = r2_score(y_test, y_pred)
+print(f"R² Score: {r2:.2f}")
+
+# 6. Feature importance
+importance = pd.DataFrame({
+    'Feature': X.columns,
+    'Importance': model.feature_importances_
+}).sort_values('Importance', ascending=False)
+
+print("\\nFeature Importance:")
+print(importance)
+
+# 7. Predict for new student
+new_student = pd.DataFrame({
+    'Study_Hours': [7],
+    'Previous_Score': [85],
+    'Sleep_Hours': [8],
+    'Attendance': [90]
+})
+prediction = model.predict(new_student)
+print(f"\\nPredicted Final Score: {prediction[0]:.2f}")</code></div>`,
+                    hasCode: false
+                }
+            ]
+        },
+        {
+            id: 10,
+            name: "Module 10: Final Quiz & Wrap-up",
+            lessons: [
+                {
+                    id: "10.1",
+                    title: "Python for AI - Complete!",
+                    duration: "20 min",
+                    content: `<h2>Congratulations on Completing Python for AI!</h2>
+                    <p>You've mastered Python programming with focus on AI and machine learning.</p>
+
+                    <h3>What You've Learned:</h3>
+                    <ul>
+                        <li>✅ Python fundamentals and syntax</li>
+                        <li>✅ NumPy for numerical computing</li>
+                        <li>✅ Pandas for data manipulation</li>
+                        <li>✅ Matplotlib for visualization</li>
+                        <li>✅ Scikit-learn for machine learning</li>
+                        <li>✅ Complete ML pipelines</li>
+                        <li>✅ Real-world projects</li>
+                    </ul>
+
+                    <h3>Your Next Steps:</h3>
+                    <ol>
+                        <li>Practice with real datasets from Kaggle</li>
+                        <li>Build portfolio projects</li>
+                        <li>Explore deep learning (TensorFlow, PyTorch)</li>
+                        <li>Move to Course 4: Machine Learning Advanced</li>
+                    </ol>
+
+                    <h3>Key Takeaways:</h3>
+                    <ul>
+                        <li>🐍 Python is the AI/ML language</li>
+                        <li>🔢 NumPy is the foundation</li>
+                        <li>📊 Pandas makes data work easy</li>
+                        <li>📈 Matplotlib visualizes everything</li>
+                        <li>🤖 Scikit-learn is powerful and simple</li>
+                    </ul>
+
+                    <h3>Resources:</h3>
+                    <ul>
+                        <li>Python.org - Official Python website</li>
+                        <li>Scikit-learn.org - ML documentation</li>
+                        <li>Pandas.pydata.org - Data manipulation</li>
+                        <li>Kaggle.com - Real datasets</li>
+                        <li>GitHub - Code examples</li>
+                    </ul>
+
+                    <div class="key-points">
+                        <h4><i class="fas fa-certificate"></i> Course Complete!</h4>
+                        <ul>
+                            <li>You master Python for AI</li>
+                            <li>Ready for ML projects</li>
+                            <li>Can build real applications</li>
+                            <li>Foundation for deep learning</li>
+                        </ul>
+                    </div>`,
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Which library is for data manipulation?",
+                                options: ["NumPy", "Pandas", "Matplotlib", "Scikit-learn"],
+                                correct: 1,
+                                explanation: "Pandas is the primary library for data manipulation and analysis."
+                            },
+                            {
+                                question: "What's NumPy's speed advantage?",
+                                options: ["2x faster", "10x faster", "50-100x faster", "Same speed"],
+                                correct: 2,
+                                explanation: "NumPy is 50-100x faster than Python lists for numerical operations."
+                            },
+                            {
+                                question: "StandardScaler is used for:",
+                                options: ["Encoding labels", "Feature scaling", "Data splitting", "Model training"],
+                                correct: 1,
+                                explanation: "StandardScaler normalizes features to have mean 0 and std 1."
+                            },
+                            {
+                                question: "What does train_test_split do?",
+                                options: ["Trains model", "Splits data into train/test", "Evaluates model", "Plots data"],
+                                correct: 1,
+                                explanation: "train_test_split divides data into training and testing sets."
+                            },
+                            {
+                                question: "Which is best for ML classification?",
+                                options: ["NumPy", "Pandas", "Matplotlib", "Scikit-learn"],
+                                correct: 3,
+                                explanation: "Scikit-learn provides tools for classification, regression, and clustering."
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+};
+
+// GLOBAL STATE
+let currentModule = 0;
+let currentLesson = 0;
+let completedLessons = [];
+
+// INITIALIZE
+document.addEventListener('DOMContentLoaded', function() {
+    renderModules();
+    loadLesson(0, 0);
+});
+
+// RENDER MODULES
+function renderModules() {
+    const container = document.getElementById('modulesContainer');
+    container.innerHTML = '';
+
+    courseData.modules.forEach((module, mIdx) => {
+        const moduleHTML = `
+            <div class="module-item ${mIdx === 0 ? 'expanded' : ''}">
+                <div class="module-toggle" onclick="toggleModule(${mIdx})">
+                    <span class="module-name">${module.name}</span>
+                    <i class="fas fa-chevron-down module-icon"></i>
+                </div>
+                <div class="lessons-list">
+                    ${module.lessons.map((lesson, lIdx) => `
+                        <div class="lesson-link ${mIdx === currentModule && lIdx === currentLesson ? 'active' : ''}"
+                             onclick="loadLesson(${mIdx}, ${lIdx})">
+                            <i class="fas fa-${completedLessons.includes(`${mIdx}-${lIdx}`) ? 'check-circle' : 'circle'}"></i>
+                            ${lesson.title}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+        container.innerHTML += moduleHTML;
+    });
+
+    updateProgress();
+}
+
+// TOGGLE MODULE
+function toggleModule(idx) {
+    const modules = document.querySelectorAll('.module-item');
+    modules[idx].classList.toggle('expanded');
+}
+
+// LOAD LESSON
+function loadLesson(mIdx, lIdx) {
+    currentModule = mIdx;
+    currentLesson = lIdx;
+
+    const lesson = courseData.modules[mIdx].lessons[lIdx];
+
+    document.getElementById('lessonTitle').textContent = lesson.title;
+    document.getElementById('lessonContent').innerHTML = lesson.content;
+
+    // Code playground
+    if (lesson.hasCode) {
+        document.getElementById('playgroundSection').classList.add('show');
+        document.getElementById('codeEditor').value = lesson.starterCode;
+    } else {
+        document.getElementById('playgroundSection').classList.remove('show');
+    }
+
+    // Quiz
+    if (lesson.quiz) {
+        const quizContainer = document.getElementById('quizContainer');
+        quizContainer.innerHTML = '';
+        lesson.quiz.questions.forEach((q, qIdx) => {
+            const qHTML = `
+                <div class="quiz-question">
+                    <div class="question-text">Q${qIdx + 1}: ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option" onclick="checkAnswer(${oIdx}, ${q.correct}, ${qIdx})">
+                                <div class="option-letter">${String.fromCharCode(65 + oIdx)}</div>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${qIdx}" style="margin-top: 8px; display: none; padding: 8px; border-radius: 6px; font-size: 12px;"></div>
+                </div>
+            `;
+            quizContainer.innerHTML += qHTML;
+        });
+        document.getElementById('quizSection').classList.add('show');
+    } else {
+        document.getElementById('quizSection').classList.remove('show');
+    }
+
+    renderModules();
+}
+
+// RUN CODE
+function runCode() {
+    const code = document.getElementById('codeEditor').value;
+    const output = document.getElementById('codeOutput');
+    output.textContent = 'Running...';
+
+    try {
+        if (typeof Sk === 'undefined') {
+            output.textContent = 'Error: Skulpt not loaded';
+            return;
+        }
+
+        Sk.configure({
+            output: function(text) { output.textContent += text; }
+        });
+
+        output.textContent = '';
+        Sk.misceval.asyncToPromise(function() {
+            return Sk.importMainWithBody("<stdin>", false, code, true);
+        }).then(() => {
+            if (output.textContent === '') output.textContent = '✓ Success';
+        }, err => {
+            output.textContent = `Error: ${err}`;
+        });
+    } catch(err) {
+        output.textContent = `Error: ${err.message}`;
+    }
+}
+
+// CHECK ANSWER
+function checkAnswer(selected, correct, qIdx) {
+    const lesson = courseData.modules[currentModule].lessons[currentLesson];
+    const question = lesson.quiz.questions[qIdx];
+    const feedback = document.getElementById(`feedback-${qIdx}`);
+    const options = document.querySelectorAll(`.quiz-question:nth-of-type(${qIdx + 1}) .option`);
+
+    options.forEach((opt, idx) => {
+        if (idx === correct) opt.classList.add('correct');
+        if (idx === selected && idx !== correct) opt.classList.add('incorrect');
+        opt.style.pointerEvents = 'none';
+    });
+
+    feedback.style.display = 'block';
+    if (selected === correct) {
+        feedback.style.background = 'rgba(0, 255, 65, 0.15)';
+        feedback.style.borderLeft = '3px solid #00FF41';
+        feedback.innerHTML = `<strong style="color: #00FF41;">✓ Correct!</strong> ${question.explanation}`;
+    } else {
+        feedback.style.background = 'rgba(255, 68, 68, 0.15)';
+        feedback.style.borderLeft = '3px solid #FF4444';
+        feedback.innerHTML = `<strong style="color: #FF4444;">✗ Incorrect</strong> ${question.explanation}`;
+    }
+}
+
+// NAVIGATION
+function previousLesson() {
+    if (currentLesson > 0) {
+        loadLesson(currentModule, currentLesson - 1);
+    } else if (currentModule > 0) {
+        const len = courseData.modules[currentModule - 1].lessons.length;
+        loadLesson(currentModule - 1, len - 1);
+    }
+}
+
+function nextLesson() {
+    const len = courseData.modules[currentModule].lessons.length;
+    if (currentLesson < len - 1) {
+        loadLesson(currentModule, currentLesson + 1);
+    } else if (currentModule < courseData.modules.length - 1) {
+        loadLesson(currentModule + 1, 0);
+    }
+}
+
+// MARK COMPLETE
+function markComplete() {
+    const key = `${currentModule}-${currentLesson}`;
+    if (!completedLessons.includes(key)) {
+        completedLessons.push(key);
+        showNotification('✅ Lesson marked complete!');
+        updateProgress();
+        renderModules();
+    }
+}
+
+// BOOKMARK
+function bookmarkLesson() {
+    showNotification('🔖 Bookmarked!');
+}
+
+// UPDATE PROGRESS
+function updateProgress() {
+    const total = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+    const pct = Math.round((completedLessons.length / total) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = pct + '%';
+    document.getElementById('lessonsCount').textContent = `${completedLessons.length}/${total}`;
+}
+
+// NOTIFICATION
+function showNotification(msg) {
+    const toast = document.createElement('div');
+    toast.textContent = msg;
+    toast.style.cssText = `
+        position: fixed; bottom: 30px; right: 30px;
+        background: linear-gradient(135deg, #00C9A7, #00FFD1);
+        color: #000; padding: 12px 20px; border-radius: 6px;
+        font-weight: 700; z-index: 9999;
+        animation: slideUp 0.4s ease;
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+}
+</script>
+
+</body>
+</html>

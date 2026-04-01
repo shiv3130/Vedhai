@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VedhAi - Empowering Future Minds with AI</title>
+    <meta name="description" content="Transform education with VedhAi's cutting-edge AI workshops and training programs for schools and colleges across India.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <!-- Particle Background -->
+    <div class="particle-container" id="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Neural Network Background -->
+    <div class="neural-bg" id="neuralBg"></div>
+
+    <!-- Welcome Popup -->
+    <div class="welcome-popup hidden" id="welcomePopup">
+        <div class="popup-backdrop"></div>
+        <div class="popup-container">
+            <div class="popup-header">
+                <h2>Welcome to VedhAi</h2>
+                <p>Discover our AI Education Programs</p>
+                <button class="popup-close" id="popupClose">&times;</button>
+            </div>
+            <div class="popup-content">
+                <iframe 
+                    src="https://fabulous-strudel-a78d7d.netlify.app/" 
+                    frameborder="0"
+                    title="VedhAi Brochure"
+                    class="brochure-iframe">
+                </iframe>
+            </div>
+            <div class="popup-footer">
+                <label class="popup-checkbox">
+                    <input type="checkbox" id="dontShowAgain">
+                    <span>Don't show this again</span>
+                </label>
+                <button class="btn btn--primary" onclick="document.getElementById('welcomePopup').classList.add('hidden')">
+                    Start Exploring
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-container" id="navigation">
+        <div class="nav-content">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <span class="logo-text">VedhAi</span>
+                </div>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#brochure" class="nav-link" data-page="brochure">Brochure</a>
+                <a href="#about" class="nav-link" data-page="about">About</a>
+                <a href="#services" class="nav-link" data-page="services">Services</a>
+                <a href="#blog" class="nav-link" data-page="blog">Blog</a>
+                <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+                <a href="student-portal.html" style="display: inline-block; padding: 1rem 2rem; background: linear-gradient(135deg, #21809d, #2d9fb0); color: white; text-decoration: none; border-radius: 10px; font-weight: 700;">🎓 Student Portal</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        
+        <!-- HOME PAGE -->
+        <section class="page home-page active" id="home" data-page="home">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="hero-title">
+                            <span class="text-reveal">Shaping Future Minds</span>
+                            <span class="text-reveal">Through</span>
+                            <span class="text-gradient text-reveal">Artificial Intelligence</span>
+                        </h1>
+                        <p class="hero-subtitle text-reveal">
+                            Equip your students with practical AI knowledge through our comprehensive workshops and certification programs
+                        </p>
+                        <div class="hero-cta text-reveal">
+                            <button class="btn btn--primary btn--lg glow-btn" onclick="scrollToSection('contact')">
+                                Start Your AI Journey
+                                <span class="btn-ripple"></span>
+                            </button>
+                            <button class="btn btn--outline btn--lg" onclick="showWelcomePopup()">
+                                View Brochure
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="ai-orb">
+                            <div class="orb-core"></div>
+                            <div class="orb-rings">
+                                <div class="ring ring-1"></div>
+                                <div class="ring ring-2"></div>
+                                <div class="ring ring-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" data-count="1000">0</div>
+                            <div class="stat-label">Students Trained</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-count="50">0</div>
+                            <div class="stat-label">Institutions</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-count="95">0</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-count="100">0</div>
+                            <div class="stat-label">Workshops Conducted</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <div class="container">
+                    <h2 class="section-title">Why Choose VedhAi</h2>
+                    <div class="features-grid">
+                        <div class="feature-card" data-tilt>
+                            <div class="feature-icon">🎓</div>
+                            <h3>Expert Training</h3>
+                            <p>Industry-aligned curriculum designed by AI experts</p>
+                            <div class="feature-glow"></div>
+                        </div>
+                        <div class="feature-card" data-tilt>
+                            <div class="feature-icon">🛠️</div>
+                            <h3>Hands-on Learning</h3>
+                            <p>Latest AI tools and technologies for practical experience</p>
+                            <div class="feature-glow"></div>
+                        </div>
+                        <div class="feature-card" data-tilt>
+                            <div class="feature-icon">🚀</div>
+                            <h3>Future Skills</h3>
+                            <p>Preparing students for the digital future</p>
+                            <div class="feature-glow"></div>
+                        </div>
+                        <div class="feature-card" data-tilt>
+                            <div class="feature-icon">💡</div>
+                            <h3>Innovation</h3>
+                            <p>Cutting-edge teaching methods and technology</p>
+                            <div class="feature-glow"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div class="testimonials-section">
+                <div class="container">
+                    <h2 class="section-title">Success Stories</h2>
+                    <div class="testimonials-carousel">
+                        <div class="testimonial-card active">
+                            <div class="testimonial-content">
+                                <p>"VedhAi's workshops transformed our approach to teaching AI. The practical focus and expert guidance helped our students grasp complex concepts easily."</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <strong>Dr. Rajesh Kumar</strong>
+                                <span>Principal, Delhi Public School</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-content">
+                                <p>"The hands-on training and comprehensive curriculum provided by VedhAi has significantly enhanced our institution's technology education program."</p>
+                            </div>
+                            <div class="testimonial-author">
+                                <strong>Prof. Meera Sharma</strong>
+                                <span>Head of Computer Science, BITS Pilani</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-dots">
+                        <button class="dot active" onclick="showTestimonial(0)"></button>
+                        <button class="dot" onclick="showTestimonial(1)"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BROCHURE PAGE -->
+        <section class="page brochure-page" id="brochure" data-page="brochure">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Interactive Brochure</h1>
+                    <p>Explore our comprehensive AI education programs</p>
+                </div>
+                <div class="brochure-container">
+                    <div class="brochure-controls">
+                        <button class="btn btn--outline" onclick="openBrochureFullscreen()">
+                            📱 Fullscreen View
+                        </button>
+                        <button class="btn btn--outline" onclick="downloadBrochure()">
+                            📥 Download PDF
+                        </button>
+                    </div>
+                    <div class="brochure-wrapper">
+                        <iframe 
+                            src="https://fabulous-strudel-a78d7d.netlify.app/" 
+                            frameborder="0"
+                            title="VedhAi Interactive Brochure"
+                            class="brochure-main-iframe">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT PAGE -->
+        <section class="page about-page" id="about" data-page="about">
+            <div class="container">
+                <div class="page-header">
+                    <h1>About VedhAi</h1>
+                    <p>Pioneering the future of AI education in India</p>
+                </div>
+                
+                <!-- Mission & Vision -->
+                <div class="mission-vision-grid">
+                    <div class="mission-card glass-card" data-tilt>
+                        <div class="card-icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>To democratize AI education across India by providing world-class training programs that bridge the gap between theoretical knowledge and practical application.</p>
+                    </div>
+                    <div class="vision-card glass-card" data-tilt>
+                        <div class="card-icon">🌟</div>
+                        <h3>Our Vision</h3>
+                        <p>To become India's leading AI education platform, empowering millions of students with future-ready skills.</p>
+                    </div>
+                </div>
+
+                <!-- Founder Section -->
+                <div class="founder-section">
+                    <div class="founder-content">
+                        <div class="founder-image-container">
+                            <div class="founder-image-wrapper">
+                                <div class="founder-placeholder">
+                                    <span>Shiva Gogireddy</span>
+                                    <small>Founder & Chief AI Trainer</small>
+                                </div>
+                                <div class="founder-glow"></div>
+                            </div>
+                        </div>
+                        <div class="founder-info">
+                            <h3>Meet the Founder</h3>
+                            <h4>Shiva Gogireddy</h4>
+                            <p class="founder-title">Founder & Chief AI Trainer</p>
+                            <p class="founder-credentials">MSc in AI & ML (UK)</p>
+                            <blockquote class="founder-quote">
+                                "Making AI education accessible, practical, and transformative for every Indian student"
+                            </blockquote>
+                            <div class="founder-achievements">
+                                <div class="achievement">
+                                    <span class="achievement-icon">🎓</span>
+                                    <span>MSc Artificial Intelligence & Machine Learning - United Kingdom</span>
+                                </div>
+                                <div class="achievement">
+                                    <span class="achievement-icon">🚀</span>
+                                    <span>Co-founder, Prevenday Ltd (UK Healthcare AI Startup)</span>
+                                </div>
+                                <div class="achievement">
+                                    <span class="achievement-icon">📚</span>
+                                    <span>Published AI Researcher in Advanced Machine Learning</span>
+                                </div>
+                                <div class="achievement">
+                                    <span class="achievement-icon">🌍</span>
+                                    <span>Global perspective with deep understanding of Indian education</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Values Section -->
+                <div class="values-section">
+                    <h3 class="section-title">Our Values</h3>
+                    <div class="values-grid">
+                        <div class="value-card glass-card" data-tilt>
+                            <div class="value-icon">💡</div>
+                            <h4>Innovation</h4>
+                            <p>Constantly evolving our methods to stay ahead of the curve</p>
+                        </div>
+                        <div class="value-card glass-card" data-tilt>
+                            <div class="value-icon">⭐</div>
+                            <h4>Excellence</h4>
+                            <p>Delivering the highest quality education and training</p>
+                        </div>
+                        <div class="value-card glass-card" data-tilt>
+                            <div class="value-icon">🌐</div>
+                            <h4>Accessibility</h4>
+                            <p>Making AI education available to all students across India</p>
+                        </div>
+                        <div class="value-card glass-card" data-tilt>
+                            <div class="value-icon">🎯</div>
+                            <h4>Impact</h4>
+                            <p>Creating meaningful change in educational outcomes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES PAGE -->
+        <section class="page services-page" id="services" data-page="services">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Our Services</h1>
+                    <p>Comprehensive AI education programs tailored for different learning levels</p>
+                </div>
+
+                <!-- Early Bird Banner -->
+                <div class="early-bird-banner">
+                    <div class="banner-content">
+                        <div class="banner-icon">🎯</div>
+                        <div class="banner-text">
+                            <h3>EARLY BIRD SPECIAL</h3>
+                            <p>50% OFF ALL PROGRAMS - LIMITED TIME</p>
+                        </div>
+                        <div class="banner-badge">SAVE BIG!</div>
+                    </div>
+                </div>
+
+                <!-- School Programs -->
+                <div class="program-category">
+                    <h3 class="category-title">School Programs</h3>
+                    <p class="category-description">Comprehensive AI education for K-12 students</p>
+                    <div class="programs-grid">
+                        <div class="program-card glass-card" data-tilt>
+                            <div class="discount-badge">50% OFF</div>
+                            <div class="program-header">
+                                <h4>1-Day AI Discovery</h4>
+                                <div class="program-duration">1 Day</div>
+                            </div>
+                            <div class="program-pricing">
+                                <span class="original-price">₹1,200-₹1,800</span>
+                                <span class="discounted-price">₹600-₹900</span>
+                            </div>
+                            <p class="program-description">Perfect introduction to AI tools and creative applications</p>
+                            <div class="program-details">
+                                <span class="detail-item">25-30 Students</span>
+                                <span class="detail-item">Beginner Level</span>
+                            </div>
+                            <button class="btn btn--primary btn--full-width program-btn">
+                                Book Now
+                                <span class="btn-ripple"></span>
+                            </button>
+                        </div>
+
+                        <div class="program-card glass-card" data-tilt>
+                            <div class="discount-badge">50% OFF</div>
+                            <div class="program-header">
+                                <h4>2-Day Innovation Camp</h4>
+                                <div class="program-duration">2 Days</div>
+                            </div>
+                            <div class="program-pricing">
+                                <span class="original-price">₹2,200-₹3,200</span>
+                                <span class="discounted-price">₹1,100-₹1,600</span>
+                            </div>
+                            <p class="program-description">Comprehensive skill development with team projects</p>
+                            <div class="program-details">
+                                <span class="detail-item">25-30 Students</span>
+                                <span class="detail-item">Intermediate</span>
+                            </div>
+                            <button class="btn btn--primary btn--full-width program-btn">
+                                Book Now
+                                <span class="btn-ripple"></span>
+                            </button>
+                        </div>
+
+                        <div class="program-card glass-card featured-program" data-tilt>
+                            <div class="discount-badge">50% OFF</div>
+                            <div class="featured-label">Most Popular</div>
+                            <div class="program-header">
+                                <h4>3-Day Leadership Academy</h4>
+                                <div class="program-duration">3 Days</div>
+                            </div>
+                            <div class="program-pricing">
+                                <span class="original-price">₹3,800-₹4,800</span>
+                                <span class="discounted-price">₹1,900-₹2,400</span>
+                            </div>
+                            <p class="program-description">Advanced program for future AI ambassadors</p>
+                            <div class="program-details">
+                                <span class="detail-item">20-25 Students</span>
+                                <span class="detail-item">Advanced</span>
+                            </div>
+                            <button class="btn btn--primary btn--full-width program-btn">
+                                Book Now
+                                <span class="btn-ripple"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Programs -->
+                <div class="program-category">
+                    <h3 class="category-title">College Programs</h3>
+                    <p class="category-description">Advanced AI training for higher education</p>
+                    <div class="programs-grid">
+                        <div class="program-card glass-card" data-tilt>
+                            <div class="discount-badge">50% OFF</div>
+                            <div class="program-header">
+                                <h4>Professional Readiness</h4>
+                                <div class="program-duration">1 Day</div>
+                            </div>
+                            <div class="program-pricing">
+                                <span class="original-price">₹1,800-₹2,500</span>
+                                <span class="discounted-price">₹900-₹1,250</span>
+                            </div>
+                            <p class="program-description">Career-focused AI integration for job market success</p>
+                            <div class="program-details">
+                                <span class="detail-item">30-40 Students</span>
+                                <span class="detail-item">Professional</span>
+                            </div>
+                            <button class="btn btn--primary btn--full-width program-btn">
+                                Book Now
+                                <span class="btn-ripple"></span>
+                            </button>
+                        </div>
+
+                        <div class="program-card glass-card" data-tilt>
+                            <div class="discount-badge">50% OFF</div>
+                            <div class="program-header">
+                                <h4>Professional Mastery</h4>
+                                <div class="program-duration">2 Days</div>
+                            </div>
+                            <div class="program-pricing">
+                                <span class="original-price">₹3,600-₹4,500</span>
+                                <span class="discounted-price">₹1,800-₹2,250</span>
+                            </div>
+                            <p class="program-description">Advanced skills with capstone projects and networking</p>
+                            <div class="program-details">
+                                <span class="detail-item">25-30 Students</span>
+                                <span class="detail-item">Advanced</span>
+                            </div>
+                            <button class="btn btn--primary btn--full-width program-btn">
+                                Book Now
+                                <span class="btn-ripple"></span>
+                            </button>
+                        </div>
+
+                        <div class="program-card glass-card" data-tilt>
+                            <div class="discount-badge">50% OFF</div>
+                            <div class="program-header">
+                                <h4>Innovation Leadership</h4>
+                                <div class="program-duration">3 Days</div>
+                            </div>
+                            <div class="program-pricing">
+                                <span class="original-price">₹5,200-₹6,500</span>
+                                <span class="discounted-price">₹2,600-₹3,250</span>
+                            </div>
+                            <p class="program-description">Entrepreneurship focus with startup mentorship</p>
+                            <div class="program-details">
+                                <span class="detail-item">20-25 Students</span>
+                                <span class="detail-item">Expert</span>
+                            </div>
+                            <button class="btn btn--primary btn--full-width program-btn">
+                                Book Now
+                                <span class="btn-ripple"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG PAGE -->
+        <section class="page blog-page" id="blog" data-page="blog">
+            <div class="container">
+                <div class="page-header">
+                    <h1>AI Education Blog</h1>
+                    <p>Insights, trends, and best practices in AI education</p>
+                </div>
+
+                <!-- Blog Filter -->
+                <div class="blog-filters">
+                    <button class="filter-btn active" data-filter="all">All Posts</button>
+                    <button class="filter-btn" data-filter="ai-education">AI Education</button>
+                    <button class="filter-btn" data-filter="career-guidance">Career Guidance</button>
+                    <button class="filter-btn" data-filter="teaching-methods">Teaching Methods</button>
+                </div>
+
+                <!-- Blog Grid -->
+                <div class="blog-grid">
+                    <article class="blog-card glass-card" data-category="ai-education" data-tilt>
+                        <div class="blog-image">
+                            <div class="blog-placeholder">
+                                <span class="blog-icon">🤖</span>
+                            </div>
+                            <div class="blog-category">AI Education</div>
+                        </div>
+                        <div class="blog-content">
+                            <h3>The Future of AI in Education</h3>
+                            <p>Exploring how artificial intelligence is transforming the educational landscape and what it means for students and educators...</p>
+                            <div class="blog-meta">
+                                <span class="read-time">5 min read</span>
+                                <span class="blog-date">Sep 20, 2024</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="blog-card glass-card" data-category="career-guidance" data-tilt>
+                        <div class="blog-image">
+                            <div class="blog-placeholder">
+                                <span class="blog-icon">💼</span>
+                            </div>
+                            <div class="blog-category">Career Guidance</div>
+                        </div>
+                        <div class="blog-content">
+                            <h3>Preparing Students for the AI Revolution</h3>
+                            <p>Essential skills students need to succeed in an AI-driven world and how educational institutions can prepare them...</p>
+                            <div class="blog-meta">
+                                <span class="read-time">4 min read</span>
+                                <span class="blog-date">Sep 18, 2024</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="blog-card glass-card" data-category="teaching-methods" data-tilt>
+                        <div class="blog-image">
+                            <div class="blog-placeholder">
+                                <span class="blog-icon">🎓</span>
+                            </div>
+                            <div class="blog-category">Teaching Methods</div>
+                        </div>
+                        <div class="blog-content">
+                            <h3>Hands-on AI Learning: Best Practices</h3>
+                            <p>Effective methods for teaching AI concepts through practical experience and real-world applications...</p>
+                            <div class="blog-meta">
+                                <span class="read-time">6 min read</span>
+                                <span class="blog-date">Sep 15, 2024</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- More blog posts would be added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section class="page contact-page" id="contact" data-page="contact">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Get in Touch</h1>
+                    <p>Ready to transform your students' future with AI? Contact us today!</p>
+                </div>
+
+                <div class="contact-content">
+                    <!-- Contact Form -->
+                    <div class="contact-form-section">
+                        <div class="contact-form-container glass-card">
+                            <h3>Send us a Message</h3>
+                            <form class="contact-form" id="contactForm">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                    <div class="form-line"></div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                    <div class="form-line"></div>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" class="form-control" placeholder="Phone Number" required>
+                                    <div class="form-line"></div>
+                                </div>
+                                <div class="form-group">
+                                    <select class="form-control" required>
+                                        <option value="">Select Institution Type</option>
+                                        <option value="school">School</option>
+                                        <option value="college">College</option>
+                                        <option value="university">University</option>
+                                        <option value="coaching">Coaching Institute</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <div class="form-line"></div>
+                                </div>
+                                <div class="form-group">
+                                    <textarea class="form-control" placeholder="Tell us about your requirements" rows="5" required></textarea>
+                                    <div class="form-line"></div>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">
+                                    Send Message
+                                    <span class="btn-ripple"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="contact-info-section">
+                        <div class="contact-cards">
+                            <div class="contact-info-card glass-card" data-tilt>
+                                <div class="contact-icon">📞</div>
+                                <h4>Call Us</h4>
+                                <p>+91 8977734658</p>
+                                <button class="contact-btn" onclick="window.open('tel:+918977734658')">Call Now</button>
+                            </div>
+                            
+                            <div class="contact-info-card glass-card" data-tilt>
+                                <div class="contact-icon">✉️</div>
+                                <h4>Email Us</h4>
+                                <p>contact.vedhai@gmail.com</p>
+                                <button class="contact-btn" onclick="window.open('mailto:contact.vedhai@gmail.com')">Send Email</button>
+                            </div>
+                            
+                            <div class="contact-info-card glass-card" data-tilt>
+                                <div class="contact-icon">🌐</div>
+                                <h4>Visit Website</h4>
+                                <p>www.vedhai.in</p>
+                                <button class="contact-btn" onclick="window.open('https://www.vedhai.in', '_blank')">Visit Site</button>
+                            </div>
+                            
+                            <div class="contact-info-card glass-card" data-tilt>
+                                <div class="contact-icon">📍</div>
+                                <h4>Service Areas</h4>
+                                <p>AP & Telangana</p>
+                                <button class="contact-btn" onclick="showServiceAreas()">View Areas</button>
+                            </div>
+                        </div>
+
+                        <!-- Social Media -->
+                        <div class="social-section">
+                            <h4>Follow Us</h4>
+                            <div class="social-links">
+                                <a href="https://linkedin.com/company/vedhai" target="_blank" class="social-link linkedin" aria-label="LinkedIn">
+                                    <span>in</span>
+                                </a>
+                                <a href="https://instagram.com/vedhai_official" target="_blank" class="social-link instagram" aria-label="Instagram">
+                                    <span>📷</span>
+                                </a>
+                                <a href="https://youtube.com/@VedhAI" target="_blank" class="social-link youtube" aria-label="YouTube">
+                                    <span>📺</span>
+                                </a>
+                                <a href="https://twitter.com/vedhai_ai" target="_blank" class="social-link twitter" aria-label="Twitter">
+                                    <span>🐦</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <span>↑</span>
+    </button>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="loader-core"></div>
+            <div class="loader-text">VedhAi</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

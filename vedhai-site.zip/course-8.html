@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course 8: Advanced AI Technologies 2025 - VedhAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-color: #00C9A7;
+            --secondary-color: #00FFD1;
+            --bg-dark: #0D1117;
+            --bg-darker: #0A0E17;
+            --bg-card: #161B22;
+            --text-light: #C9D1D9;
+            --text-muted: #8B949E;
+            --border-color: rgba(0, 201, 167, 0.2);
+            --code-bg: #1C2128;
+            --success: #3FB950;
+            --warning: #D29922;
+            --error: #F85149;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .course-header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #1A1F2E 100%);
+            padding: 20px 30px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section img {
+            width: 90px;
+            height: auto;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .logo-section span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00C9A7, #00FFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.4s ease;
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        .logo-section:hover span {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.7));
+            }
+            100% {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+        }
+
+        .course-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-display, 'Space Grotesk', sans-serif);
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient-primary, linear-gradient(135deg, #00C9A7, #00FFFF));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .course-title:hover {
+            transform: translateX(-50%) scale(1.05);
+            filter: drop-shadow(0 0 10px #00FFFF);
+        }
+
+        .header-right {
+            margin-left: auto;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 12px #00FFFF;
+        }
+
+        @keyframes glowPulse {
+            from { filter: drop-shadow(0 0 4px #00FFFF); }
+            to { filter: drop-shadow(0 0 18px #00FFFF); }
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+        .sidebar {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            position: sticky;
+            top: 120px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        .sidebar::-webkit-scrollbar { width: 8px; }
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .progress-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .progress-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+        .progress-text { font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; }
+        .modules-container { display: flex; flex-direction: column; gap: 15px; }
+        .module-item {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            transition: all 0.3s ease;
+        }
+        .module-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .module-toggle:hover {
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+        .module-name { font-size: 14px; font-weight: 600; color: var(--text-light); }
+        .module-icon { color: var(--primary-color); transition: transform 0.3s ease; }
+        .module-item.expanded .module-icon { transform: rotate(180deg); }
+        .lessons-list {
+            margin-top: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .module-item.expanded .lessons-list { display: flex; }
+        .lesson-link {
+            padding: 10px 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .lesson-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+        .lesson-link.active {
+            background: rgba(0, 201, 167, 0.15);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 3px solid var(--primary-color);
+        }
+        .lesson-link i { font-size: 12px; }
+        .content-area {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.95) 0%, rgba(13, 17, 23, 0.95) 100%);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+        .content-area::-webkit-scrollbar { width: 10px; }
+        .content-area::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .lesson-title { font-size: 36px; color: var(--text-light); margin: 0; font-weight: 700; }
+        .nav-buttons { display: flex; gap: 15px; }
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-btn:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 201, 167, 0.3);
+        }
+        .lesson-content { font-size: 16px; line-height: 1.9; color: var(--text-light); }
+        .lesson-content h2 { font-size: 32px; color: var(--primary-color); margin: 40px 0 20px 0; font-weight: 700; }
+        .lesson-content h3 { font-size: 24px; color: var(--secondary-color); margin: 30px 0 15px 0; font-weight: 600; }
+        .lesson-content h4 { font-size: 18px; color: var(--text-light); margin: 20px 0 10px 0; font-weight: 600; }
+        .lesson-content p { margin-bottom: 16px; text-align: justify; }
+        .lesson-content ul, .lesson-content ol { margin-left: 30px; margin-bottom: 16px; }
+        .lesson-content li { margin-bottom: 10px; }
+        .lesson-content strong { color: var(--primary-color); font-weight: 700; }
+        .key-points {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.15) 0%, rgba(0, 255, 209, 0.08) 100%);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        .key-points h4 { color: var(--primary-color); margin-bottom: 15px; font-size: 18px; font-weight: 700; }
+        .key-points ul { list-style: none; margin-left: 0; }
+        .key-points li { margin-bottom: 10px; padding-left: 30px; position: relative; }
+        .key-points li:before { content: "✓"; position: absolute; left: 0; color: var(--primary-color); font-weight: bold; font-size: 18px; }
+        .code-block {
+            background: var(--code-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        .code-block code { font-family: 'Courier New', Consolas, monospace; font-size: 14px; color: #00FF41; line-height: 1.8; white-space: pre-wrap; }
+        .code-block::-webkit-scrollbar { height: 8px; }
+        .code-block::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        .code-block::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 4px; }
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(0, 201, 167, 0.1) 0%, rgba(0, 255, 209, 0.05) 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 35px 0;
+            display: none;
+        }
+        .quiz-section.show { display: block; }
+        .quiz-title { font-size: 20px; font-weight: 700; color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .quiz-question { margin-bottom: 25px; }
+        .question-text { font-size: 16px; font-weight: 600; color: var(--text-light); margin-bottom: 15px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .option {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 201, 167, 0.1);
+            transform: translateX(5px);
+        }
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--success);
+        }
+        .option.incorrect {
+            border-color: var(--error);
+            background: rgba(248, 81, 73, 0.15);
+            color: var(--error);
+        }
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 201, 167, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        .action-buttons { display: flex; gap: 15px; margin-top: 40px; padding-top: 30px; border-top: 2px solid var(--border-color); }
+        .btn-action {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-complete {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+        }
+        .btn-complete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 201, 167, 0.4);
+        }
+        .btn-bookmark {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-bookmark:hover {
+            background: rgba(0, 201, 167, 0.2);
+            transform: translateY(-3px);
+        }
+        .welcome-box { text-align: center; padding: 80px 40px; }
+        .welcome-icon {
+            font-size: 64px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .welcome-title { font-size: 32px; color: var(--text-light); margin: 20px 0 15px 0; font-weight: 700; }
+        .welcome-subtitle { font-size: 18px; color: var(--text-muted); margin-bottom: 25px; }
+        .welcome-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .stat-card {
+            background: rgba(0, 201, 167, 0.1);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary-color); }
+        .stat-number { font-size: 36px; font-weight: 700; color: var(--primary-color); margin-bottom: 5px; }
+        .stat-label { font-size: 14px; color: var(--text-muted); }
+        @media (max-width: 1024px) {
+            .main-container { grid-template-columns: 1fr; }
+            .sidebar { position: static; max-height: none; }
+            .lesson-title { font-size: 26px; }
+        }
+        @media (max-width: 768px) {
+            .course-header { flex-direction: column; gap: 15px; padding: 20px; }
+            .main-container { padding: 20px 15px; }
+            .content-area { padding: 25px; }
+            .lesson-title { font-size: 22px; }
+            .nav-buttons { flex-direction: column; width: 100%; }
+            .nav-btn { width: 100%; }
+            .action-buttons { flex-direction: column; }
+            .welcome-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="course-header">
+    <div class="header-left">
+        <div class="logo-section">
+            <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+            <span>VedhAI</span>
+        </div>
+    </div>
+    <div class="course-title">Advanced AI Technologies 2025</div>
+    <div class="header-right">
+       <a href="student-portal.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+      </a>
+    </div>
+</div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="progress-section">
+                <div class="progress-title">Your Progress</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressPercent">0%</span>
+                    <span id="progressCount">0/58</span>
+                </div>
+            </div>
+            <div class="modules-container" id="modulesContainer"></div>
+        </aside>
+
+        <div class="content-area">
+            <div class="content-header">
+                <h2 class="lesson-title" id="lessonTitle">Welcome to Advanced AI 2025</h2>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="previousLesson()">
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="nav-btn" onclick="nextLesson()">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="lesson-content" id="lessonContent">
+                <div class="welcome-box">
+                    <div class="welcome-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="welcome-title">Master Cutting-Edge AI Technologies</h3>
+                    <p class="welcome-subtitle">58 Lessons | 10 Modules | 14 Hours | Bleeding Edge</p>
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">58+</div>
+                            <div class="stat-label">Advanced Lessons</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">GPT-5</div>
+                            <div class="stat-label">Latest Model</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Career Paths</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2030</div>
+                            <div class="stat-label">Future Vision</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 40px; color: var(--primary-color); font-weight: 600; font-size: 18px;">
+                        <i class="fas fa-check-circle"></i> All Data from PDF | October 2025 Latest
+                    </p>
+                </div>
+            </div>
+            <div class="quiz-section" id="quizSection">
+                <div class="quiz-title">
+                    <i class="fas fa-question-circle"></i> Quiz Time!
+                </div>
+                <div id="quizContent"></div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-action btn-complete" onclick="markComplete()">
+                    <i class="fas fa-check-circle"></i> Mark as Complete
+                </button>
+                <button class="btn-action btn-bookmark" onclick="bookmarkLesson()">
+                    <i class="far fa-bookmark"></i> Bookmark This Lesson
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const courseData = {
+            modules: [
+                {
+                    name: "Module 1: AI Landscape October 2025",
+                    lessons: [
+                        {
+                            title: "1.1 Major Breakthroughs 2025",
+                            content: `<h2>October 2025 AI Revolution</h2><h3>Top 5 Latest Models</h3><div class="key-points"><h4>AI Models Released in 2025</h4><ul><li><strong>OpenAI Sora 2:</strong> Cinema-quality 60-second videos, integrated audio generation</li><li><strong>GPT-5:</strong> Smartest AI chatbot (26.5% on Humanity's Last Exam)</li><li><strong>Google Veo 3.1:</strong> Improved narrative control in video</li><li><strong>Claude 4.5:</strong> Longest context (500K tokens = 300-page book)</li><li><strong>Gemini 2.5 Pro:</strong> 1M tokens multimodal (text, image, video, audio)</li></ul></div><h3>Model Comparison October 2025</h3><div class="code-block"><code>Model              | Company    | Strength           | Context  | Cost
+GPT-5              | OpenAI     | Overall best       | 200K     | $20/mo
+Claude 4.5         | Anthropic  | Long documents     | 500K     | $20/mo
+Gemini 2.5 Pro     | Google     | Multimodal         | 1M       | $20/mo
+Grok 4             | xAI        | Real-time data     | 100K     | $16/mo
+Llama 4            | Meta       | Open-source        | 128K     | FREE</code></div><h3>Understanding Context Length</h3><ul><li><strong>1K tokens ≈ 750 words</strong></li><li><strong>200K tokens ≈ 150,000 words (≈ 300-page book)</strong></li><li><strong>1M tokens ≈ 750,000 words (≈ 1,500-page book)</strong></li></ul>`,
+                            quiz: { questions: [{ question: "Which model has longest context?", options: ["GPT-5", "Claude 4.5", "Gemini 2.5", "Grok 4"], correct: 2 }] }
+                        },
+                        {
+                            title: "1.2 Industry Trends 2025",
+                            content: `<h2>Five Major Industry Trends</h2><h3>1. Shift to Practical Integration</h3><ul><li>AI moving from demos to production</li><li>Every app adding AI features</li><li>"AI-first" company design</li></ul><h3>2. Multimodal Dominance</h3><ul><li>Single models handling text, image, video, audio</li><li>End of single-purpose models</li><li>More human-like understanding</li></ul><h3>3. Open-Source Momentum</h3><ul><li>Meta's Llama 4 competitive with closed models</li><li>Fine-tuning specialized models</li><li>Decentralized AI infrastructure</li></ul><h3>4. AI Agents Era</h3><ul><li>Autonomous task completion</li><li>Multi-step reasoning</li><li>Tool usage (browsing, coding, API calls)</li></ul><h3>5. Voice-First Interfaces</h3><ul><li>Moving beyond text chat</li><li>Real-time voice conversations</li><li>Emotion detection</li></ul>`,
+                            quiz: { questions: [{ question: "What's the main trend?", options: ["Basic AI", "Practical Integration", "Chatbots only", "Videos only"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 2: Multimodal AI",
+                    lessons: [
+                        {
+                            title: "2.1 Understanding Multimodal Models",
+                            content: `<h2>What is Multimodal AI?</h2><h3>Definition</h3><p><strong>AI that processes multiple types of input (text, images, video, audio) simultaneously.</strong></p><h3>Old Way (Single-Modal)</h3><div class="code-block"><code>You: [Upload image separately]
+You: "What's in this image?"
+AI: [Analyzes image]
+Result: Limited understanding</code></div><h3>New Way (Multimodal)</h3><div class="code-block"><code>You: [Upload image] "Write a dramatic story about what's 
+happening in this image, narrate in movie trailer voice"
+AI: [Understands image + generates story + creates voice]
+Result: Complete multimedia output!</code></div><h3>Leading Multimodal Models</h3><h4>1. GPT-5 (OpenAI)</h4><ul><li>Vision: Understands images and diagrams</li><li>Text Generation: Best-in-class writing</li><li>Code: Multi-language programming</li><li>Data Analysis: Processes spreadsheets, charts</li></ul><h4>2. Gemini 2.5 Pro (Google)</h4><ul><li>1M token context - Entire textbooks</li><li>Video understanding - Analyzes 60-min videos</li><li>Audio processing - Transcribe + analyze</li><li>Real-time reasoning</li></ul><h4>3. Claude 4.5 (Anthropic)</h4><ul><li>500K token context - Massive documents</li><li>Image analysis: Technical diagrams, charts</li><li>Thoughtful reasoning: Best for complex analysis</li></ul>`,
+                            quiz: { questions: [{ question: "Multimodal AI processes?", options: ["Only text", "Only images", "Multiple types simultaneously", "Only audio"], correct: 2 }] }
+                        },
+                        {
+                            title: "2.2 Practical Multimodal Applications",
+                            content: `<h2>Real-World Use Cases</h2><h3>Use Case 1: Education</h3><h4>Traditional (Hours of work):</h4><ul><li>1. Read textbook</li><li>2. Look at diagrams separately</li><li>3. Search for explanations</li><li>4. Take notes manually</li></ul><h4>With Multimodal AI (Minutes):</h4><div class="code-block"><code>Upload: [Textbook chapter PDF + diagram images]
+Prompt: "Explain this chapter in simple terms, 
+create flashcards from diagrams, generate quiz 
+questions with visual aids"
+Result: Comprehensive study materials instantly!</code></div><h3>Use Case 2: Business Analysis</h3><div class="code-block"><code>Input:
+- Financial spreadsheet
+- Sales charts
+- Customer feedback transcript
+
+Prompt: "Analyze all documents, identify trends, 
+create executive summary with key insights, 
+suggest 3 action items with data-backed rationale"
+
+Output: Complete analysis in 5 minutes vs 5 hours!</code></div><h3>Use Case 3: Video Editing</h3><div class="code-block"><code>Workflow:
+1. Upload raw video footage
+   → AI identifies key moments, suggests cuts
+2. Upload script + storyboard sketches
+   → AI generates narration, suggests B-roll
+3. Upload rough edit
+   → AI suggests pacing improvements, color grading</code></div>`,
+                            quiz: { questions: [{ question: "Multimodal best for?", options: ["Text only", "Complex analysis", "Simple tasks", "Gaming"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 3: AI Agents & Autonomous Systems",
+                    lessons: [
+                        {
+                            title: "3.1 What are AI Agents?",
+                            content: `<h2>AI Agents Explained</h2><h3>Definition</h3><p><strong>AI systems that can independently perform multi-step tasks, use tools, and make decisions to achieve goals.</strong></p><h3>Traditional AI vs AI Agents</h3><h4>Traditional AI (Chatbot)</h4><div class="code-block"><code>You: "Book me a flight to Tokyo"
+AI: "I can help you search. Please visit [airline website]"
+(AI doesn't actually book anything)</code></div><h4>AI Agent</h4><div class="code-block"><code>You: "Book me a flight to Tokyo next month under $800"
+Agent:
+1. Searches multiple airlines
+2. Compares prices
+3. Checks your calendar for dates
+4. Books best option
+5. Adds to calendar
+6. Emails confirmation
+Result: "Done! Booked $749 flight on Nov 15"</code></div><h3>Current AI Agent Platforms</h3><h4>1. OpenAI "Tasks" Feature</h4><ul><li>Schedule recurring tasks</li><li>Cross-app automation</li><li>Real-world actions</li><li>Examples: "Every Monday summarize emails", "Weekly AI news summary"</li></ul><h4>2. AutoGPT (Open Source)</h4><ul><li>Breaks down complex goals</li><li>Uses tools autonomously</li><li>Learns from failures</li><li>Access: github.com/Significant-Gravitas/AutoGPT</li></ul><h4>3. AgentGPT (Web-Based)</h4><ul><li>FREE basic tier</li><li>How it works: Goal → Plan → Execute → Results</li><li>Access: agentgpt.reworkd.ai</li></ul><h4>4. Microsoft Copilot Studio</h4><ul><li>Build custom agents</li><li>Integrate with Office 365</li><li>Automate workflows</li></ul>`,
+                            quiz: { questions: [{ question: "AI agent can?", options: ["Chat only", "Complete multi-step tasks", "Generate text", "Browse internet"], correct: 1 }] }
+                        },
+                        {
+                            title: "3.2 Building Your Own Agent",
+                            content: `<h2>Hands-On: Simple AI Agent</h2><h3>Example: Personal Digital Life Manager</h3><div class="code-block"><code>import openai
+import gmail
+import calendar
+
+def daily_routine():
+    # Get unread emails
+    emails = gmail.get_unread()
+
+    # AI summarizes
+    summary = openai.chat_completion(
+        "Summarize these emails: " + emails
+    )
+
+    # Extract action items
+    tasks = openai.chat_completion(
+        "Extract tasks from: " + summary
+    )
+
+    # Add to calendar
+    for task in tasks:
+        calendar.add_event(task)
+
+    # Send notification
+    slack.send_message(f"Daily summary: {summary}")
+
+# Run daily at 9am
+schedule.every().day.at("09:00").do(daily_routine)</code></div><h3>Real Companies Using AI Agents</h3><h4>1. Klarna (Finance)</h4><ul><li>AI agent handles 2.3M customer conversations/month</li><li>Equivalent to 700 full-time agents</li><li>Result: $40M annual savings</li></ul><h4>2. Amazon (E-commerce)</h4><ul><li>"Rufus" shopping agent</li><li>Answers questions, compares products</li><li>Suggests alternatives</li></ul><h4>3. Salesforce (CRM)</h4><ul><li>"Einstein" agents</li><li>Automate sales tasks</li><li>Predict customer needs</li><li>Schedule follow-ups</li></ul>`,
+                            quiz: { questions: [{ question: "Klarna agent saves?", options: ["$10M", "$40M", "$100M", "$200M"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 4: Voice AI Revolution",
+                    lessons: [
+                        {
+                            title: "4.1 Advanced Voice AI 2025",
+                            content: `<h2>Voice AI Technologies</h2><h3>1. OpenAI Advanced Voice Mode</h3><ul><li><strong>Real-time conversation</strong> - Like phone call</li><li><strong>Interruption handling</strong> - Natural chat flow</li><li><strong>Emotion detection</strong> - Responds to tone</li><li><strong>Multiple voices</strong> - Choose personality</li><li><strong>Language switching</strong> - Instant translation</li></ul><h3>2. ElevenLabs Voice Cloning</h3><div class="code-block"><code>Process:
+1. Record your voice (1 minute sample)
+2. AI clones voice
+3. Type any text
+4. AI speaks in YOUR voice in any language!
+
+Applications:
+- Audiobook narration in your voice
+- Video voiceovers
+- Podcasts
+- Accessibility (read articles in your voice)</code></div><h3>3. Google Duplex Evolution</h3><ul><li><strong>Feature:</strong> AI makes phone calls for you</li><li><strong>Example:</strong> You: "Book a haircut for Saturday 2pm"</li><li><strong>Duplex:</strong> Calls salon, books appointment</li><li><strong>Result:</strong> Adds to your calendar automatically</li></ul><h3>4. Conversational AI Platforms</h3><h4>A) Pi AI (Inflection)</h4><ul><li>Access: pi.ai</li><li>Cost: FREE</li><li>Empathetic conversations</li><li>Personal AI companion</li></ul><h4>B) Replica</h4><ul><li>Personal AI friend</li><li>Voice + text conversations</li><li>Remembers your conversations</li></ul><h4>C) Character.AI Voice</h4><ul><li>Talk to AI characters</li><li>Celebrity voices (with permission)</li></ul>`,
+                            quiz: { questions: [{ question: "Duplex makes?", options: ["Videos", "Phone calls", "Images", "Music"], correct: 1 }] }
+                        },
+                        {
+                            title: "4.2 Voice AI Applications",
+                            content: `<h2>Real-World Voice Applications</h2><h3>1. Customer Service</h3><h4>Traditional:</h4><ul><li>Long wait times</li><li>Transfers between departments</li><li>Repeated information</li></ul><h4>With Voice AI:</h4><ul><li>Instant response</li><li>Handles 1000s simultaneously</li><li>Understands context</li><li>Solves complex issues</li><li>Escalates to human when needed</li></ul><h3>2. Language Learning</h3><div class="code-block"><code>Traditional: Textbook exercises, limited practice
+AI Voice Tutor:
+You: [Speak in Spanish] "¿Dónde está la biblioteca?"
+AI: [Instant feedback] "Good! Your pronunciation is 
+clear. Try rolling the 'r' a bit more. Let's practice..."</code></div><h3>3. Mental Health Support</h3><ul><li>24/7 availability</li><li>No judgment</li><li>Evidence-based therapy (Woebot Voice)</li><li>Private and confidential</li></ul><h3>4. Productivity Assistant</h3><div class="code-block"><code>Voice Commands:
+"Add meeting with Sarah on Tuesday at 3pm"
+"What's on my calendar today?"
+"Draft email to John thanking him for the presentation"
+"Set reminder to call mom this weekend"
+"Summarize my unread emails from today"
+
+Benefits:
+- Hands-free multitasking
+- Faster than typing
+- Natural interaction</code></div>`,
+                            quiz: { questions: [{ question: "Voice AI best for?", options: ["Video", "Customer service", "Photos", "Gaming"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 5: Emerging AI Trends",
+                    lessons: [
+                        {
+                            title: "5.1 Self-Evolving & Quantum AI",
+                            content: `<h2>Cutting-Edge AI Trends</h2><h3>1. Self-Evolving AI (MIT SEAL)</h3><h4>What</h4><p>AI systems that improve themselves</p><h4>How It Works</h4><div class="code-block"><code>Traditional: Humans train AI → AI learns → Stops
+
+SEAL (Self-Evolving):
+AI trains → Learns → Creates better version → Repeat
+
+Result: Exponential improvement with less human supervision</code></div><h3>2. Quantum AI</h3><h4>What</h4><p>Using quantum computers for AI</p><h4>Potential</h4><ul><li>1000x faster training</li><li>Solve currently impossible problems</li><li>Drug discovery breakthroughs</li><li>Climate modeling</li></ul><h4>Timeline</h4><p>Practical applications: 2027-2030</p><h3>3. Edge AI (On-Device)</h3><h4>Benefits</h4><ul><li><strong>Privacy:</strong> Data stays on device</li><li><strong>Speed:</strong> No internet needed</li><li><strong>Cost:</strong> No cloud fees</li><li><strong>Reliability:</strong> Works offline</li></ul><h4>Examples in 2025</h4><ul><li>Apple Intelligence (iPhone 15+)</li><li>Google Pixel AI features</li><li>Smart home devices</li></ul>`,
+                            quiz: { questions: [{ question: "Quantum AI is?", options: ["Slow", "1000x faster", "Same speed", "Offline only"], correct: 1 }] }
+                        },
+                        {
+                            title: "5.2 Synthetic Data & AI Discovery",
+                            content: `<h2>Advanced Trend: Synthetic Data</h2><h3>The Problem</h3><p>AI needs data, but privacy laws restrict collection</p><h3>The Solution</h3><p><strong>AI-generated synthetic data - fake but realistic!</strong></p><h4>How It Works</h4><div class="code-block"><code>Step 1: Train AI on real data
+Step 2: Generate fake but realistic data
+Step 3: Use synthetic data to train new models
+Step 4: No privacy concerns!
+
+Market: $3B+ industry in 2025</code></div><h3>AI in Scientific Discovery</h3><h4>A) Drug Discovery</h4><ul><li>AlphaFold 3 predicts protein structures</li><li>Finds new drug candidates 100x faster</li><li>Discovered 400+ new antibiotics in 2025</li></ul><h4>B) Materials Science</h4><ul><li>AI discovers new materials</li><li>Batteries with 2x capacity</li><li>Room-temperature superconductors</li></ul><h4>C) Climate Modeling</h4><ul><li>AI predicts weather 10x more accurate</li><li>Climate change simulations</li><li>Optimizes renewable energy</li></ul>`,
+                            quiz: { questions: [{ question: "AlphaFold discovered?", options: ["100 antibiotics", "200 antibiotics", "400+ antibiotics", "1000 antibiotics"], correct: 2 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 6: Personalization & Decentralization",
+                    lessons: [
+                        {
+                            title: "6.1 AI Personalization at Scale",
+                            content: `<h2>Trend: Personalization Everywhere</h2><h3>Education</h3><ul><li>AI tutor learns YOUR learning style</li><li>Adjusts difficulty in real-time</li><li>Focuses on YOUR weak areas</li></ul><h3>Healthcare</h3><ul><li>Personalized treatment plans</li><li>Genetic-based medication suggestions</li><li>AI health coach for YOUR goals</li></ul><h3>Entertainment</h3><ul><li>Netflix creates shows YOU'LL love</li><li>Spotify generates playlists for YOUR mood</li><li>AI recommends products YOU need</li></ul>`,
+                            quiz: { questions: [{ question: "Personalization means?", options: ["Generic", "AI tailored to you", "One size fits all", "Random suggestions"], correct: 1 }] }
+                        },
+                        {
+                            title: "6.2 Decentralized AI Infrastructure",
+                            content: `<h2>Future: AI Not Controlled by Big Tech</h2><h3>Concept</h3><p>Decentralized AI infrastructure - community-owned</p><h3>Current Projects</h3><ul><li><strong>Bittensor:</strong> Decentralized AI network</li><li><strong>Ocean Protocol:</strong> Data sharing</li><li><strong>Fetch.ai:</strong> Autonomous agents</li></ul><h3>Benefits</h3><ul><li>No single point of failure</li><li>Community-owned</li><li>Transparent</li><li>Censorship-resistant</li></ul>`,
+                            quiz: { questions: [{ question: "Decentralized AI is?", options: ["Centralized", "Community-owned", "Corporate", "Government"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 7: AI Career Opportunities",
+                    lessons: [
+                        {
+                            title: "7.1 Hot AI Jobs 2025",
+                            content: `<h2>Top AI Career Paths</h2><h3>1. Prompt Engineer</h3><ul><li><strong>Salary:</strong> $80,000 - $150,000/year</li><li><strong>Skills:</strong> Understanding AI capabilities, creative problem-solving, communication</li><li><strong>Responsibilities:</strong> Optimize AI prompts, train teams, build prompt libraries</li><li><strong>How to Start:</strong> Take Course 2, build portfolio, share on LinkedIn, apply to AI companies</li></ul><h3>2. AI Integration Specialist</h3><ul><li><strong>Salary:</strong> $90,000 - $160,000/year</li><li><strong>Skills:</strong> APIs, automation, Python/JavaScript, project management</li><li><strong>Responsibilities:</strong> Connect AI to company systems, automate workflows, train employees</li></ul><h3>3. AI Ethics Consultant</h3><ul><li><strong>Salary:</strong> $100,000 - $180,000/year</li><li><strong>Skills:</strong> Ethics, AI knowledge, policy, risk assessment</li><li><strong>Responsibilities:</strong> Ensure responsible AI, develop guidelines, audit systems</li></ul><h3>4. AI Content Creator</h3><ul><li><strong>Salary:</strong> $50,000 - $120,000/year + freelance</li><li><strong>Skills:</strong> AI mastery, creativity, marketing, video/design</li><li><strong>Opportunities:</strong> Freelance, agency, personal brand, teaching</li></ul>`,
+                            quiz: { questions: [{ question: "Prompt engineer salary?", options: ["$50k-70k", "$80k-150k", "$200k+", "Varies"], correct: 1 }] }
+                        },
+                        {
+                            title: "7.2 How to Break Into AI",
+                            content: `<h2>Roadmap to AI Career</h2><h3>For Non-Technical Backgrounds</h3><h4>Phase 1 (Month 1-2):</h4><ul><li>Complete VedhAI Courses 1-2</li><li>Master ChatGPT and Perplexity</li><li>Build prompt portfolio</li></ul><h4>Phase 2 (Month 3-4):</h4><ul><li>Learn basic automation (Zapier)</li><li>Complete Courses 6-7</li><li>Create 5 AI projects</li></ul><h4>Phase 3 (Month 5-6):</h4><ul><li>Start freelancing on Fiverr</li><li>Network in AI communities</li><li>Apply to prompt engineering roles</li></ul><h3>For Technical Backgrounds</h3><h4>Phase 1:</h4><ul><li>Complete Courses 1-5</li><li>Learn Python for AI</li><li>Build 3 ML projects</li></ul><h4>Phase 2:</h4><ul><li>GitHub portfolio</li><li>Specialize (NLP, Computer Vision)</li><li>Contribute to open source</li></ul><h4>Phase 3:</h4><ul><li>Kaggle competitions</li><li>Apply to ML Engineer roles</li><li>Build personal brand</li></ul>`,
+                            quiz: { questions: [{ question: "Non-tech roadmap takes?", options: ["1 month", "3 months", "6 months", "1 year"], correct: 2 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 8: AI Ethics & Responsibility",
+                    lessons: [
+                        {
+                            title: "8.1 Ethical Considerations",
+                            content: `<h2>AI Ethics Guide</h2><h3>1. Bias in AI</h3><h4>Problem</h4><p>AI learns from biased data → Perpetuates stereotypes → Unfair outcomes</p><h4>Example</h4><p>Job resume screener trained on historical data (mostly male engineers hired) → AI favors male candidates</p><h4>Solutions</h4><ul><li>Diverse training data</li><li>Regular audits</li><li>Human oversight</li><li>Transparent decision-making</li></ul><h3>2. Privacy Concerns</h3><h4>Threats</h4><ul><li>Data collection & profiling</li><li>Surveillance & identity theft</li></ul><h4>Defense</h4><ul><li>Use privacy-focused tools</li><li>Read terms of service</li><li>Limit personal data sharing</li><li>Enable encryption</li></ul><h3>3. Misinformation & Deepfakes</h3><h4>Threats</h4><ul><li>AI-generated fake news</li><li>Deepfake videos</li><li>Voice cloning scams</li><li>Political manipulation</li></ul><h4>Defense</h4><ul><li>Verify sources</li><li>Check for AI generation signs</li><li>Use fact-checking tools</li><li>Critical media literacy</li></ul>`,
+                            quiz: { questions: [{ question: "Biggest AI ethics concern?", options: ["Cost", "Speed", "Bias", "Colors"], correct: 2 }] }
+                        },
+                        {
+                            title: "8.2 Responsible AI Guidelines",
+                            content: `<h2>Do's & Don'ts</h2><h3>✅ Do's</h3><ul><li>Verify AI-generated information</li><li>Use AI to augment, not replace judgment</li><li>Be transparent about AI use</li><li>Respect privacy and consent</li><li>Consider societal impact</li><li>Report misuse</li><li>Stay informed about risks</li></ul><h3>❌ Don'ts</h3><ul><li>Trust AI blindly</li><li>Use AI for harmful purposes</li><li>Share sensitive information</li><li>Ignore bias in outputs</li><li>Plagiarize with AI</li><li>Create deepfakes without consent</li><li>Automate critical decisions without oversight</li></ul><h3>4. Job Displacement</h3><h4>Reality</h4><p>Some jobs automated, but new jobs created. Skills shift needed.</p><h4>Adaptation Strategy</h4><ul><li>Embrace lifelong learning</li><li>Combine AI with expertise</li><li>Learn AI skills</li><li>Focus on human-centric work</li></ul>`,
+                            quiz: { questions: [{ question: "Most important principle?", options: ["Speed", "Cost", "Ethics", "Appearance"], correct: 2 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 9: Hands-On Advanced Projects",
+                    lessons: [
+                        {
+                            title: "9.1 Project 1: Custom AI Agent",
+                            content: `<h2>Build a Personal Digital Life Manager</h2><h3>Goal</h3><p>Create agent that manages your digital life</p><h3>Tools Needed</h3><ul><li>Python</li><li>OpenAI API</li><li>Zapier/Make</li><li>Gmail API</li><li>Calendar API</li></ul><h3>Complete Code</h3><div class="code-block"><code>import openai
+import gmail
+import calendar
+
+def daily_routine():
+    # Get unread emails
+    emails = gmail.get_unread()
+
+    # AI summarizes
+    summary = openai.chat_completion(
+        "Summarize these emails: " + emails
+    )
+
+    # Extract action items
+    tasks = openai.chat_completion(
+        "Extract tasks from: " + summary
+    )
+
+    # Add to calendar
+    for task in tasks:
+        calendar.add_event(task)
+
+    # Send notification
+    slack.send_message(f"Summary: {summary}")
+
+# Run daily at 9am
+schedule.every().day.at("09:00").do(daily_routine)</code></div>`,
+                            quiz: { questions: [{ question: "Project 1 creates?", options: ["Website", "Personal agent", "Video", "Image"], correct: 1 }] }
+                        },
+                        {
+                            title: "9.2 Project 2 & 3",
+                            content: `<h2>Projects 2 & 3: Advanced Workflows</h2><h3>Project 2: Multimodal Content Pipeline</h3><h4>Goal</h4><p>Automate content creation workflow</p><h4>Process</h4><div class="code-block"><code>Input: Topic idea
+↓
+ChatGPT writes article
+↓
+DALL-E 3 generates images
+↓
+ElevenLabs creates voice narration
+↓
+Runway produces video
+↓
+ChatGPT writes social posts
+↓
+Buffer schedules posts
+↓
+Output: Complete content package!</code></div><h3>Project 3: Personal Research Assistant</h3><h4>Goal</h4><p>AI that reads papers, answers questions with citations</p><h4>Features</h4><ul><li>Upload research papers</li><li>Ask questions in plain language</li><li>Get answers with citations</li><li>Summarize findings</li><li>Compare studies</li></ul><h4>Technology</h4><ul><li>ChatGPT API</li><li>Vector database (Pinecone)</li><li>Semantic search</li></ul>`,
+                            quiz: { questions: [{ question: "Project 2 creates?", options: ["Code", "Content package", "Database", "API"], correct: 1 }] }
+                        }
+                    ]
+                },
+                {
+                    name: "Module 10: Future of AI & Staying Ahead",
+                    lessons: [
+                        {
+                            title: "10.1 AI Future Predictions",
+                            content: `<h2>AI Timeline 2025-2030</h2><h3>2026</h3><ul><li>AI tutors in every classroom</li><li>Voice AI becomes default interface</li><li>50% of code written by AI</li><li>AI doctors assist diagnosis</li></ul><h3>2027</h3><ul><li>AGI (Artificial General Intelligence) debates</li><li>Quantum AI first applications</li><li>AI regulation standardized globally</li><li>Universal Basic Income pilots</li></ul><h3>2028</h3><ul><li>Personalized AI for everyone</li><li>AR glasses with built-in AI</li><li>AI designs new AI</li><li>80% customer service automated</li></ul><h3>2029</h3><ul><li>Human-AI brain interfaces (Neuralink)</li><li>AI predicts diseases before symptoms</li><li>Virtual AI companions mainstream</li><li>Self-driving cars majority</li></ul><h3>2030</h3><ul><li>AGI potentially achieved</li><li>AI solves major scientific problems</li><li>Work-life balance transformation</li><li>Society restructuring around AI</li></ul>`,
+                            quiz: { questions: [{ question: "By 2030, likely?", options: ["AGI potential", "No change", "AI disappears", "Same as now"], correct: 0 }] }
+                        },
+                        {
+                            title: "10.2 Staying Ahead & Resources",
+                            content: `<h2>Future-Proof Skills & Learning Strategy</h2><h3>Always Valuable Skills</h3><ul><li>Critical thinking - AI can't replace judgment</li><li>Creativity - Original ideas matter</li><li>Communication - Explaining complex topics</li><li>Ethics - Responsible AI use</li><li>Adaptability - Learn new tools quickly</li></ul><h3>Mindset Shifts</h3><ul><li>From: "AI will replace me" → To: "How can I use AI to become 10x?"</li><li>From: "Learn everything" → To: "Know how to find answers fast"</li><li>From: "Jobs disappearing" → To: "New opportunities emerging"</li></ul><h3>Daily Learning (15 min)</h3><ul><li>Read AI newsletter</li><li>Try one new AI feature</li><li>Engage in AI community</li></ul><h3>Weekly (2 hours)</h3><ul><li>Learn new AI tool</li><li>Build small project</li><li>Share findings publicly</li></ul><h3>Essential Resources</h3><ul><li><strong>News:</strong> The Batch, Ben's Bites, AI Breakfast</li><li><strong>Learning:</strong> DeepLearning.AI, Fast.ai, Coursera</li><li><strong>Communities:</strong> Discord, LinkedIn, Twitter AI creators</li><li><strong>Conferences:</strong> NeurIPS, ICML, AI Expo</li></ul>`,
+                            quiz: { questions: [{ question: "Best mindset for AI?", options: ["Fear it", "Replace judgment", "Use as tool", "Ignore it"], correct: 2 }] }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        let currentModuleIndex = 0;
+        let currentLessonIndex = 0;
+        let completedLessons = new Set();
+        let bookmarkedLessons = new Set();
+
+        function renderCourse() {
+            const container = document.getElementById('modulesContainer');
+            container.innerHTML = '';
+            courseData.modules.forEach((module, mIdx) => {
+                const moduleEl = document.createElement('div');
+                moduleEl.className = 'module-item';
+                moduleEl.innerHTML = `
+                    <div class="module-toggle" onclick="toggleModule(${mIdx})">
+                        <span class="module-name">${module.name} (${module.lessons.length})</span>
+                        <i class="fas fa-chevron-down module-icon"></i>
+                    </div>
+                    <div class="lessons-list">
+                        ${module.lessons.map((lesson, lIdx) => `
+                            <div class="lesson-link" onclick="loadLesson(${mIdx}, ${lIdx})">
+                                <i class="fas fa-book"></i>
+                                ${lesson.title}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(moduleEl);
+            });
+            loadLesson(0, 0);
+        }
+
+        function toggleModule(index) {
+            const modules = document.querySelectorAll('.module-item');
+            modules[index].classList.toggle('expanded');
+        }
+
+        function loadLesson(modIdx, lesIdx) {
+            currentModuleIndex = modIdx;
+            currentLessonIndex = lesIdx;
+            const lesson = courseData.modules[modIdx].lessons[lesIdx];
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonContent').innerHTML = lesson.content;
+            const quizSection = document.getElementById('quizSection');
+            if (lesson.quiz && lesson.quiz.questions.length > 0) {
+                quizSection.classList.add('show');
+                renderQuiz(lesson.quiz.questions);
+            } else {
+                quizSection.classList.remove('show');
+            }
+            updateActiveLesson();
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function updateActiveLesson() {
+            document.querySelectorAll('.lesson-link').forEach(el => el.classList.remove('active'));
+            const lessons = document.querySelectorAll('.lesson-link');
+            let index = 0;
+            for (let m = 0; m < currentModuleIndex; m++) {
+                index += courseData.modules[m].lessons.length;
+            }
+            index += currentLessonIndex;
+            if (lessons[index]) lessons[index].classList.add('active');
+        }
+
+        function renderQuiz(questions) {
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = questions.map((q, idx) => `
+                <div class="quiz-question">
+                    <div class="question-text">${idx + 1}. ${q.question}</div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="option" onclick="checkAnswer(${idx}, ${oIdx}, ${q.correct})">
+                                <span class="option-letter">${String.fromCharCode(65 + oIdx)}</span>
+                                <span>${opt}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkAnswer(qIdx, aIdx, correct) {
+            const options = document.querySelectorAll(`.quiz-question:nth-child(${qIdx + 1}) .option`);
+            options.forEach((opt, idx) => {
+                opt.classList.remove('correct', 'incorrect');
+                if (idx === correct) opt.classList.add('correct');
+                else if (idx === aIdx && aIdx !== correct) opt.classList.add('incorrect');
+            });
+        }
+
+        function nextLesson() {
+            let total = 0, current = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) current = total;
+                    total++;
+                }
+            }
+            if (current < total - 1) {
+                let idx = current + 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function previousLesson() {
+            let total = 0, current = 0;
+            for (let m = 0; m < courseData.modules.length; m++) {
+                for (let l = 0; l < courseData.modules[m].lessons.length; l++) {
+                    if (m === currentModuleIndex && l === currentLessonIndex) current = total;
+                    total++;
+                }
+            }
+            if (current > 0) {
+                let idx = current - 1;
+                let m = 0, l = 0;
+                for (m = 0; m < courseData.modules.length; m++) {
+                    if (idx < courseData.modules[m].lessons.length) {
+                        l = idx;
+                        break;
+                    }
+                    idx -= courseData.modules[m].lessons.length;
+                }
+                loadLesson(m, l);
+            }
+        }
+
+        function updateProgress() {
+            let total = 0, completed = 0;
+            courseData.modules.forEach(m => total += m.lessons.length);
+            completed = completedLessons.size;
+            const percent = Math.round((completed / total) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressCount').textContent = `${completed}/${total}`;
+        }
+
+        function markComplete() {
+            const total = courseData.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            completedLessons.add(idx);
+            updateProgress();
+            const btn = event.target;
+            btn.textContent = '✓ Marked Complete';
+            setTimeout(() => { btn.textContent = '✓ Mark as Complete'; }, 2000);
+        }
+
+        function bookmarkLesson() {
+            const idx = courseData.modules.slice(0, currentModuleIndex)
+                .reduce((sum, m) => sum + m.lessons.length, 0) + currentLessonIndex;
+            bookmarkedLessons.add(idx);
+            const btn = event.target;
+            btn.textContent = '✓ Bookmarked';
+            btn.style.borderColor = '#FFD700';
+            btn.style.color = '#FFD700';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="far fa-bookmark"></i> Bookmark This Lesson';
+                btn.style.borderColor = '';
+                btn.style.color = '';
+            }, 2000);
+        }
+
+        window.addEventListener('DOMContentLoaded', renderCourse);
+    </script>
+</body>
+</html>

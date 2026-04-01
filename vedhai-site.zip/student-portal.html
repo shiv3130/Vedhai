@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VedhAI Student Portal - AI Learning Platform</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="VedhAI - AI Learning Platform for Students. Master AI skills, complete courses, earn certificates.">
+  <meta name="keywords" content="AI Learning, Student Portal, VedhAI, AI Courses, Machine Learning">
+  
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/x-icon" href="assets/images/branding/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/branding/apple-touch-icon.png">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Profile Image Handler -->
+ <script type="module" src="profile-image-handler.js"></script>
+  
+    <!-- Stylesheet Links -->
+  <link rel="stylesheet" href="student-portal.css">
+  <link rel="stylesheet" href="sidebar-premium.css">
+  <link rel="stylesheet" href="mobile-bottom-nav.css">
+  <link rel="stylesheet" href="section-content.css">
+
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0A0E1B; color: #fff; overflow-x: hidden; }
+    
+    /* Loading Screen */
+    .loading-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #0A0E1B; z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .loading-spinner { width: 50px; height: 50px; border: 4px solid rgba(0, 201, 167, 0.1); border-top-color: #00C9A7; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
+    /* Login Page */
+    .login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: radial-gradient(ellipse at center, #0D1424 0%, #0A0E1B 100%); position: relative; overflow: hidden; }
+    .login-container { position: relative; z-index: 10; width: 100%; max-width: 460px; padding: 20px; }
+    .login-card { background: rgba(20, 25, 38, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(0, 201, 167, 0.2); border-radius: 24px; padding: 48px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+    
+    .login-logo { text-align: center; margin-bottom: 16px; display: flex; flex-direction: column; align-items: center; }
+    .login-logo img { width: 180px !important; max-width: 180px !important; height: auto !important; margin: 0 auto 4px !important; display: block !important; animation: logoFloat 3s ease-in-out infinite; filter: drop-shadow(0 4px 12px rgba(0, 201, 167, 0.3)); }
+    @keyframes logoFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    .login-subtitle { color: #8B949E; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+    
+    .login-title { font-size: 28px; font-weight: 700; text-align: center; margin-bottom: 8px; background: linear-gradient(135deg, #B4F461 0%, #00FFFF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; color: #C9D1D9; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+    .form-group input { width: 100%; padding: 14px 18px; background: rgba(13, 17, 23, 0.6); border: 1.5px solid rgba(139, 148, 158, 0.3); border-radius: 12px; color: #fff; font-size: 15px; }
+    .form-group input:focus { outline: none; border-color: #00C9A7; box-shadow: 0 0 0 3px rgba(0, 201, 167, 0.1); }
+    
+    .btn-primary { width: 100%; padding: 16px; background: linear-gradient(135deg, #B4F461 0%, #00FFFF 100%); border: none; border-radius: 12px; color: #0A0E1B; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .btn-google { width: 100%; padding: 16px; background: #fff; border: none; border-radius: 12px; color: #1F2937; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+    .divider { text-align: center; margin: 24px 0; color: #6E7681; font-size: 13px; position: relative; }
+    .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 42%; height: 1px; background: rgba(139, 148, 158, 0.2); }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+    .auth-toggle { text-align: center; margin-top: 24px; color: #8B949E; font-size: 14px; }
+    .auth-toggle a { color: #00C9A7; text-decoration: none; font-weight: 600; }
+    
+    /* Main App */
+    .app-container { display: flex; min-height: 100vh; }
+    .app-sidebar { position: fixed; left: 0; top: 0; width: 260px; height: 100vh; background: #161B22; border-right: 1px solid rgba(0, 201, 167, 0.1); overflow-y: auto; z-index: 100; }
+    
+    .sidebar-logo { padding: 18px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .sidebar-logo img { width: 90px !important; max-width: 90px !important; height: auto !important; margin: 0 auto 4px !important; display: block !important; transition: all 0.3s ease; }
+    .sidebar-logo h1 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; background: linear-gradient(135deg, #00C9A7, #00FFFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0 !important; }
+    
+    .sidebar-nav { padding: 20px 0; }
+    .nav-item { display: flex; align-items: center; gap: 14px; padding: 14px 20px; color: #8B949E; border-left: 3px solid transparent; transition: all 0.3s; cursor: pointer; }
+    .nav-item:hover { background: rgba(0, 201, 167, 0.05); color: #00C9A7; border-left-color: #00C9A7; }
+    .nav-item.active { background: rgba(0, 201, 167, 0.1); color: #00C9A7; border-left-color: #00C9A7; }
+    .nav-item i { font-size: 18px; width: 20px; }
+    
+    .app-main { margin-left: 260px; flex: 1; width: calc(100% - 260px); }
+    .app-header { height: 70px; background: #161B22; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+    .header-search { flex: 1; max-width: 500px; position: relative; }
+    .header-search input { width: 100%; padding: 11px 16px 11px 44px; background: #0D1117; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: #fff; font-size: 14px; }
+    .header-search i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #8B949E; }
+    .header-user { display: flex; align-items: center; gap: 24px; }
+    .header-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #00C9A7; }
+    .header-logout { padding: 8px 16px; background: rgba(248, 81, 73, 0.1); border: 1px solid rgba(248, 81, 73, 0.3); border-radius: 6px; color: #F85149; font-size: 13px; font-weight: 600; cursor: pointer; }
+    
+    .app-content { padding: 40px; }
+    .content-section { display: none; }
+    .content-section.active { display: block; animation: fadeInUp 0.5s ease; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .welcome-title { font-size: 36px; font-weight: 700; margin-bottom: 32px; }
+    .highlight { background: linear-gradient(135deg, #00C9A7, #00FFFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 32px; }
+    .stat-card { background: linear-gradient(135deg, #1a1f35 0%, #0f1419 100%); border: 1px solid rgba(0, 201, 167, 0.2); border-radius: 16px; padding: 24px; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .stat-card:hover { transform: translateY(-4px); border-color: rgba(0, 201, 167, 0.5); box-shadow: 0 8px 32px rgba(0, 201, 167, 0.2); }
+    .stat-icon { font-size: 48px; margin-bottom: 12px; }
+    .stat-number { font-size: 42px; font-weight: 800; background: linear-gradient(135deg, #00C9A7 0%, #00FFFF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 8px 0; }
+    .stat-label { color: #8B949E; font-size: 14px; margin: 8px 0; }
+    .stat-change { font-size: 12px; padding: 4px 8px; border-radius: 12px; display: inline-block; margin-top: 8px; }
+    .stat-change.positive { background: rgba(59, 251, 67, 0.1); color: #3BFB43; }
+    
+    /* Charts */
+    .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .chart-container { background: #161B22; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 24px; min-height: 350px; }
+    .chart-container h3 { margin-bottom: 20px; font-size: 18px; color: #00C9A7; }
+    .chart-container canvas { max-height: 300px !important; }
+    
+    /* Achievements */
+    .achievements-list { display: flex; flex-direction: column; gap: 16px; }
+    .achievement-item { display: flex; align-items: center; gap: 16px; padding: 16px; background: rgba(0, 201, 167, 0.05); border-radius: 12px; border-left: 3px solid #00C9A7; }
+    .achievement-icon { font-size: 32px; }
+    .achievement-title { color: #C9D1D9; font-weight: 600; margin-bottom: 4px; }
+    .achievement-date { color: #8B949E; font-size: 12px; }
+    
+    /* Profile Page */
+    .profile-header { position: relative; margin-bottom: 32px; }
+    .cover-photo { height: 250px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; position: relative; overflow: hidden; }
+    .edit-cover-btn { position: absolute; top: 16px; right: 16px; background: rgba(0, 0, 0, 0.6); border: none; color: #fff; padding: 8px 16px; border-radius: 8px; cursor: pointer; backdrop-filter: blur(10px); }
+    .profile-photo-section { display: flex; align-items: flex-end; gap: 24px; margin-top: -80px; padding: 0 32px; }
+    .profile-photo-wrapper { position: relative; }
+    .profile-photo { width: 160px; height: 160px; border-radius: 50%; border: 6px solid #0D1117; object-fit: cover; }
+    .change-photo-btn { position: absolute; bottom: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; background: #00C9A7; border: 3px solid #0D1117; color: #000; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .profile-basic-info h2 { font-size: 28px; margin-bottom: 4px; }
+    .profile-basic-info p { color: #8B949E; }
+    
+    /* Profile Form */
+    .profile-form { max-width: 900px; margin: 32px auto; }
+    .form-section { background: #161B22; border-radius: 16px; padding: 32px; margin-bottom: 24px; }
+    .form-section h3 { font-size: 20px; margin-bottom: 24px; color: #00C9A7; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group label { color: #C9D1D9; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+    .form-group input, .form-group select, .form-group textarea { padding: 12px 16px; background: #0D1117; border: 1.5px solid rgba(139, 148, 158, 0.3); border-radius: 8px; color: #fff; font-size: 15px; width: 100%; font-family: 'Inter', sans-serif; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #00C9A7; box-shadow: 0 0 0 3px rgba(0, 201, 167, 0.1); }
+    .input-helper { font-size: 12px; color: #8B949E; margin-top: 4px; }
+    .char-count { font-size: 12px; color: #8B949E; text-align: right; margin-top: 4px; }
+    .form-actions { display: flex; gap: 16px; justify-content: flex-end; margin-top: 32px; }
+    .btn-secondary { padding: 14px 32px; background: transparent; border: 1.5px solid #8B949E; border-radius: 8px; color: #8B949E; font-weight: 600; cursor: pointer; }
+    
+    /* Toast */
+    .toast { padding: 16px 24px; background: #161B22; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateX(400px); transition: all 0.3s; border-left: 4px solid; position: fixed; top: 20px; right: 20px; z-index: 10001; }
+    .toast.show { opacity: 1; transform: translateX(0); }
+    .toast-success { border-color: #3FB950; }
+    .toast-error { border-color: #F85149; }
+    
+    /* Mobile */
+    @media (max-width: 768px) {
+      .app-sidebar { transform: translateX(-100%); }
+      .app-main { margin-left: 0; width: 100%; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .charts-row { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-spinner"></div>
+    <p style="margin-top: 20px; color: #8B949E;">Loading VedhAI Portal...</p>
+  </div>
+  
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="login-page" style="display:none;">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI Logo">
+          <p class="login-subtitle">Future of AI Learning</p>
+        </div>
+        
+        <div id="login-form">
+          <h2 class="login-title">Welcome Back</h2>
+          
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="your@email.com">
+          </div>
+          
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••">
+          </div>
+          
+          <button id="login-btn" class="btn-primary">
+            <span>Sign In</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          
+          <div class="divider">or</div>
+          
+          <button id="google-signin-btn" class="btn-google">
+            <i class="fab fa-google"></i>
+            <span>Continue with Google</span>
+          </button>
+          
+          <p class="auth-toggle">
+            Don't have an account? <a href="#" id="show-signup">Sign up</a>
+          </p>
+        </div>
+        
+        <div id="signup-form" style="display: none;">
+          <h2 class="login-title">Create Account</h2>
+          
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signup-name" placeholder="Your name">
+          </div>
+          
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="signup-email" placeholder="your@email.com">
+          </div>
+          
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signup-password" placeholder="Minimum 6 characters">
+          </div>
+          
+          <button id="signup-btn" class="btn-primary">
+            <span>Create Account</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          
+          <div class="divider">or</div>
+          
+          <button id="google-signup-btn" class="btn-google">
+            <i class="fab fa-google"></i>
+            <span>Sign up with Google</span>
+          </button>
+          
+          <p class="auth-toggle">
+            Already have account? <a href="#" id="show-login">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- MAIN APP -->
+  <div id="main-app" class="app-container" style="display: none;">
+    
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/images/logo/vedhai-logo.png" alt="VedhAI">
+        <h1>VedhAI</h1>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-section="dashboard">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-section="profile">
+          <i class="fas fa-user"></i>
+          <span>My Profile</span>
+        </div>
+        <div class="nav-item" data-section="courses">
+          <i class="fas fa-graduation-cap"></i>
+          <span>AI Courses</span>
+        </div>
+        <div class="nav-item" data-section="projects">
+          <i class="fas fa-folder"></i>
+          <span>My Projects</span>
+        </div>
+        <div class="nav-item" data-section="certificates">
+          <i class="fas fa-certificate"></i>
+          <span>Certificates</span>
+        </div>
+        <div class="nav-item" data-section="analytics">
+          <i class="fas fa-chart-line"></i>
+          <span>Skill Analytics</span>
+        </div>
+        <div class="nav-item" data-section="leaderboard">
+          <i class="fas fa-trophy"></i>
+          <span>Leaderboard</span>
+        </div>
+        <div class="nav-item" data-section="career">
+          <i class="fas fa-briefcase"></i>
+          <span>Career Paths</span>
+        </div>
+      </nav>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <div class="app-main">
+      
+      <header class="app-header">
+        <button class="mobile-nav-toggle" title="Toggle Sidebar">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="header-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search courses, projects...">
+        </div>
+        
+        <div class="header-user">
+          <img id="header-avatar" class="header-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=default" alt="User">
+          <span id="header-username">Student</span>
+          <button id="logout-btn" class="header-logout">Logout</button>
+        </div>
+      </header>
+      
+      <main class="app-content">
+        
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard-section" class="content-section active">
+          <h1 class="welcome-title">Welcome back, <span class="highlight" id="welcome-name">Student</span>! 🚀</h1>
+          
+          <!-- STATS CARDS -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">📚</div>
+              <h3 class="stat-number" data-target="5">0</h3>
+              <p class="stat-label">Courses Completed</p>
+              <div class="stat-change positive">+2 this month</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon">🎯</div>
+              <h3 class="stat-number" data-target="7">0</h3>
+              <p class="stat-label">AI Skills Mastered</p>
+              <div class="stat-change positive">+3 this month</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon">💼</div>
+              <h3 class="stat-number" data-target="12">0</h3>
+              <p class="stat-label">Projects Submitted</p>
+              <div class="stat-change positive">+5 this month</div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon">🏆</div>
+              <h3 class="stat-number">#47</h3>
+              <p class="stat-label">Leaderboard Rank</p>
+              <div class="stat-change positive">↑ 12 positions</div>
+            </div>
+          </div>
+          
+          <!-- CHARTS ROW 1 -->
+          <div class="charts-row">
+            <div class="chart-container">
+              <h3><i class="fas fa-chart-line"></i> Learning Progress</h3>
+              <canvas id="progressChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+              <h3><i class="fas fa-spider"></i> Skill Proficiency</h3>
+              <canvas id="skillsRadar"></canvas>
+            </div>
+          </div>
+          
+          <!-- CHARTS ROW 2 -->
+          <div class="charts-row">
+            <div class="chart-container">
+              <h3><i class="fas fa-clock"></i> Time Distribution</h3>
+              <canvas id="timeChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+              <h3><i class="fas fa-award"></i> Recent Achievements</h3>
+              <div class="achievements-list">
+                <div class="achievement-item">
+                  <span class="achievement-icon">⭐</span>
+                  <div>
+                    <p class="achievement-title">Completed "Intro to ML"</p>
+                    <span class="achievement-date">2 days ago</span>
+                  </div>
+                </div>
+                <div class="achievement-item">
+                  <span class="achievement-icon">🏆</span>
+                  <div>
+                    <p class="achievement-title">Earned "Python Expert" Badge</p>
+                    <span class="achievement-date">5 days ago</span>
+                  </div>
+                </div>
+                <div class="achievement-item">
+                  <span class="achievement-icon">✅</span>
+                  <div>
+                    <p class="achievement-title">Submitted Project #12</p>
+                    <span class="achievement-date">1 week ago</span>
+                  </div>
+                </div>
+                <div class="achievement-item">
+                  <span class="achievement-icon">🎓</span>
+                  <div>
+                    <p class="achievement-title">Certificate Earned</p>
+                    <span class="achievement-date">2 weeks ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- PROFILE SECTION -->
+<!-- ===== MY PROFILE SECTION ===== -->
+<section id="profile-section" class="main-content-section">
+  <div class="profile-header">
+    <h1>My Profile</h1>
+    <p id="profile-status" class="profile-status-message"></p>
+  </div>
+
+  <!-- COVER IMAGE -->
+  <div class="profile-cover-container">
+    <img id="profile-cover-img" 
+         src="assets/images/logo/default-cover.jpg" 
+         alt="Cover" 
+         class="profile-cover-img">
+    
+    <button id="change-cover-btn" class="change-cover-btn" title="Change Cover Image">
+      <i class="fas fa-camera"></i>
+      <span>Change Cover</span>
+    </button>
+    
+    <input id="cover-file-input" type="file" accept="image/*" style="display: none;">
+  </div>
+
+  <!-- PROFILE INFO CARD -->
+  <div class="profile-card">
+    <!-- AVATAR -->
+    <div class="profile-avatar-container">
+      <img id="profile-avatar-img" 
+           src="assets/images/logo/default-avatar.png" 
+           alt="Avatar" 
+           class="profile-avatar-img">
+      
+      <button id="change-avatar-btn" class="change-avatar-btn" title="Change Avatar">
+        <i class="fas fa-camera-alt"></i>
+      </button>
+      
+      <input id="avatar-file-input" type="file" accept="image/*" style="display: none;">
+    </div>
+
+    <!-- USER INFO -->
+    <div class="profile-info">
+      <h2 id="profile-name" class="profile-name">Your Name</h2>
+      <p id="profile-email" class="profile-email">your.email@vedhai.in</p>
+      
+      <div class="profile-stats">
+        <div class="stat-item">
+          <span class="stat-value">8</span>
+          <span class="stat-label">Courses</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">24</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">5</span>
+          <span class="stat-label">Certificates</span>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button class="btn btn-primary">Edit Profile</button>
+        <button class="btn btn-secondary">Download Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT SECTIONS -->
+  <div class="profile-sections">
+    <!-- About Me -->
+    <div class="profile-section-card">
+      <h3>About Me</h3>
+      <textarea id="about-text" 
+                class="profile-textarea" 
+                placeholder="Tell us about yourself..."
+                maxlength="500">I'm passionate about AI and Machine Learning. Currently learning and building amazing projects!</textarea>
+      <small class="char-count"><span id="char-count">0</span>/500</small>
+      <button class="btn btn-sm btn-primary">Save</button>
+    </div>
+
+    <!-- Education -->
+    <div class="profile-section-card">
+      <h3>Education</h3>
+      <input type="text" class="profile-input" placeholder="School/College Name" value="Sri Chaitanya High School">
+      <input type="text" class="profile-input" placeholder="Degree/Grade" value="10th Standard">
+      <button class="btn btn-sm btn-primary">Save</button>
+    </div>
+
+    <!-- Skills -->
+    <div class="profile-section-card">
+      <h3>Skills & Interests</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Python <i class="fas fa-times"></i></span>
+        <span class="skill-tag">AI/ML <i class="fas fa-times"></i></span>
+        <span class="skill-tag">Web Dev <i class="fas fa-times"></i></span>
+      </div>
+      <input type="text" class="profile-input" placeholder="Add new skill (press Enter)">
+      <button class="btn btn-sm btn-primary">Add Skill</button>
+    </div>
+  </div>
+</section>
+        
+        <!-- OTHER SECTIONS (Placeholder) -->
+        <!-- AI COURSES SECTION -->
+<!-- MAIN CONTENT -->
+<main class="courses-main" id="courses-main">
+    <section class="courses-hero">
+        <h2>Learn AI from Industry Experts</h2>
+        <p>Master AI courses with interactive code playgrounds and real-world projects</p>
+    </section>
+
+    <!-- COURSES GRID - ALL 8 COURSES -->
+    <section class="courses-grid">
+        
+        <!-- COURSE 1: AI FUNDAMENTALS -->
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <span class="course-level">Beginner</span>
+            </div>
+            <div class="course-body">
+                <h3>AI Fundamentals</h3>
+                <p class="course-description">Master the basics of Artificial Intelligence, machine learning concepts, and real-world applications.</p>
+                <div class="course-info">
+                    <span class="duration"><i class="fas fa-clock"></i> 12 hours</span>
+                    <span class="modules"><i class="fas fa-book"></i> 5 modules</span>
+                </div>
+                <ul class="course-features">
+                    <li>✓ AI & ML Basics</li>
+                    <li>✓ Real-world Examples</li>
+                    <li>✓ 15+ Lessons</li>
+                </ul>
+            </div>
+            <a href="course-1.html" class="btn-learn-now">
+                <i class="fas fa-arrow-right"></i> Learn Now
+            </a>
+        </div>
+
+        <!-- COURSE 2: PROMPT ENGINEERING -->
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <span class="course-level">Beginner</span>
+            </div>
+            <div class="course-body">
+                <h3>Prompt Engineering</h3>
+                <p class="course-description">Learn to craft effective prompts for AI models to get the best results from ChatGPT and other LLMs.</p>
+                <div class="course-info">
+                    <span class="duration"><i class="fas fa-clock"></i> 8 hours</span>
+                    <span class="modules"><i class="fas fa-book"></i> 4 modules</span>
+                </div>
+                <ul class="course-features">
+                    <li>✓ Prompt Design</li>
+                    <li>✓ ChatGPT Mastery</li>
+                    <li>✓ 12+ Lessons</li>
+                </ul>
+            </div>
+            <a href="course-2.html" class="btn-learn-now">
+                <i class="fas fa-arrow-right"></i> Learn Now
+            </a>
+        </div>
+
+        <!-- COURSE 3: PYTHON FOR AI -->
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <span class="course-level">Intermediate</span>
+            </div>
+            <div class="course-body">
+                <h3>Python for AI</h3>
+                <p class="course-description">Master Python programming with focus on AI/ML libraries like NumPy, Pandas, and Scikit-learn.</p>
+                <div class="course-info">
+                    <span class="duration"><i class="fas fa-clock"></i> 16 hours</span>
+                    <span class="modules"><i class="fas fa-book"></i> 6 modules</span>
+                </div>
+                <ul class="course-features">
+                    <li>✓ Python Basics to Advanced</li>
+                    <li>✓ AI Libraries</li>
+                    <li>✓ 20+ Lessons with Code</li>
+                </ul>
+            </div>
+            <a href="course-3.html" class="btn-learn-now">
+                <i class="fas fa-arrow-right"></i> Learn Now
+            </a>
+        </div>
+
+        <!-- COURSE 4: MACHINE LEARNING -->
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <span class="course-level">Intermediate</span>
+            </div>
+            <div class="course-body">
+                <h3>Machine Learning</h3>
+                <p class="course-description">Explore supervised, unsupervised, and reinforcement learning with practical implementations.</p>
+                <div class="course-info">
+                    <span class="duration"><i class="fas fa-clock"></i> 20 hours</span>
+                    <span class="modules"><i class="fas fa-book"></i> 7 modules</span>
+                </div>
+                <ul class="course-features">
+                    <li>✓ All ML Algorithms</li>
+                    <li>✓ Real Datasets</li>
+                    <li>✓ 25+ Lessons</li>
+                </ul>
+            </div>
+            <a href="course-4.html" class="btn-learn-now">
+                <i class="fas fa-arrow-right"></i> Learn Now
+            </a>
+        </div>
+
+        <!-- COURSE 5: DEEP LEARNING -->
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <span class="course-level">Advanced</span>
+            </div>
+            <div class="course-body">
+                <h3>Data Science</h3>
+                <p class="course-description">Build neural networks and deep learning models using TensorFlow and PyTorch frameworks.</p>
+                <div class="course-info">
+                    <span class="duration"><i class="fas fa-clock"></i> 18 hours</span>
+                    <span class="modules"><i class="fas fa-book"></i> 6 modules</span>
+                </div>
+                <ul class="course-features">
+                    <li>✓ Neural Networks</li>
+                    <li>✓ CNNs & RNNs</li>
+                    <li>✓ 22+ Lessons</li>
+                </ul>
+            </div>
+            <a href="course-5.html" class="btn-learn-now">
+                <i class="fas fa-arrow-right"></i> Learn Now
+            </a>
+        </div>
+
+        <!-- COURSE 6: AI IMAGE & VIDEO -->
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-icon">
+                    <i class="fas fa-image"></i>
+                </div>
+                <span class="course-level">Intermediate</span>
+            </div>
+            <div class="course-body">
+                <h3>AI Image & Video</h3>
+                <p class="course-description">Learn computer vision and generative AI to create and analyze images and videos with AI.</p>
+                <div class="course-info">
+                    <span class="duration"><i class="fas fa-clock"></i> 14 hours</span>
+                    <span class="modules"><i class="fas fa-book"></i> 5 modules</span>
+                </div>
+                <ul class="course-features">
+                    <li>✓ Computer Vision</li>
+                    <li>✓ Image Generation</li>
+                    <li>✓ 18+ Lessons</li>
+                </ul>
+            </div>
+            <a href="course-6.html" class="btn-learn-now">
+                <i class="fas fa-arrow-right"></i> Learn Now
+            </a>
+        </div>
+
+        <!-- COURSE 7: AI IN DAILY LIFE -->
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-icon">
+                    <i class="fas fa-laptop-house"></i>
+                </div>
+                <span class="course-level">Beginner</span>
+            </div>
+            <div class="course-body">
+                <h3>AI in Daily Life</h3>
+                <p class="course-description">Discover how AI is transforming healthcare, finance, transportation, and other industries.</p>
+                <div class="course-info">
+                    <span class="duration"><i class="fas fa-clock"></i> 10 hours</span>
+                    <span class="modules"><i class="fas fa-book"></i> 4 modules</span>
+                </div>
+                <ul class="course-features">
+                    <li>✓ AI Applications</li>
+                    <li>✓ Industry Trends</li>
+                    <li>✓ 15+ Lessons</li>
+                </ul>
+            </div>
+            <a href="course-7.html" class="btn-learn-now">
+                <i class="fas fa-arrow-right"></i> Learn Now
+            </a>
+        </div>
+
+        <!-- COURSE 8: ADVANCED AI 2025 -->
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <span class="course-level">Advanced</span>
+            </div>
+            <div class="course-body">
+                <h3>Advanced AI 2025</h3>
+                <p class="course-description">Explore cutting-edge AI technologies including multimodal AI, agents, and quantum machine learning.</p>
+                <div class="course-info">
+                    <span class="duration"><i class="fas fa-clock"></i> 16 hours</span>
+                    <span class="modules"><i class="fas fa-book"></i> 5 modules</span>
+                </div>
+                <ul class="course-features">
+                    <li>✓ Latest AI Tech</li>
+                    <li>✓ Future Trends</li>
+                    <li>✓ 20+ Lessons</li>
+                </ul>
+            </div>
+            <a href="course-8.html" class="btn-learn-now">
+                <i class="fas fa-arrow-right"></i> Learn Now
+            </a>
+        </div>
+
+    </section>
+</main>
+
+<!-- MY PROJECTS SECTION -->
+<section id="projects-section" class="content-section">
+  <h1 class="welcome-title"><i class="fas fa-folder"></i> My Projects</h1>
+  
+  <div class="projects-header">
+    <button class="btn-primary" id="addProjectBtn">
+      <i class="fas fa-plus"></i> Add New Project
+    </button>
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="review">In Review</button>
+    </div>
+  </div>
+  
+  <div class="projects-grid">
+    <!-- Project Card 1 -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3>AI Chatbot for Customer Support</h3>
+        <span class="project-status completed">Completed</span>
+      </div>
+      <p class="project-description">Built intelligent chatbot using NLP for automated customer queries</p>
+      <div class="project-tech">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">TensorFlow</span>
+        <span class="tech-tag">Flask</span>
+        <span class="tech-tag">NLTK</span>
+      </div>
+      <div class="project-meta">
+        <div class="project-score">
+          <span class="score-label">Score:</span>
+          <span class="score-value">95/100</span>
+          <span class="grade">A+</span>
+        </div>
+        <span class="project-date">Jan 15, 2025</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn-icon" title="View"><i class="fas fa-eye"></i></button>
+        <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+        <button class="btn-icon" title="GitHub"><i class="fab fa-github"></i></button>
+        <button class="btn-icon danger" title="Delete"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>
+    
+    <!-- Project Card 2 -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Image Classification System</h3>
+        <span class="project-status completed">Completed</span>
+      </div>
+      <p class="project-description">CNN model to classify 10 different object categories</p>
+      <div class="project-tech">
+        <span class="tech-tag">PyTorch</span>
+        <span class="tech-tag">CNN</span>
+        <span class="tech-tag">OpenCV</span>
+      </div>
+      <div class="project-meta">
+        <div class="project-score">
+          <span class="score-label">Score:</span>
+          <span class="score-value">88/100</span>
+          <span class="grade">A</span>
+        </div>
+        <span class="project-date">Feb 3, 2025</span>
+      </div>
+      <div class="project-actions">
+        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+        <button class="btn-icon"><i class="fab fa-github"></i></button>
+        <button class="btn-icon danger"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>
+    
+    <!-- Add more project cards (12 total) -->
+  </div>
+</section>
+
+<!-- CERTIFICATES SECTION -->
+<section id="certificates-section" class="content-section">
+  <h1 class="welcome-title"><i class="fas fa-certificate"></i> My Certificates</h1>
+  
+  <div class="certificates-grid">
+    <!-- Certificate Card 1 -->
+    <div class="certificate-card">
+      <div class="certificate-preview">
+        <div class="certificate-design">
+          <div class="cert-header">
+            <img src="assets/images/logo/certificate.png" alt="VedhAI" class="cert-logo">
+            <h3>CERTIFICATE OF COMPLETION</h3>
+          </div>
+          <div class="cert-content">
+            <p class="cert-title">AI Fundamentals</p>
+            <p class="cert-name" id="certName1">Student Name</p>
+            <p class="cert-date">Issued: January 28, 2025</p>
+          </div>
+          <div class="cert-footer">
+            <div class="cert-id">ID: VEDHAI-AI-2025-001234</div>
+            <div class="cert-qr">📱</div>
+          </div>
+        </div>
+      </div>
+      <div class="certificate-actions">
+        <button class="btn-cert-action"><i class="fas fa-eye"></i> View</button>
+        <button class="btn-cert-action"><i class="fas fa-download"></i> Download</button>
+        <button class="btn-cert-action"><i class="fab fa-linkedin"></i> Share</button>
+      </div>
+      <div class="certificate-info">
+        <p><strong>Course:</strong> Introduction to AI & Machine Learning</p>
+        <p><strong>Skills:</strong> Machine Learning, Python, Data Analysis</p>
+      </div>
+    </div>
+    
+    <!-- Add 7 more certificate cards -->
+  </div>
+</section>
+
+<!-- SKILL ANALYTICS SECTION -->
+<section id="analytics-section" class="content-section">
+  <h1 class="welcome-title"><i class="fas fa-chart-line"></i> Skill Analytics</h1>
+  
+  <div class="analytics-overview">
+    <div class="stat-card">
+      <h3>156</h3>
+      <p>Total Learning Hours</p>
+    </div>
+    <div class="stat-card">
+      <h3>7</h3>
+      <p>Skills Mastered</p>
+    </div>
+    <div class="stat-card">
+      <h3>85%</h3>
+      <p>Average Proficiency</p>
+    </div>
+    <div class="stat-card">
+      <h3>23</h3>
+      <p>Day Streak</p>
+    </div>
+  </div>
+  
+  <div class="charts-row">
+    <div class="chart-container">
+      <h3>Skills Proficiency</h3>
+      <canvas id="analyticsRadar"></canvas>
+    </div>
+    <div class="chart-container">
+      <h3>Progress Over Time</h3>
+      <canvas id="analyticsLine"></canvas>
+    </div>
+  </div>
+  
+  <div class="charts-row">
+    <div class="chart-container">
+      <h3>Time Spent by Category</h3>
+      <canvas id="analyticsBar"></canvas>
+    </div>
+    <div class="chart-container">
+      <h3>Activity Heatmap</h3>
+      <div id="activityHeatmap" class="heatmap-container"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERBOARD SECTION -->
+<section id="leaderboard-section" class="content-section">
+  <h1 class="welcome-title"><i class="fas fa-trophy"></i> Leaderboard</h1>
+  
+  <div class="leaderboard-filters">
+    <button class="filter-btn active">This Week</button>
+    <button class="filter-btn">This Month</button>
+    <button class="filter-btn">All Time</button>
+  </div>
+  
+  <!-- Top 3 Podium -->
+  <div class="podium">
+    <div class="podium-place second">
+      <div class="podium-avatar">🥈</div>
+      <h3>Priya Patel</h3>
+      <p>2,720 points</p>
+      <span class="level-badge">Level 9</span>
+    </div>
+    <div class="podium-place first">
+      <div class="podium-avatar">🥇</div>
+      <h3>Arjun Sharma</h3>
+      <p>2,850 points</p>
+      <span class="level-badge">Level 10</span>
+    </div>
+    <div class="podium-place third">
+      <div class="podium-avatar">🥉</div>
+      <h3>Rahul Kumar</h3>
+      <p>2,680 points</p>
+      <span class="level-badge">Level 9</span>
+    </div>
+  </div>
+  
+  <!-- Leaderboard Table -->
+  <div class="leaderboard-table">
+    <div class="leaderboard-row header">
+      <span>Rank</span>
+      <span>Student</span>
+      <span>Points</span>
+      <span>Level</span>
+    </div>
+    
+    <div class="leaderboard-row">
+      <span class="rank">4</span>
+      <div class="student-info">
+        <img src="assets/images/logo/student1.png" alt="VedhAI" class="cert-logo">
+        <span>Sneha Verma</span>
+      </div>
+      <span class="points">2,590</span>
+      <span class="level-badge">Level 9</span>
+    </div>
+    
+    <!-- Current User (highlighted) -->
+    <div class="leaderboard-row current-user">
+      <span class="rank">47</span>
+      <div class="student-info">
+        <img src="assets/images/logo/student2.png" alt="VedhAI" class="cert-logo">
+        <span>bhargavi</span>
+      </div>
+      <span class="points">1,245</span>
+      <span class="level-badge">Level 5</span>
+    </div>
+    
+    <!-- Add more rows (100 total) -->
+  </div>
+</section>
+
+<!-- CAREER PATHS SECTION -->
+<section id="career-section" class="content-section">
+  <h1 class="welcome-title"><i class="fas fa-briefcase"></i> Career Paths</h1>
+  
+  <div class="career-grid">
+    <!-- Career Path 1 -->
+    <div class="career-card">
+      <div class="career-icon">🤖</div>
+      <h3>AI/ML Engineer</h3>
+      <div class="salary-range">
+        <span>₹8-15 LPA</span>
+        <span class="salary-badge">High Demand</span>
+      </div>
+      <p class="career-description">Design and implement machine learning models and AI solutions</p>
+      
+      <div class="career-details">
+        <h4>Required Skills:</h4>
+        <div class="skills-list">
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">TensorFlow</span>
+          <span class="skill-badge">PyTorch</span>
+          <span class="skill-badge">ML Algorithms</span>
+        </div>
+        
+        <h4>Top Companies:</h4>
+        <p>Google, Microsoft, Amazon, NVIDIA</p>
+        
+        <h4>Job Openings:</h4>
+        <p class="job-count">1,250+ positions</p>
+        
+        <h4>Growth Rate:</h4>
+        <div class="growth-indicator">
+          <div class="growth-bar" style="width: 32%;"></div>
+          <span>32% YoY</span>
+        </div>
+      </div>
+      
+      <button class="btn-career">View Learning Path</button>
+    </div>
+    
+    <!-- Career Path 2: Data Scientist -->
+    <!-- Career Path 3: NLP Engineer -->
+    <!-- Career Path 4: Computer Vision Engineer -->
+    <!-- Add similar cards for remaining careers -->
+  </div>
+</section>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+  
+  <!-- FIREBASE & JAVASCRIPT -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { 
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, 
+      signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, 
+      updateProfile 
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { 
+      getFirestore, doc, setDoc, getDoc, updateDoc, serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    
+    const firebaseConfig = {
+      apiKey: "AIzaSyDO7nyNyc_j-EPVMxc_W20JD10CMjxr8oU",
+      authDomain: "vedhai-student-portal.firebaseapp.com",
+      projectId: "vedhai-student-portal",
+      storageBucket: "vedhai-student-portal.firebasestorage.app",
+      messagingSenderId: "170454057981",
+      appId: "1:170454057981:web:1e6c11295cb3b492354f94"
+    };
+    
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    
+    const loginPage = document.getElementById('login-page');
+    const mainApp = document.getElementById('main-app');
+    const loadingScreen = document.getElementById('loading-screen');
+    
+    // Toast notification
+    function showToast(msg, type='info') {
+      const t = document.createElement('div');
+      t.className = `toast toast-${type}`;
+      t.textContent = msg;
+      document.getElementById('toast-container').appendChild(t);
+      setTimeout(() => t.classList.add('show'), 100);
+      setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 3000);
+    }
+    
+    // Create user profile
+    async function createUserProfile(user, additionalData = {}) {
+      try {
+        await setDoc(doc(db, 'users', user.uid), {
+          uid: user.uid,
+          email: user.email,
+          displayName: user.displayName || additionalData.name || 'Student',
+          photoURL: user.photoURL || '',
+          role: 'student',
+          createdAt: serverTimestamp(),
+          lastLogin: serverTimestamp()
+        });
+      } catch (error) {
+        console.error('Error creating profile:', error);
+      }
+    }
+    
+    // Load user profile
+    async function loadUserProfile(user) {
+      try {
+        const userDoc = await getDoc(doc(db, 'users', user.uid));
+        if (userDoc.exists()) {
+          const userData = userDoc.data();
+          await updateDoc(doc(db, 'users', user.uid), { lastLogin: serverTimestamp() });
+          
+          // Fill profile form
+          document.getElementById('fullName').value = userData.displayName || '';
+          document.getElementById('email').value = userData.email || '';
+          document.getElementById('phone').value = userData.phone || '';
+          document.getElementById('location').value = userData.location || '';
+          document.getElementById('school').value = userData.school || '';
+          document.getElementById('grade').value = userData.grade || '';
+          document.getElementById('bio').value = userData.bio || '';
+          document.getElementById('linkedin').value = userData.socialLinks?.linkedin || '';
+          document.getElementById('github').value = userData.socialLinks?.github || '';
+          document.getElementById('twitter').value = userData.socialLinks?.twitter || '';
+          
+          document.getElementById('profileName').textContent = userData.displayName || 'Student';
+          document.getElementById('profileEmail').textContent = userData.email;
+          document.getElementById('profilePhoto').src = userData.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.uid;
+        } else {
+          await createUserProfile(user);
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+      }
+    }
+    
+    // Auth state observer
+    onAuthStateChanged(auth, async (user) => {
+      loadingScreen.style.display = 'none';
+      
+      if (user) {
+        await loadUserProfile(user);
+        
+        const name = user.displayName || 'Student';
+        document.getElementById('header-username').textContent = name;
+        document.getElementById('welcome-name').textContent = name;
+        document.getElementById('header-avatar').src = user.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.uid;
+        
+        loginPage.style.display = 'none';
+        mainApp.style.display = 'flex';
+        
+        // Initialize charts
+        setTimeout(initializeCharts, 500);
+        animateCounters();
+      } else {
+        loginPage.style.display = 'flex';
+        mainApp.style.display = 'none';
+      }
+    });
+    
+    // Login
+    document.getElementById('login-btn').addEventListener('click', async () => {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      
+      if (!email || !password) {
+        showToast('Please enter email and password', 'error');
+        return;
+      }
+      
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showToast('Login successful!', 'success');
+      } catch (error) {
+        showToast('Login failed: ' + error.message, 'error');
+      }
+    });
+    
+    // Signup
+    document.getElementById('signup-btn').addEventListener('click', async () => {
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      
+      if (!name || !email || !password) {
+        showToast('Please fill all fields', 'error');
+        return;
+      }
+      
+      try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(result.user, { displayName: name });
+        await createUserProfile(result.user, { name });
+        showToast('Account created!', 'success');
+      } catch (error) {
+        showToast('Signup failed: ' + error.message, 'error');
+      }
+    });
+    
+    // Google Sign-In
+    async function googleSignIn() {
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const userDoc = await getDoc(doc(db, 'users', result.user.uid));
+        if (!userDoc.exists()) {
+          await createUserProfile(result.user);
+        }
+        showToast('Google Sign-In successful!', 'success');
+      } catch (error) {
+        if (error.code !== 'auth/popup-closed-by-user') {
+          showToast('Google Sign-In failed', 'error');
+        }
+      }
+    }
+    
+    document.getElementById('google-signin-btn').addEventListener('click', googleSignIn);
+    document.getElementById('google-signup-btn').addEventListener('click', googleSignIn);
+    
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await signOut(auth);
+      showToast('Logged out successfully', 'success');
+    });
+    
+    // Toggle forms
+    document.getElementById('show-signup').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('signup-form').style.display = 'block';
+    });
+    
+    document.getElementById('show-login').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('signup-form').style.display = 'none';
+      document.getElementById('login-form').style.display = 'block';
+    });
+    
+    // Navigation
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const section = item.dataset.section;
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        item.classList.add('active');
+        document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(section + '-section').classList.add('active');
+      });
+    });
+    
+    // Profile form save
+    document.getElementById('profileForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formData = {
+        displayName: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        location: document.getElementById('location').value,
+        school: document.getElementById('school').value,
+        grade: document.getElementById('grade').value,
+        bio: document.getElementById('bio').value,
+        socialLinks: {
+          linkedin: document.getElementById('linkedin').value,
+          github: document.getElementById('github').value,
+          twitter: document.getElementById('twitter').value
+        },
+        updatedAt: serverTimestamp()
+      };
+      
+      try {
+        await updateDoc(doc(db, 'users', auth.currentUser.uid), formData);
+        await updateProfile(auth.currentUser, { displayName: formData.displayName });
+        
+        document.getElementById('profileName').textContent = formData.displayName;
+        document.getElementById('header-username').textContent = formData.displayName;
+        document.getElementById('welcome-name').textContent = formData.displayName;
+        
+        showToast('Profile updated successfully!', 'success');
+      } catch (error) {
+        showToast('Failed to update profile', 'error');
+      }
+    });
+    
+    // Bio character counter
+    document.getElementById('bio').addEventListener('input', function() {
+      const count = this.value.length;
+      document.querySelector('.char-count').textContent = `${count}/500`;
+    });
+    
+    // Profile photo upload
+    document.getElementById('photoInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          document.getElementById('profilePhoto').src = event.target.result;
+          document.getElementById('header-avatar').src = event.target.result;
+          showToast('Profile photo updated!', 'success');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    
+    // Cover photo upload
+    document.getElementById('coverInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          document.getElementById('coverPhoto').style.backgroundImage = `url(${event.target.result})`;
+          showToast('Cover photo updated!', 'success');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    
+    // Animate counters
+    function animateCounters() {
+      document.querySelectorAll('.stat-number[data-target]').forEach(element => {
+        const target = parseInt(element.getAttribute('data-target'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            element.textContent = target;
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(current);
+          }
+        }, 16);
+      });
+    }
+    
+    // Initialize Charts
+    function initializeCharts() {
+      // Progress Chart
+      const progressCtx = document.getElementById('progressChart');
+      if (progressCtx) {
+        new Chart(progressCtx.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8'],
+            datasets: [{
+              label: 'Hours Learned',
+              data: [5, 12, 18, 22, 28, 35, 42, 48],
+              borderColor: '#00C9A7',
+              backgroundColor: 'rgba(0, 201, 167, 0.1)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.4,
+              pointRadius: 6,
+              pointBackgroundColor: '#00C9A7',
+              pointBorderColor: '#fff',
+              pointBorderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#C9D1D9' } }
+            },
+            scales: {
+              y: { 
+                beginAtZero: true,
+                ticks: { color: '#8B949E' },
+                grid: { color: 'rgba(139, 148, 158, 0.1)' }
+              },
+              x: { 
+                ticks: { color: '#8B949E' },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+      
+      // Skills Radar
+      const radarCtx = document.getElementById('skillsRadar');
+      if (radarCtx) {
+        new Chart(radarCtx.getContext('2d'), {
+          type: 'radar',
+          data: {
+            labels: ['Python', 'ML', 'Deep Learning', 'NLP', 'CV', 'Data Science', 'Prompt Eng'],
+            datasets: [{
+              label: 'Your Skills',
+              data: [85, 78, 72, 68, 65, 80, 90],
+              borderColor: '#00C9A7',
+              backgroundColor: 'rgba(0, 201, 167, 0.2)',
+              borderWidth: 2,
+              pointRadius: 4,
+              pointBackgroundColor: '#00C9A7'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#C9D1D9' } }
+            },
+            scales: {
+              r: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { color: '#8B949E', backdropColor: 'transparent' },
+                grid: { color: 'rgba(139, 148, 158, 0.2)' },
+                pointLabels: { color: '#C9D1D9' }
+              }
+            }
+          }
+        });
+      }
+      
+      // Time Distribution
+      const timeCtx = document.getElementById('timeChart');
+      if (timeCtx) {
+        new Chart(timeCtx.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Courses', 'Projects', 'Practice', 'Reading', 'Videos'],
+            datasets: [{
+              data: [35, 25, 20, 12, 8],
+              backgroundColor: ['#00C9A7', '#00FFFF', '#FFD700', '#FF9800', '#B4F461'],
+              borderColor: '#0D1117',
+              borderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { 
+                position: 'right',
+                labels: { color: '#C9D1D9', padding: 15, usePointStyle: true }
+              }
+            }
+          }
+        });
+      }
+    }
+  </script>
+
+<!-- ============================================================
+     MOBILE BOTTOM NAVIGATION - HTML STRUCTURE
+     Add this to your student-portal.html
+     ============================================================ -->
+
+<!-- ============================================================
+     MOBILE BOTTOM NAVIGATION - UPDATED WITH ANCHOR LINKS
+     ============================================================ -->
+
+<nav class="mobile-bottom-nav">
+    <a class="mobile-nav-item active" href="#dashboard-section" title="Dashboard">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+    <a class="mobile-nav-item" href="#courses-main" title="Courses">
+        <i class="fas fa-book"></i>
+        <span>Courses</span>
+    </a>
+    <a class="mobile-nav-item" href="#projects-section" title="Projects">
+        <i class="fas fa-pencil-ruler"></i>
+        <span>Projects</span>
+    </a>
+    <a class="mobile-nav-item" href="#profile-section" title="Profile">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </a>
+    <button class="mobile-nav-item" id="more-btn" title="More">
+        <i class="fas fa-ellipsis-h"></i>
+        <span>More</span>
+    </button>
+</nav>
+
+<!-- MOBILE SHEET OVERLAY (Keep this - same as before) -->
+<div class="mobile-sheet-overlay"></div>
+
+<!-- MOBILE BOTTOM SHEET - UPDATED WITH ANCHOR LINKS -->
+<div class="mobile-menu-sheet">
+    <div class="mobile-sheet-header">
+        <h3 class="mobile-sheet-title">More Options</h3>
+        <button class="mobile-sheet-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="mobile-sheet-menu">
+        <a class="mobile-sheet-item" href="#certificates-section">
+            <i class="fas fa-award"></i>
+            <span>Certificates</span>
+        </a>
+        <a class="mobile-sheet-item" href="#leaderboard-section">
+            <i class="fas fa-trophy"></i>
+            <span>Leaderboard</span>
+        </a>
+        <a class="mobile-sheet-item" href="#analytics-section">
+            <i class="fas fa-chart-line"></i>
+            <span>Analytics</span>
+        </a>
+        <a class="mobile-sheet-item" href="#career-section">
+            <i class="fas fa-cog"></i>
+            <span>Career Paths</span>
+        </a>
+        <a class="mobile-sheet-item" href="#dashboard-section">
+            <i class="fas fa-question-circle"></i>
+            <span>Back to Home</span>
+        </a>
+    </div>
+</div>
+
+    <!-- ===================================================== -->
+    <!-- ADD JAVASCRIPT HERE - BEFORE CLOSING </body> TAG     -->
+    <!-- ===================================================== -->
+
+    <script>
+        // Desktop Sidebar Navigation Handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const section = this.dataset.section;
+                    
+                    const sectionMap = {
+                        'dashboard': '#dashboard-section',
+                        'profile': '#profile-section',
+                        'courses': '#courses-main',
+                        'projects': '#projects-section',
+                        'certificates': '#certificates-section',
+                        'analytics': '#analytics-section',
+                        'leaderboard': '#leaderboard-section',
+                        'career': '#career-section'
+                    };
+                    
+                    const targetId = sectionMap[section];
+                    if (targetId) {
+                        const element = document.querySelector(targetId);
+                        if (element) {
+                            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            navItems.forEach(navItem => navItem.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                    }
+                });
+                
+                item.style.cursor = 'pointer';
+            });
+        });
+    </script>
+
+<script>
+// More Button Menu Controller
+document.addEventListener('DOMContentLoaded', function() {
+    const moreBtn = document.getElementById('more-btn');
+    const menuSheet = document.querySelector('.mobile-menu-sheet');
+    const overlay = document.querySelector('.mobile-sheet-overlay');
+    const closeBtn = document.querySelector('.mobile-sheet-close');
+    const menuItems = document.querySelectorAll('.mobile-sheet-item');
+
+    // Open menu when MORE button clicked
+    if (moreBtn) {
+        moreBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            menuSheet.classList.add('active');
+            overlay.classList.add('active');
+        });
+    }
+
+    // Close menu when close button clicked
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeMenu);
+    }
+
+    // Close menu when overlay clicked
+    if (overlay) {
+        overlay.addEventListener('click', closeMenu);
+    }
+
+    // Close menu when menu item clicked
+    menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+            // Close after 200ms so user sees the scroll
+            setTimeout(closeMenu, 200);
+        });
+    });
+
+    // Close menu function
+    function closeMenu() {
+        if (menuSheet) menuSheet.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+    }
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeMenu();
+        }
+    });
+});
+</script>
+<script>
+  // Initialize profile images on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.initializeProfileImages) {
+      window.initializeProfileImages();
+    }
+  });
+</script>
+</body>
+</html>
